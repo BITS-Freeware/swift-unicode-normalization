@@ -170,4 +170,31 @@ public enum UnicodeNormalization {
             return String(compose(result, compat: compat))
         }
     }
+
+    static func quickCheckQC(_ cp: UInt32, form: NormalizationForm) -> UInt8 {
+        let ranges: [(UInt32, UInt32, UInt8)]
+        switch form {
+        case .nfc: ranges = UnicodeNormalizationData.nfcQC
+        case .nfd: ranges = UnicodeNormalizationData.nfdQC
+        case .nfkc: ranges = UnicodeNormalizationData.nfkcQC
+        case .nfkd: ranges = UnicodeNormalizationData.nfkdQC
+        }
+        for entry in ranges {
+            if entry.0 <= cp && cp <= entry.1 { return entry.2 }
+        }
+        return 3  // Not in table: fall back to full check
+    }
+
+    public static func isNormalized(_ string: String, to form: NormalizationForm) -> Bool {
+        var anyMaybe = false
+        for scalar in string.unicodeScalars {
+            let tag = quickCheckQC(UInt32(scalar.value), form: form)
+            if tag == 2 { return false }
+            if tag == 3 { anyMaybe = true }
+        }
+        if !anyMaybe { return true }
+        let n = normalize(string, to: form)
+        return n.unicodeScalars.count == string.unicodeScalars.count &&
+               zip(n.unicodeScalars, string.unicodeScalars).allSatisfy { $0.value == $1.value }
+    }
 }
