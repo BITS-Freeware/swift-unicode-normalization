@@ -1,4 +1,4 @@
-// UnicodeNormalization — M1: decomposition + canonical ordering.
+// UnicodeNormalization — NFD/NFKD/NFC/NFKC per UAX #15.
 
 public enum NormalizationForm: Sendable {
     case nfc
@@ -7,49 +7,30 @@ public enum NormalizationForm: Sendable {
     case nfkd
 }
 
-// Internal: NFD/NFKD decomposition. NFC/NFKC (composition) lands in M2;
-// they fall back to decomposition so behavior is still sane, not final.
 public enum UnicodeNormalization {
 
     static func ccc(of cp: UInt32) -> UInt8 {
-        for entry in UnicodeNormalizationData.canonicalCombiningClassRanges where entry.start <= cp && cp <= entry.end {
+        for entry in UnicodeNormalizationData.canonicalCombiningClassRanges
+        where entry.start <= cp && cp <= entry.end {
             return entry.value
         }
         return 0
     }
 
-    static func isHangulSyllable(_ cp: UInt32) -> Bool {
-        return 0xAC00 <= cp && cp <= 0xD7A3
-    }
+    static func hangulL(_ cp: UInt32) -> Bool { 0x1100 <= cp && cp <= 0x115F }
+    static func hangulV(_ cp: UInt32) -> Bool { 0x1160 <= cp && cp <= 0x11A7 }
+    static func hangulT(_ cp: UInt32) -> Bool { 0x11A8 <= cp && cp <= 0x11FF }
+    static func isHangulSyllable(_ cp: UInt32) -> Bool { 0xAC00 <= cp && cp <= 0xD7A3 }
 
     static func hangulDecomposition(_ cp: UInt32) -> [UInt32]? {
         guard isHangulSyllable(cp) else { return nil }
         let s = cp - 0xAC00
         let l = 0x1100 + s / 588
         let v = 0x1160 + (s % 588) / 28
-        let t = s % 28 == 0 ? nil : UInt32(0x11A8 + s % 28)
-        var out = [l, v]
-        if let t = t { out.append(t) }
-        return out
-    }
-
-    static func decompose(_ scalar: Unicode.Scalar, compat: Bool) -> [UInt32] {
-        let cp = UInt32(scalar.value)
-        if let hangul = hangulDecomposition(cp) { return hangul }
-        if compat, let map = UnicodeNormalizationData.compatibilityDecomposition[cp] {
-            return map.flatMap { decomposeScalar($0, compat: compat) }
-        }
-        if let map = UnicodeNormalizationData.canonicalDecomposition[cp] {
-            return map.flatMap { decomposeScalar($0, compat: compat) }
-        }
-        return [cp]
+        return s % 28 == 0 ? [l, v] : [l, v, 0x11A8 + s % 28]
     }
 
     static func decomposeScalar(_ cp: UInt32, compat: Bool) -> [UInt32] {
-        // recursion guard for safety; maps map 1 char -> chars
-        let scalar = Unicode.Scalar(cp) // may be nil; UCD values are valid
-        guard let scalar = scalar else { return [cp] }
-        // Direct lookup on the component map
         if let hangul = hangulDecomposition(cp) { return hangul }
         if compat, let map = UnicodeNormalizationData.compatibilityDecomposition[cp] {
             return map.flatMap { decomposeScalar($0, compat: compat) }
@@ -58,23 +39,25 @@ public enum UnicodeNormalization {
             return map.flatMap { decomposeScalar($0, compat: compat) }
         }
         return [cp]
+    }
+
+    static func decompose(_ scalar: Unicode.Scalar, compat: Bool) -> [UInt32] {
+        decomposeScalar(UInt32(scalar.value), compat: compat)
     }
 
     static func orderedByCCC(_ codepoints: [UInt32]) -> [UInt32] {
         var out: [UInt32] = []
-        let n = codepoints.count
+        out.reserveCapacity(codepoints.count)
         var i = 0
-        while i < n {
-            if ccc(of: codepoints[i]) == 0 {
-                // starter
-                out.append(codepoints[i])
+        while i < codepoints.count {
+            let cp = codepoints[i]
+            if ccc(of: cp) == 0 {
+                out.append(cp)
                 i += 1
-                // gather the run of non-starters
                 var runStart = i
-                while i < n && ccc(of: codepoints[i]) > 0 { i += 1 }
+                while i < codepoints.count && ccc(of: codepoints[i]) > 0 { i += 1 }
                 let run = Array(codepoints[runStart..<i])
-                // stable sort by CCC within the run
-                let indexed: [(Int, UInt32)] = run.enumerated().map { ($0.offset, $0.element) }
+                let indexed = run.enumerated().map { ($0.offset, $0.element) }
                 let sorted = indexed.sorted { a, b in
                     let ca = ccc(of: a.1)
                     let cb = ccc(of: b.1)
@@ -82,12 +65,62 @@ public enum UnicodeNormalization {
                 }
                 out.append(contentsOf: sorted.map { $0.1 })
             } else {
-                // standalone non-starter (shouldn't normally occur): keep
-                out.append(codepoints[i])
+                out.append(cp)
                 i += 1
             }
         }
         return out
+    }
+
+    static func compose(_ codepoints: [UInt32], compat: Bool) -> String.UnicodeScalarView {
+        var out: [UInt32] = []
+        out.reserveCapacity(codepoints.count)
+        var i = 0
+        while i < codepoints.count {
+            let first = codepoints[i]
+            if hangulL(first) {
+                var v: UInt32?
+                var t: UInt32?
+                var k = i + 1
+                while k < codepoints.count {
+                    if v == nil && hangulV(codepoints[k]) { v = codepoints[k]; k += 1; continue }
+                    if t == nil && hangulT(codepoints[k]) { t = codepoints[k]; k += 1; continue }
+                    break
+                }
+                if let v = v {
+                    let s = (first - 0x1100) * 588 + (v - 0x1160) * 28
+                    if let t = t {
+                        out.append(0xAC00 + s + (t - 0x11A8 + 1))
+                    } else {
+                        out.append(0xAC00 + s)
+                    }
+                    i = k
+                    continue
+                }
+                out.append(first)
+                i += 1
+                continue
+            }
+            var current = first
+            var j = i + 1
+            while j < codepoints.count && ccc(of: codepoints[j]) > 0 {
+                let mark = codepoints[j]
+                if let composed = UnicodeNormalizationData.compositionTable[(UInt64(current) << 32) | UInt64(mark)],
+                   !UnicodeNormalizationData.compositionExclusions.contains(composed) {
+                    current = composed
+                    j += 1
+                    continue
+                }
+                break
+            }
+            out.append(current)
+            if j >= codepoints.count { i = codepoints.count; break }
+            // The failing mark is a new starter; step back so outer loop re-processes it.
+            i = j
+        }
+        var outView = String.UnicodeScalarView()
+        for cp in out { if let s = Unicode.Scalar(cp) { outView.append(s) } }
+        return outView
     }
 
     public static func normalize(_ string: String, to form: NormalizationForm) -> String {
@@ -104,16 +137,13 @@ public enum UnicodeNormalization {
             for cp in result { if let s = Unicode.Scalar(cp) { out.append(s) } }
             return String(out)
         case .nfc, .nfkc:
-            // Decomposition + ordering; composition is M2.
             let compat = (form == .nfkc)
             var result: [UInt32] = []
             for scalar in string.unicodeScalars {
                 result.append(contentsOf: decompose(scalar, compat: compat))
             }
             result = orderedByCCC(result)
-            var out = String.UnicodeScalarView()
-            for cp in result { if let s = Unicode.Scalar(cp) { out.append(s) } }
-            return String(out)
+            return String(compose(result, compat: compat))
         }
     }
 }

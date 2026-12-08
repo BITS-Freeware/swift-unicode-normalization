@@ -17,7 +17,7 @@ def parse_ranges(text):
         line = line.split("#")[0].strip()
         if not line:
             continue
-        parts = line.split(";")
+        parts = [p.strip() for p in line.split(";")]
         rng = parts[0].strip()
         if ".." in rng:
             a, b = rng.split("..")
@@ -78,7 +78,10 @@ def parse_qc():
 
 def parse_exclusions():
     excl = set()
-    for a, b, parts in parse_ranges((UCD / "CompositionExclusions.txt").read_text()):
+    text = (UCD / "DerivedNormalizationProps.txt").read_text()
+    start = text.index("# Derived Property: Full_Composition_Exclusion")
+    end = text.index("# Total code points", start)
+    for a, b, parts in parse_ranges(text[start:end]):
         for cp in range(a, b + 1):
             excl.add(cp)
     return excl
@@ -90,7 +93,7 @@ def parse_case_folding():
         line = line.split("#")[0].strip()
         if not line:
             continue
-        parts = line.split(";")
+        parts = [p.strip() for p in line.split(";")]
         cp = int(parts[0].strip(), 16)
         status = parts[1].strip().split()[0] if len(parts) > 1 else ""
         mapping = parts[2].strip() if len(parts) > 2 else ""
@@ -136,6 +139,13 @@ def main():
 
     comp_decomp = {cp: m for cp, m in decomp.items() if cp not in compat}
     compat_decomp = {cp: m for cp, m in decomp.items() if cp in compat}
+
+    # Composition: invert 2-codepoint canonical mappings (Hangul handled algorithmically).
+    composition = {}
+    for cp, m in comp_decomp.items():
+        if len(m) != 2:
+            continue
+        composition[(m[0], m[1])] = cp
 
     def decomp_block(name, table):
         if not table:
@@ -185,6 +195,14 @@ def main():
 
     write_file("GeneratedCCC.swift", "    static let canonicalCombiningClassRanges: [CCCEntry] = [\n" + "\n".join(ccc_lines) + "\n    ]")
     write_file("GeneratedDecomposition.swift", decomp_block("canonicalDecomposition", comp_decomp) + "\n\n" + decomp_block("compatibilityDecomposition", compat_decomp))
+
+    comp_lines = ["    static let compositionTable: [UInt64: UInt32] = ["]
+    for (s_, c_), cp in sorted(composition.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+        key = (s_ << 32) | c_
+        comp_lines.append(f"        0x{key:016X}: 0x{cp:04X},")
+    comp_lines.append("    ]")
+    write_file("GeneratedComposition.swift", "\n".join(comp_lines))
+    write_file("GeneratedExclusions.swift", "    static let compositionExclusions: Set<UInt32> = [\n" + excl_lines + "\n    ]")
     def qc_ranges(d):
         keys = sorted(d)
         if not keys: return []
