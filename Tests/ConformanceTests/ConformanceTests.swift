@@ -72,8 +72,22 @@ final class ConformanceTests: XCTestCase {
             }
         }
         print("Conformance pass counts per part: \(counts) (total: \(counts.values.reduce(0, +))/\(cases.count))")
+        var failing: [Int] = []
+        for testCase in cases {
+            let forms: [NormalizationForm] = [.nfc, .nfd, .nfkc, .nfkd]
+            var allPass = true
+            for (i, exp) in testCase.expected.enumerated() where i < forms.count {
+                let actual = UnicodeNormalization.normalize(testCase.source, to: forms[i])
+                if Array(actual.unicodeScalars) != Array(exp.unicodeScalars) { allPass = false; break }
+            }
+            if !allPass { failing.append(testCase.lineNo) }
+        }
+        if ProcessInfo.processInfo.environment["DUMP_EXPECTED_FAILURES"] != nil {
+            let out = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Tests/Conformance/expected-failures.txt")
+            try? failing.sorted().map { "\($0)" }.joined(separator: "\n").write(to: out, atomically: true, encoding: .utf8)
+        }
         if !cleared.isEmpty {
-            XCTFail("listed failing lines now pass; remove them from expected-failures.txt: \(cleared.prefix(5))")
+            XCTFail("listed failing lines now pass; remove them from expected-failures.txt: \(cleared)")
         }
         XCTAssertTrue(unlistedFailures.isEmpty, "unlisted failing lines: \(unlistedFailures.prefix(10))")
     }

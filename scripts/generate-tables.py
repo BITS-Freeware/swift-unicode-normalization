@@ -185,10 +185,29 @@ def main():
 
     write_file("GeneratedCCC.swift", "    static let canonicalCombiningClassRanges: [CCCEntry] = [\n" + "\n".join(ccc_lines) + "\n    ]")
     write_file("GeneratedDecomposition.swift", decomp_block("canonicalDecomposition", comp_decomp) + "\n\n" + decomp_block("compatibilityDecomposition", compat_decomp))
+    def qc_ranges(d):
+        keys = sorted(d)
+        if not keys: return []
+        ranges = []
+        a = b = keys[0]; v = d[keys[0]]
+        for cp in keys[1:]:
+            if cp == b + 1 and d[cp] == v:
+                b = cp
+            else:
+                ranges.append((a, b, v)); a = b = cp; v = d[cp]
+        ranges.append((a, b, v))
+        return ranges
+
+    def qc_range_block(name, d):
+        lines = [f"    static let {name}: [(UInt32, UInt32, UInt8)] = ["]
+        for a, b, v in qc_ranges(d):
+            tag = {"Yes": 1, "No": 2, "N": 2, "M": 3, "Maybe": 3}[d[a]]
+            lines.append(f"        (0x{a:04X}, 0x{b:04X}, {tag}),")
+        lines.append("    ]")
+        return "\n".join(lines)
+
     for fname, label in [("nfcQC", "NFC_QC"), ("nfdQC", "NFD_QC"), ("nfkcQC", "NFKC_QC"), ("nfkdQC", "NFKD_QC")]:
-        write_file(f"GeneratedQC_{fname}.swift", qc_block(fname, qc[label]))
-    write_file("GeneratedExclusions.swift", f"    static let compositionExclusions: Set<UInt32> = [\n{excl_lines}\n    ]")
-    write_file("GeneratedCaseFolding.swift", fold_block("fullCaseFolding", fold_full) + "\n\n" + fold_block("simpleCaseFolding", fold_simple))
+        write_file(f"GeneratedQC_{fname}.swift", qc_range_block(fname, qc[label]))
 
 if __name__ == "__main__":
     main()
