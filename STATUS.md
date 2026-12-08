@@ -2,7 +2,8 @@
 
 - **Current milestone:** M2 (NFC/NFKC composition) — DONE
 - **Last done:** Compose() rewritten (composition-before-pending, no starter flush on blocked marks); all 20171/20171 conformance lines pass; empty expected-failures.txt; NFC(NFD(x))=NFC(x) and NFD idempotency invariants on 10,000 seeded strings pass.
-- **Next step:** M3 — quick-check properties (NFC_QC, NFD_QC, NFKC_QC, NFKD_QC) and streaming normalizer.
+- **Last done (M3):** quick-check `isNormalized(_:to:)` added with per-form QC tables and a 10,000-string agree-with-full-check test; String equality rewritten to scalar-wise comparison.
+- **Next step:** M3 — streaming normalizer (chunked == whole), plus the fast path for already-normalized text.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
@@ -15,3 +16,4 @@
 - 2026-12-07: M0 landed — vendored UCD 18.0.0, generated tables, harness, CI.
 - 2026-12-07: M1 landed — decomposition + ordering.
 - 2026-12-08: M2 — full conformance: 20171/20171; empty expected-failures.txt; invariants pass.
+- 2026-12-08: M3 quick-check — isNormalized + 10,000-string test.
