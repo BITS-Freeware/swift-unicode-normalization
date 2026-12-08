@@ -18,7 +18,7 @@ public enum UnicodeNormalization {
     }
 
     static func hangulL(_ cp: UInt32) -> Bool { 0x1100 <= cp && cp <= 0x115F }
-    static func hangulV(_ cp: UInt32) -> Bool { 0x1160 <= cp && cp <= 0x11A7 }
+    static func hangulV(_ cp: UInt32) -> Bool { 0x1161 <= cp && cp <= 0x11A7 }
     static func hangulT(_ cp: UInt32) -> Bool { 0x11A8 <= cp && cp <= 0x11FF }
     static func isHangulSyllable(_ cp: UInt32) -> Bool { 0xAC00 <= cp && cp <= 0xD7A3 }
 
@@ -26,8 +26,8 @@ public enum UnicodeNormalization {
         guard isHangulSyllable(cp) else { return nil }
         let s = cp - 0xAC00
         let l = 0x1100 + s / 588
-        let v = 0x1160 + (s % 588) / 28
-        return s % 28 == 0 ? [l, v] : [l, v, 0x11A8 + s % 28]
+        let v = 0x1161 + (s % 588) / 28
+        return s % 28 == 0 ? [l, v] : [l, v, 0x11A8 + (s % 28 - 1)]
     }
 
     static func decomposeScalar(_ cp: UInt32, compat: Bool) -> [UInt32] {
@@ -57,16 +57,23 @@ public enum UnicodeNormalization {
                 var runStart = i
                 while i < codepoints.count && ccc(of: codepoints[i]) > 0 { i += 1 }
                 let run = Array(codepoints[runStart..<i])
-                let indexed = run.enumerated().map { ($0.offset, $0.element) }
-                let sorted = indexed.sorted { a, b in
-                    let ca = ccc(of: a.1)
-                    let cb = ccc(of: b.1)
-                    return ca == cb ? a.0 < b.0 : ca < cb
+                let sorted = run.enumerated().sorted { a, b in
+                    let ca = ccc(of: a.element)
+                    let cb = ccc(of: b.element)
+                    return ca == cb ? a.offset < b.offset : ca < cb
                 }
-                out.append(contentsOf: sorted.map { $0.1 })
+                out.append(contentsOf: sorted.map { $0.element })
             } else {
-                out.append(cp)
-                i += 1
+                // leading run of marks with no starter: sort the whole leading run
+                var runStart = i
+                while i < codepoints.count && ccc(of: codepoints[i]) > 0 { i += 1 }
+                let run = Array(codepoints[runStart..<i])
+                let sorted = run.enumerated().sorted { a, b in
+                    let ca = ccc(of: a.element)
+                    let cb = ccc(of: b.element)
+                    return ca == cb ? a.offset < b.offset : ca < cb
+                }
+                out.append(contentsOf: sorted.map { $0.element })
             }
         }
         return out
@@ -88,7 +95,7 @@ public enum UnicodeNormalization {
                     break
                 }
                 if let v = v {
-                    let s = (first - 0x1100) * 588 + (v - 0x1160) * 28
+                    let s = (first - 0x1100) * 588 + (v - 0x1161) * 28
                     if let t = t {
                         out.append(0xAC00 + s + (t - 0x11A8 + 1))
                     } else {
@@ -109,6 +116,16 @@ public enum UnicodeNormalization {
             while j < codepoints.count {
                 let cp = codepoints[j]
                 let cc = ccc(of: cp)
+                let curCCC = ccc(of: current)
+                if pendingMaxCCC == 0 {
+                    // No pending marks — try composition (any ccc, incl. Mc vowels)
+                    if let composed = UnicodeNormalizationData.compositionTable[(UInt64(current) << 32) | UInt64(cp)],
+                       !UnicodeNormalizationData.compositionExclusions.contains(composed) {
+                        current = composed
+                        j += 1
+                        continue
+                    }
+                }
                 if cc == 0 {
                     out.append(current)
                     out.append(contentsOf: pending)
@@ -116,7 +133,6 @@ public enum UnicodeNormalization {
                     done = true
                     break
                 }
-                let curCCC = ccc(of: current)
                 if cc <= pendingMaxCCC || cc <= curCCC {
                     out.append(current)
                     out.append(contentsOf: pending)
