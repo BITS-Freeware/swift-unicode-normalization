@@ -1,8 +1,8 @@
 # Status
 
-- **Current milestone:** M0 (done, green)
-- **Last done:** table generator + SwiftPM package + tests + CI; `swift build`/`swift test` green (97/20171 lines pass under identity normalization, the rest are expected failures listed in `Tests/Conformance/expected-failures.txt`).
-- **Next step:** M1 (canonical composition algorithm) per `ROADMAP.md`.
+- **Current milestone:** M1 (decomposition, green)
+- **Last done:** NFD/NFKD with Hangul decomposition, canonical ordering; 6377/20171 lines pass (Part1 4865, Part2 1402, Part3 97, Part4 13).
+- **Next step:** M2 (canonical composition algorithm, NFC/NFKC) per `ROADMAP.md`.
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
@@ -13,3 +13,4 @@
 
 - 2026-12-07: repository set up with README, AGENTS, ROADMAP and STATUS.
 - 2026-12-07: M0 landed — vendored UCD 18.0.0, generated tables, harness, CI.
+- 2026-12-07: M1 landed — decomposition + ordering; expected-failures list regenerated (13793 lines).
