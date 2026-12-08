@@ -15,4 +15,4 @@
 - 2026-12-07: M0 landed — vendored UCD 18.0.0, generated tables, harness, CI.
 - 2026-12-07: M1 landed — decomposition + ordering; expected-failures list regenerated (13793 lines).
 - 2026-12-08: M2 in progress (8744/20171)
-- 2026-12-08: M2 landed — composition (NFC/NFKC) with Full_Composition_Exclusion handling; expected-failures list regenerated (12027 lines).
+- 2026-12-08: M2 in progress — deferred-pending composition algorithm; 8744/20171 (11427 expected failures); check.sh fixed for Linux CI.
