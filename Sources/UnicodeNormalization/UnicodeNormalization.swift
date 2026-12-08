@@ -102,21 +102,43 @@ public enum UnicodeNormalization {
                 continue
             }
             var current = first
+            var pending: [UInt32] = []
+            var pendingMaxCCC: UInt8 = 0
             var j = i + 1
-            while j < codepoints.count && ccc(of: codepoints[j]) > 0 {
-                let mark = codepoints[j]
-                if let composed = UnicodeNormalizationData.compositionTable[(UInt64(current) << 32) | UInt64(mark)],
+            var done = false
+            while j < codepoints.count {
+                let cp = codepoints[j]
+                let cc = ccc(of: cp)
+                if cc == 0 {
+                    out.append(current)
+                    out.append(contentsOf: pending)
+                    i = j
+                    done = true
+                    break
+                }
+                let curCCC = ccc(of: current)
+                if cc <= pendingMaxCCC || cc <= curCCC {
+                    out.append(current)
+                    out.append(contentsOf: pending)
+                    i = j
+                    done = true
+                    break
+                }
+                if let composed = UnicodeNormalizationData.compositionTable[(UInt64(current) << 32) | UInt64(cp)],
                    !UnicodeNormalizationData.compositionExclusions.contains(composed) {
                     current = composed
                     j += 1
                     continue
                 }
-                break
+                pending.append(cp)
+                if cc > pendingMaxCCC { pendingMaxCCC = cc }
+                j += 1
             }
-            out.append(current)
-            if j >= codepoints.count { i = codepoints.count; break }
-            // The failing mark is a new starter; step back so outer loop re-processes it.
-            i = j
+            if !done {
+                out.append(current)
+                out.append(contentsOf: pending)
+                i = codepoints.count
+            }
         }
         var outView = String.UnicodeScalarView()
         for cp in out { if let s = Unicode.Scalar(cp) { outView.append(s) } }
