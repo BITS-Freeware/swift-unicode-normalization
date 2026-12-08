@@ -148,6 +148,12 @@ public enum UnicodeNormalization {
     }
 
     public static func normalize(_ string: String, to form: NormalizationForm) -> String {
+        // Fast path: every scalar reports QC YES — the string is already normalized
+        var allYes = true
+        for scalar in string.unicodeScalars {
+            if quickCheckQC(UInt32(scalar.value), form: form) != 1 { allYes = false; break }
+        }
+        if allYes { return string }
         switch form {
         case .nfd, .nfkd:
             let compat = (form == .nfkd)
@@ -196,5 +202,50 @@ public enum UnicodeNormalization {
         let n = normalize(string, to: form)
         return n.unicodeScalars.count == string.unicodeScalars.count &&
                zip(n.unicodeScalars, string.unicodeScalars).allSatisfy { $0.value == $1.value }
+    }
+
+    // MARK: - Streaming
+
+    public struct StreamingNormalizer {
+        public let form: NormalizationForm
+        private var buffer: [UInt32] = []
+
+        public init(form: NormalizationForm) { self.form = form }
+
+        public mutating func push(_ chunk: String) -> String {
+            for scalar in chunk.unicodeScalars { buffer.append(scalar.value) }
+            return drain()
+        }
+
+        public mutating func finish() -> String {
+            guard !buffer.isEmpty else { return "" }
+            let str = String(String.UnicodeScalarView(buffer.compactMap { Unicode.Scalar($0) }))
+            let out = UnicodeNormalization.normalize(str, to: form)
+            buffer.removeAll()
+            return out
+        }
+
+        public var pendingCount: Int { buffer.count }
+
+        private mutating func drain() -> String {
+            guard buffer.count > 1 else { return "" }
+            var safe = 0
+            for k in 1..<buffer.count where isSafeBoundary(k) { safe = k }
+            guard safe > 0 else { return "" }
+            let emitted = buffer[0..<safe]
+            buffer.removeFirst(safe)
+            let view = String.UnicodeScalarView(emitted.compactMap { Unicode.Scalar($0) }); return String(view)
+        }
+
+        private func isSafeBoundary(_ j: Int) -> Bool {
+            guard j > 0 && j < buffer.count else { return false }
+            let cp = buffer[j]
+            if UnicodeNormalization.ccc(of: cp) != 0 { return false }
+            if UnicodeNormalization.quickCheckQC(cp, form: form) != 1 { return false }
+            let left = String(String.UnicodeScalarView(buffer[0..<j].compactMap { Unicode.Scalar($0) }))
+            let normalized = UnicodeNormalization.normalize(left, to: form)
+            return normalized.unicodeScalars.count == left.unicodeScalars.count &&
+                   zip(normalized.unicodeScalars, left.unicodeScalars).allSatisfy { $0.value == $1.value }
+        }
     }
 }
