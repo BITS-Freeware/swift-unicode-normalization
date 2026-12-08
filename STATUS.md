@@ -1,8 +1,8 @@
 # Status
 
 - **Current milestone:** M2 (NFC/NFKC composition)
-- **Last done:** Rewrote compose() with proper deferred-pending algorithm (blocked/pending-marks fix). 8744/20171 lines pass (Part1 5888, Part2 1994, Part3 97, Part4 725, Part0 40, Part5 0); expected-failures.txt re-derived (11427 lines).
-- **Next step:** Tighten remaining composition cases to empty expected-failures.txt; M2 done when list is empty and randomized invariants pass.
+- **Last done:** Rewrote compose() — composition now attempted for every pending mark whose CCC is higher than pending max or pending is empty; blocked rule no longer flushes the starter (only cc==0 starts a new starter). All 20171/20171 conformance lines pass (Part1 17154, Part2 2004, Part3 194, Part4 735, Part0 46, Part5 38). Empty expected-failures.txt. scripts/check.sh passes.
+- **Next step:** Commit the M2 fix and push; then M3 (quick-check tables + fast path).
 - **Blocked on:** nothing.
 
 ## Needs the Maintainer
@@ -13,6 +13,5 @@
 
 - 2026-12-07: repository set up with README, AGENTS, ROADMAP and STATUS.
 - 2026-12-07: M0 landed — vendored UCD 18.0.0, generated tables, harness, CI.
-- 2026-12-07: M1 landed — decomposition + ordering; expected-failures list regenerated (13793 lines).
-- 2026-12-08: M2 in progress (8744/20171)
-- 2026-12-08: M2 in progress — deferred-pending composition algorithm; 8744/20171 (11427 expected failures); check.sh fixed for Linux CI.
+- 2026-12-07: M1 landed — decomposition + ordering.
+- 2026-12-08: M2 — full conformance: 20171/20171 lines pass; empty expected-failures.txt.

@@ -116,35 +116,21 @@ public enum UnicodeNormalization {
             while j < codepoints.count {
                 let cp = codepoints[j]
                 let cc = ccc(of: cp)
-                let curCCC = ccc(of: current)
-                if pendingMaxCCC == 0 {
-                    // No pending marks — try composition (any ccc, incl. Mc vowels)
-                    if let composed = UnicodeNormalizationData.compositionTable[(UInt64(current) << 32) | UInt64(cp)],
-                       !UnicodeNormalizationData.compositionExclusions.contains(composed) {
-                        current = composed
-                        j += 1
-                        continue
-                    }
-                }
-                if cc == 0 {
-                    out.append(current)
-                    out.append(contentsOf: pending)
-                    i = j
-                    done = true
-                    break
-                }
-                if cc <= pendingMaxCCC || cc <= curCCC {
-                    out.append(current)
-                    out.append(contentsOf: pending)
-                    i = j
-                    done = true
-                    break
-                }
-                if let composed = UnicodeNormalizationData.compositionTable[(UInt64(current) << 32) | UInt64(cp)],
+                // Try composition (only when the mark is higher than pending max).
+                if (cc > pendingMaxCCC || pending.isEmpty),
+                   let composed = UnicodeNormalizationData.compositionTable[(UInt64(current) << 32) | UInt64(cp)],
                    !UnicodeNormalizationData.compositionExclusions.contains(composed) {
                     current = composed
                     j += 1
                     continue
+                }
+                if cc == 0 {
+                    // New starter: flush current + pending, restart with cp.
+                    out.append(current)
+                    out.append(contentsOf: pending)
+                    i = j
+                    done = true
+                    break
                 }
                 pending.append(cp)
                 if cc > pendingMaxCCC { pendingMaxCCC = cc }
