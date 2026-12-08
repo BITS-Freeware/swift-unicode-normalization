@@ -106,8 +106,7 @@ def parse_case_folding():
             # simple mapping for F-status chars is implicit (unchanged); we omit
         elif status == "S":
             simple[cp] = full_list
-            if cp not in full:
-                full[cp] = full_list
+            # S-only chars (no F line) have no full folding; full = unchanged (omit)
         elif status == "T":
             # Turkish variant; handled separately in code, not in default folding
             pass
