@@ -113,6 +113,44 @@ def parse_case_folding():
             pass
     return full, simple
 
+
+def parse_turkic_folding():
+    turkic = {}
+    for line in (UCD / "CaseFolding.txt").read_text().splitlines():
+        line = line.split("#")[0].strip()
+        if not line:
+            continue
+        parts = [p.strip() for p in line.split(";")]
+        cp = int(parts[0].strip(), 16)
+        status = parts[1].strip().split()[0] if len(parts) > 1 else ""
+        mapping = parts[2].strip() if len(parts) > 2 else ""
+        if status != "T":
+            continue
+        turkic[cp] = [int(h, 16) for h in mapping.split()]
+    return turkic
+
+def parse_nfkc_casefold():
+    text = (UCD / "DerivedNormalizationProps.txt").read_text()
+    start = text.index("# Derived Property:   NFKC_Casefold")
+    end = text.index("# Derived Property:", start + 1)
+    out = {}
+    for line in text[start:end].splitlines():
+        line = line.split("#")[0].strip()
+        if not line:
+            continue
+        parts = [p.strip() for p in line.split(";")]
+        rng = parts[0].strip()
+        mapping = parts[2].strip() if len(parts) > 2 else ""
+        if ".." in rng:
+            a, b = rng.split("..")
+            lo, hi = int(a, 16), int(b, 16)
+        else:
+            lo = hi = int(rng, 16)
+        m = [int(h, 16) for h in mapping.split()] if mapping else []
+        for cp in range(lo, hi + 1):
+            out[cp] = m
+    return out
+
 def write_file(name, body):
     target = ROOT / "Sources" / "UnicodeNormalization" / name
     target.write_text(
@@ -127,6 +165,8 @@ def main():
     qc = parse_qc()
     excl = parse_exclusions()
     fold_full, fold_simple = parse_case_folding()
+    turkic = parse_turkic_folding()
+    nfkc_cf = parse_nfkc_casefold()
 
     by_ccc = {}
     for cp, v in ccc.items():
@@ -226,6 +266,22 @@ def main():
 
     for fname, label in [("nfcQC", "NFC_QC"), ("nfdQC", "NFD_QC"), ("nfkcQC", "NFKC_QC"), ("nfkdQC", "NFKD_QC")]:
         write_file(f"GeneratedQC_{fname}.swift", qc_range_block(fname, qc[label]))
+
+    # Case folding (full default, simple default, Turkic variant, NFKC_Casefold)
+    write_file("GeneratedCaseFolding.swift",
+               fold_block("fullCaseFolding", fold_full) + "\n\n" +
+               fold_block("simpleCaseFolding", fold_simple) + "\n\n" +
+               fold_block("turkicCaseFolding", turkic))
+
+    def nfkc_block(name, table):
+        lines = [f"    static let {name}: [UInt32: [UInt32]] = ["]
+        for cp in sorted(table):
+            m = ", ".join(f"0x{h:04X}" for h in table[cp])
+            lines.append(f"        0x{cp:04X}: [{m}],")
+        lines.append("    ]")
+        return "\n".join(lines)
+
+    write_file("GeneratedNFKC_Casefold.swift", nfkc_block("nfkcCasefold", nfkc_cf))
 
 if __name__ == "__main__":
     main()

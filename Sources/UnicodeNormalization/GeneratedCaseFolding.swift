@@ -3146,4 +3146,9 @@ extension UnicodeNormalizationData {
         0x1E920: [0x1E942],
         0x1E921: [0x1E943],
     ]
+
+    static let turkicCaseFolding: [UInt32: [UInt32]] = [
+        0x0049: [0x0131],
+        0x0130: [0x0069],
+    ]
 }
