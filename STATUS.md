@@ -4,9 +4,9 @@
 - **Last done (M7):** README API guide with examples verified by `READMEExamplesTests` (5 tests); `CHANGELOG.md` for 0.1.0. check.sh green, conformance 20171/20171, 23 unit tests pass.
 - **Last done (M6):** benchmark (Bench target + `check.sh --quick`), `docs/PERF.md` with real numbers (Apple M6, release build); `isNormalized` fast path fixed (pure-ASCII shortcut + No early-exit; all-Yes is NOT sound); `quickCheckQC` default kept at MAYBE (3) for unlisted code points so the streaming `isSafeBoundary` guard stays conservative. check.sh green, conformance 20171/20171, all 18 unit tests pass.
 - **Last done (M5):** caseless matching: default (D145), canonical (D146), compatibility (D147), and identifier (NFKC_Casefold) matching, each with unit tests including where default and canonical differ (NFD vs NFC é). check.sh green, conformance 20171/20171.
-- **Next step:** M7 — wait for CI green on the M7 commit (b3de5c5), then tag `v0.1.0` and push the tag; then list "Move to BITS-Freeware" under Needs the Maintainer.
-- **Blocked on:** CI. The M7 commit is pushed; waiting on a green run on both platforms before tagging.
-- **CI note (2026-12-10):** GitHub-hosted runners are flaky: ubuntu runners SIGTERM'd (exit 143) ~60–73s into the build, and a macOS arm64 runner was cancelled for capacity constraints (run 48572810024). Local `check.sh` is fully green (clean regenerate, build, all 23 tests, conformance 20171/20171), so local checks are the gate until the runner outage clears.
+- **Next step:** M7 — tag `v0.1.0` and push the tag once CI is green on both platforms; then list "Move to BITS-Freeware" under Needs the Maintainer.
+- **Blocked on:** CI. The M7 commit (c5f1e20) is pushed and local `check.sh` is fully green, but GitHub-hosted runners are down: three consecutive runs (48572810024, 48583450068, 48588003390) all failed on infra (ubuntu SIGTERM'd exit 143 mid-build; macOS arm64 cancelled for capacity). Bounded checks exhausted (3 over ~30 min); re-check on the next wakeup and tag as soon as a run is green on both platforms.
+- **CI note (2026-12-10):** GitHub-hosted runners are flaky: ubuntu runners SIGTERM'd (exit 143) ~60–73s into the build, and a macOS arm64 runner was cancelled for capacity constraints. Local `check.sh` is fully green (clean regenerate, build, all 23 tests, conformance 20171/20171), so local checks are the gate until the runner outage clears.
 
 ## Needs the Maintainer
 
