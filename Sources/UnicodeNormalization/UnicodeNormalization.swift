@@ -221,6 +221,61 @@ public enum UnicodeNormalization {
         return String(out)
     }
 
+    // MARK: - Caseless matching (UAX #44, D145 to D147)
+
+    /// Caseless matching compares two strings after applying the matching
+    /// transform to each. The four transforms are:
+    /// - default: full case fold (D145).
+    /// - canonical: NFC, then full case fold (D146).
+    /// - compatibility: NFKC, then full case fold (D147).
+    /// - identifier: NFKC_Casefold (the precomputed mapping from
+    ///   DerivedNormalizationProps.txt), used for identifier matching.
+    public enum CaselessMatching: Sendable {
+        case `default`
+        case canonical
+        case compatibility
+        case identifier
+    }
+
+    /// Default caseless matching (D145): compare after full case folding.
+    public static func defaultCaselessMatch(_ a: String, _ b: String) -> Bool {
+        scalarsEqual(fullCaseFold(a), fullCaseFold(b))
+    }
+
+    /// Canonical caseless matching (D146): compare after NFC and full case
+    /// folding. This is the default for most comparisons; it differs from
+    /// default caseless matching when the two strings are canonically equal
+    /// but in different normalization forms.
+    public static func canonicalCaselessMatch(_ a: String, _ b: String) -> Bool {
+        let fa = fullCaseFold(normalize(a, to: .nfc))
+        let fb = fullCaseFold(normalize(b, to: .nfc))
+        return scalarsEqual(fa, fb)
+    }
+
+    /// Compatibility caseless matching (D147): compare after NFKC and full
+    /// case folding. This also matches strings that differ only by
+    /// compatibility decompositions (for example "ß" and "ss").
+    public static func compatibilityCaselessMatch(_ a: String, _ b: String) -> Bool {
+        let fa = fullCaseFold(normalize(a, to: .nfkc))
+        let fb = fullCaseFold(normalize(b, to: .nfkc))
+        return scalarsEqual(fa, fb)
+    }
+
+    /// Identifier caseless matching: compare after NFKC_Casefold.
+    public static func identifierCaselessMatch(_ a: String, _ b: String) -> Bool {
+        scalarsEqual(nfkcCasefold(a), nfkcCasefold(b))
+    }
+
+    /// Caseless matching for the given mode.
+    public static func caselessMatch(_ a: String, _ b: String, _ mode: CaselessMatching) -> Bool {
+        switch mode {
+        case .default: return defaultCaselessMatch(a, b)
+        case .canonical: return canonicalCaselessMatch(a, b)
+        case .compatibility: return compatibilityCaselessMatch(a, b)
+        case .identifier: return identifierCaselessMatch(a, b)
+        }
+    }
+
     public static func normalize(_ string: String, to form: NormalizationForm) -> String {
         // Fast path: every scalar reports QC YES — the string is already normalized
         var allYes = true
