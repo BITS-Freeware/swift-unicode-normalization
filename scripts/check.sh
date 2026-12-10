@@ -9,7 +9,12 @@ fi
 
 echo "== regenerate tables =="
 python3 scripts/generate-tables.py
-git diff --exit-code Sources/UnicodeNormalization/GeneratedTables.swift
+# Every generated file must match what the generator writes now.
+if [ -n "$(git status --porcelain -- Sources/UnicodeNormalization/)" ]; then
+  git status --short -- Sources/UnicodeNormalization/
+  echo "error: generated tables differ from scripts/generate-tables.py output" >&2
+  exit 1
+fi
 
 echo "== build =="
 swift build

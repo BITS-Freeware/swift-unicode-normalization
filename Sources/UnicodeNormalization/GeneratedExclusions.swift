@@ -2,1126 +2,1126 @@
 import Foundation
 
 extension UnicodeNormalizationData {
-    static let compositionExclusions: Set<UInt32> = [
-        0x0340,
-        0x0341,
-        0x0343,
-        0x0344,
-        0x0374,
-        0x037E,
-        0x0387,
-        0x0958,
-        0x0959,
-        0x095A,
-        0x095B,
-        0x095C,
-        0x095D,
-        0x095E,
-        0x095F,
-        0x09DC,
-        0x09DD,
-        0x09DF,
-        0x0A33,
-        0x0A36,
-        0x0A59,
-        0x0A5A,
-        0x0A5B,
-        0x0A5E,
-        0x0B5C,
-        0x0B5D,
-        0x0F43,
-        0x0F4D,
-        0x0F52,
-        0x0F57,
-        0x0F5C,
-        0x0F69,
-        0x0F73,
-        0x0F75,
-        0x0F76,
-        0x0F78,
-        0x0F81,
-        0x0F93,
-        0x0F9D,
-        0x0FA2,
-        0x0FA7,
-        0x0FAC,
-        0x0FB9,
-        0x1F71,
-        0x1F73,
-        0x1F75,
-        0x1F77,
-        0x1F79,
-        0x1F7B,
-        0x1F7D,
-        0x1FBB,
-        0x1FBE,
-        0x1FC9,
-        0x1FCB,
-        0x1FD3,
-        0x1FDB,
-        0x1FE3,
-        0x1FEB,
-        0x1FEE,
-        0x1FEF,
-        0x1FF9,
-        0x1FFB,
-        0x1FFD,
-        0x2000,
-        0x2001,
-        0x2126,
-        0x212A,
-        0x212B,
-        0x2329,
-        0x232A,
-        0x2ADC,
-        0xF900,
-        0xF901,
-        0xF902,
-        0xF903,
-        0xF904,
-        0xF905,
-        0xF906,
-        0xF907,
-        0xF908,
-        0xF909,
-        0xF90A,
-        0xF90B,
-        0xF90C,
-        0xF90D,
-        0xF90E,
-        0xF90F,
-        0xF910,
-        0xF911,
-        0xF912,
-        0xF913,
-        0xF914,
-        0xF915,
-        0xF916,
-        0xF917,
-        0xF918,
-        0xF919,
-        0xF91A,
-        0xF91B,
-        0xF91C,
-        0xF91D,
-        0xF91E,
-        0xF91F,
-        0xF920,
-        0xF921,
-        0xF922,
-        0xF923,
-        0xF924,
-        0xF925,
-        0xF926,
-        0xF927,
-        0xF928,
-        0xF929,
-        0xF92A,
-        0xF92B,
-        0xF92C,
-        0xF92D,
-        0xF92E,
-        0xF92F,
-        0xF930,
-        0xF931,
-        0xF932,
-        0xF933,
-        0xF934,
-        0xF935,
-        0xF936,
-        0xF937,
-        0xF938,
-        0xF939,
-        0xF93A,
-        0xF93B,
-        0xF93C,
-        0xF93D,
-        0xF93E,
-        0xF93F,
-        0xF940,
-        0xF941,
-        0xF942,
-        0xF943,
-        0xF944,
-        0xF945,
-        0xF946,
-        0xF947,
-        0xF948,
-        0xF949,
-        0xF94A,
-        0xF94B,
-        0xF94C,
-        0xF94D,
-        0xF94E,
-        0xF94F,
-        0xF950,
-        0xF951,
-        0xF952,
-        0xF953,
-        0xF954,
-        0xF955,
-        0xF956,
-        0xF957,
-        0xF958,
-        0xF959,
-        0xF95A,
-        0xF95B,
-        0xF95C,
-        0xF95D,
-        0xF95E,
-        0xF95F,
-        0xF960,
-        0xF961,
-        0xF962,
-        0xF963,
-        0xF964,
-        0xF965,
-        0xF966,
-        0xF967,
-        0xF968,
-        0xF969,
-        0xF96A,
-        0xF96B,
-        0xF96C,
-        0xF96D,
-        0xF96E,
-        0xF96F,
-        0xF970,
-        0xF971,
-        0xF972,
-        0xF973,
-        0xF974,
-        0xF975,
-        0xF976,
-        0xF977,
-        0xF978,
-        0xF979,
-        0xF97A,
-        0xF97B,
-        0xF97C,
-        0xF97D,
-        0xF97E,
-        0xF97F,
-        0xF980,
-        0xF981,
-        0xF982,
-        0xF983,
-        0xF984,
-        0xF985,
-        0xF986,
-        0xF987,
-        0xF988,
-        0xF989,
-        0xF98A,
-        0xF98B,
-        0xF98C,
-        0xF98D,
-        0xF98E,
-        0xF98F,
-        0xF990,
-        0xF991,
-        0xF992,
-        0xF993,
-        0xF994,
-        0xF995,
-        0xF996,
-        0xF997,
-        0xF998,
-        0xF999,
-        0xF99A,
-        0xF99B,
-        0xF99C,
-        0xF99D,
-        0xF99E,
-        0xF99F,
-        0xF9A0,
-        0xF9A1,
-        0xF9A2,
-        0xF9A3,
-        0xF9A4,
-        0xF9A5,
-        0xF9A6,
-        0xF9A7,
-        0xF9A8,
-        0xF9A9,
-        0xF9AA,
-        0xF9AB,
-        0xF9AC,
-        0xF9AD,
-        0xF9AE,
-        0xF9AF,
-        0xF9B0,
-        0xF9B1,
-        0xF9B2,
-        0xF9B3,
-        0xF9B4,
-        0xF9B5,
-        0xF9B6,
-        0xF9B7,
-        0xF9B8,
-        0xF9B9,
-        0xF9BA,
-        0xF9BB,
-        0xF9BC,
-        0xF9BD,
-        0xF9BE,
-        0xF9BF,
-        0xF9C0,
-        0xF9C1,
-        0xF9C2,
-        0xF9C3,
-        0xF9C4,
-        0xF9C5,
-        0xF9C6,
-        0xF9C7,
-        0xF9C8,
-        0xF9C9,
-        0xF9CA,
-        0xF9CB,
-        0xF9CC,
-        0xF9CD,
-        0xF9CE,
-        0xF9CF,
-        0xF9D0,
-        0xF9D1,
-        0xF9D2,
-        0xF9D3,
-        0xF9D4,
-        0xF9D5,
-        0xF9D6,
-        0xF9D7,
-        0xF9D8,
-        0xF9D9,
-        0xF9DA,
-        0xF9DB,
-        0xF9DC,
-        0xF9DD,
-        0xF9DE,
-        0xF9DF,
-        0xF9E0,
-        0xF9E1,
-        0xF9E2,
-        0xF9E3,
-        0xF9E4,
-        0xF9E5,
-        0xF9E6,
-        0xF9E7,
-        0xF9E8,
-        0xF9E9,
-        0xF9EA,
-        0xF9EB,
-        0xF9EC,
-        0xF9ED,
-        0xF9EE,
-        0xF9EF,
-        0xF9F0,
-        0xF9F1,
-        0xF9F2,
-        0xF9F3,
-        0xF9F4,
-        0xF9F5,
-        0xF9F6,
-        0xF9F7,
-        0xF9F8,
-        0xF9F9,
-        0xF9FA,
-        0xF9FB,
-        0xF9FC,
-        0xF9FD,
-        0xF9FE,
-        0xF9FF,
-        0xFA00,
-        0xFA01,
-        0xFA02,
-        0xFA03,
-        0xFA04,
-        0xFA05,
-        0xFA06,
-        0xFA07,
-        0xFA08,
-        0xFA09,
-        0xFA0A,
-        0xFA0B,
-        0xFA0C,
-        0xFA0D,
-        0xFA10,
-        0xFA12,
-        0xFA15,
-        0xFA16,
-        0xFA17,
-        0xFA18,
-        0xFA19,
-        0xFA1A,
-        0xFA1B,
-        0xFA1C,
-        0xFA1D,
-        0xFA1E,
-        0xFA20,
-        0xFA22,
-        0xFA25,
-        0xFA26,
-        0xFA2A,
-        0xFA2B,
-        0xFA2C,
-        0xFA2D,
-        0xFA2E,
-        0xFA2F,
-        0xFA30,
-        0xFA31,
-        0xFA32,
-        0xFA33,
-        0xFA34,
-        0xFA35,
-        0xFA36,
-        0xFA37,
-        0xFA38,
-        0xFA39,
-        0xFA3A,
-        0xFA3B,
-        0xFA3C,
-        0xFA3D,
-        0xFA3E,
-        0xFA3F,
-        0xFA40,
-        0xFA41,
-        0xFA42,
-        0xFA43,
-        0xFA44,
-        0xFA45,
-        0xFA46,
-        0xFA47,
-        0xFA48,
-        0xFA49,
-        0xFA4A,
-        0xFA4B,
-        0xFA4C,
-        0xFA4D,
-        0xFA4E,
-        0xFA4F,
-        0xFA50,
-        0xFA51,
-        0xFA52,
-        0xFA53,
-        0xFA54,
-        0xFA55,
-        0xFA56,
-        0xFA57,
-        0xFA58,
-        0xFA59,
-        0xFA5A,
-        0xFA5B,
-        0xFA5C,
-        0xFA5D,
-        0xFA5E,
-        0xFA5F,
-        0xFA60,
-        0xFA61,
-        0xFA62,
-        0xFA63,
-        0xFA64,
-        0xFA65,
-        0xFA66,
-        0xFA67,
-        0xFA68,
-        0xFA69,
-        0xFA6A,
-        0xFA6B,
-        0xFA6C,
-        0xFA6D,
-        0xFA70,
-        0xFA71,
-        0xFA72,
-        0xFA73,
-        0xFA74,
-        0xFA75,
-        0xFA76,
-        0xFA77,
-        0xFA78,
-        0xFA79,
-        0xFA7A,
-        0xFA7B,
-        0xFA7C,
-        0xFA7D,
-        0xFA7E,
-        0xFA7F,
-        0xFA80,
-        0xFA81,
-        0xFA82,
-        0xFA83,
-        0xFA84,
-        0xFA85,
-        0xFA86,
-        0xFA87,
-        0xFA88,
-        0xFA89,
-        0xFA8A,
-        0xFA8B,
-        0xFA8C,
-        0xFA8D,
-        0xFA8E,
-        0xFA8F,
-        0xFA90,
-        0xFA91,
-        0xFA92,
-        0xFA93,
-        0xFA94,
-        0xFA95,
-        0xFA96,
-        0xFA97,
-        0xFA98,
-        0xFA99,
-        0xFA9A,
-        0xFA9B,
-        0xFA9C,
-        0xFA9D,
-        0xFA9E,
-        0xFA9F,
-        0xFAA0,
-        0xFAA1,
-        0xFAA2,
-        0xFAA3,
-        0xFAA4,
-        0xFAA5,
-        0xFAA6,
-        0xFAA7,
-        0xFAA8,
-        0xFAA9,
-        0xFAAA,
-        0xFAAB,
-        0xFAAC,
-        0xFAAD,
-        0xFAAE,
-        0xFAAF,
-        0xFAB0,
-        0xFAB1,
-        0xFAB2,
-        0xFAB3,
-        0xFAB4,
-        0xFAB5,
-        0xFAB6,
-        0xFAB7,
-        0xFAB8,
-        0xFAB9,
-        0xFABA,
-        0xFABB,
-        0xFABC,
-        0xFABD,
-        0xFABE,
-        0xFABF,
-        0xFAC0,
-        0xFAC1,
-        0xFAC2,
-        0xFAC3,
-        0xFAC4,
-        0xFAC5,
-        0xFAC6,
-        0xFAC7,
-        0xFAC8,
-        0xFAC9,
-        0xFACA,
-        0xFACB,
-        0xFACC,
-        0xFACD,
-        0xFACE,
-        0xFACF,
-        0xFAD0,
-        0xFAD1,
-        0xFAD2,
-        0xFAD3,
-        0xFAD4,
-        0xFAD5,
-        0xFAD6,
-        0xFAD7,
-        0xFAD8,
-        0xFAD9,
-        0xFB1D,
-        0xFB1F,
-        0xFB2A,
-        0xFB2B,
-        0xFB2C,
-        0xFB2D,
-        0xFB2E,
-        0xFB2F,
-        0xFB30,
-        0xFB31,
-        0xFB32,
-        0xFB33,
-        0xFB34,
-        0xFB35,
-        0xFB36,
-        0xFB38,
-        0xFB39,
-        0xFB3A,
-        0xFB3B,
-        0xFB3C,
-        0xFB3E,
-        0xFB40,
-        0xFB41,
-        0xFB43,
-        0xFB44,
-        0xFB46,
-        0xFB47,
-        0xFB48,
-        0xFB49,
-        0xFB4A,
-        0xFB4B,
-        0xFB4C,
-        0xFB4D,
-        0xFB4E,
-        0x1D15E,
-        0x1D15F,
-        0x1D160,
-        0x1D161,
-        0x1D162,
-        0x1D163,
-        0x1D164,
-        0x1D1BB,
-        0x1D1BC,
-        0x1D1BD,
-        0x1D1BE,
-        0x1D1BF,
-        0x1D1C0,
-        0x2F800,
-        0x2F801,
-        0x2F802,
-        0x2F803,
-        0x2F804,
-        0x2F805,
-        0x2F806,
-        0x2F807,
-        0x2F808,
-        0x2F809,
-        0x2F80A,
-        0x2F80B,
-        0x2F80C,
-        0x2F80D,
-        0x2F80E,
-        0x2F80F,
-        0x2F810,
-        0x2F811,
-        0x2F812,
-        0x2F813,
-        0x2F814,
-        0x2F815,
-        0x2F816,
-        0x2F817,
-        0x2F818,
-        0x2F819,
-        0x2F81A,
-        0x2F81B,
-        0x2F81C,
-        0x2F81D,
-        0x2F81E,
-        0x2F81F,
-        0x2F820,
-        0x2F821,
-        0x2F822,
-        0x2F823,
-        0x2F824,
-        0x2F825,
-        0x2F826,
-        0x2F827,
-        0x2F828,
-        0x2F829,
-        0x2F82A,
-        0x2F82B,
-        0x2F82C,
-        0x2F82D,
-        0x2F82E,
-        0x2F82F,
-        0x2F830,
-        0x2F831,
-        0x2F832,
-        0x2F833,
-        0x2F834,
-        0x2F835,
-        0x2F836,
-        0x2F837,
-        0x2F838,
-        0x2F839,
-        0x2F83A,
-        0x2F83B,
-        0x2F83C,
-        0x2F83D,
-        0x2F83E,
-        0x2F83F,
-        0x2F840,
-        0x2F841,
-        0x2F842,
-        0x2F843,
-        0x2F844,
-        0x2F845,
-        0x2F846,
-        0x2F847,
-        0x2F848,
-        0x2F849,
-        0x2F84A,
-        0x2F84B,
-        0x2F84C,
-        0x2F84D,
-        0x2F84E,
-        0x2F84F,
-        0x2F850,
-        0x2F851,
-        0x2F852,
-        0x2F853,
-        0x2F854,
-        0x2F855,
-        0x2F856,
-        0x2F857,
-        0x2F858,
-        0x2F859,
-        0x2F85A,
-        0x2F85B,
-        0x2F85C,
-        0x2F85D,
-        0x2F85E,
-        0x2F85F,
-        0x2F860,
-        0x2F861,
-        0x2F862,
-        0x2F863,
-        0x2F864,
-        0x2F865,
-        0x2F866,
-        0x2F867,
-        0x2F868,
-        0x2F869,
-        0x2F86A,
-        0x2F86B,
-        0x2F86C,
-        0x2F86D,
-        0x2F86E,
-        0x2F86F,
-        0x2F870,
-        0x2F871,
-        0x2F872,
-        0x2F873,
-        0x2F874,
-        0x2F875,
-        0x2F876,
-        0x2F877,
-        0x2F878,
-        0x2F879,
-        0x2F87A,
-        0x2F87B,
-        0x2F87C,
-        0x2F87D,
-        0x2F87E,
-        0x2F87F,
-        0x2F880,
-        0x2F881,
-        0x2F882,
-        0x2F883,
-        0x2F884,
-        0x2F885,
-        0x2F886,
-        0x2F887,
-        0x2F888,
-        0x2F889,
-        0x2F88A,
-        0x2F88B,
-        0x2F88C,
-        0x2F88D,
-        0x2F88E,
-        0x2F88F,
-        0x2F890,
-        0x2F891,
-        0x2F892,
-        0x2F893,
-        0x2F894,
-        0x2F895,
-        0x2F896,
-        0x2F897,
-        0x2F898,
-        0x2F899,
-        0x2F89A,
-        0x2F89B,
-        0x2F89C,
-        0x2F89D,
-        0x2F89E,
-        0x2F89F,
-        0x2F8A0,
-        0x2F8A1,
-        0x2F8A2,
-        0x2F8A3,
-        0x2F8A4,
-        0x2F8A5,
-        0x2F8A6,
-        0x2F8A7,
-        0x2F8A8,
-        0x2F8A9,
-        0x2F8AA,
-        0x2F8AB,
-        0x2F8AC,
-        0x2F8AD,
-        0x2F8AE,
-        0x2F8AF,
-        0x2F8B0,
-        0x2F8B1,
-        0x2F8B2,
-        0x2F8B3,
-        0x2F8B4,
-        0x2F8B5,
-        0x2F8B6,
-        0x2F8B7,
-        0x2F8B8,
-        0x2F8B9,
-        0x2F8BA,
-        0x2F8BB,
-        0x2F8BC,
-        0x2F8BD,
-        0x2F8BE,
-        0x2F8BF,
-        0x2F8C0,
-        0x2F8C1,
-        0x2F8C2,
-        0x2F8C3,
-        0x2F8C4,
-        0x2F8C5,
-        0x2F8C6,
-        0x2F8C7,
-        0x2F8C8,
-        0x2F8C9,
-        0x2F8CA,
-        0x2F8CB,
-        0x2F8CC,
-        0x2F8CD,
-        0x2F8CE,
-        0x2F8CF,
-        0x2F8D0,
-        0x2F8D1,
-        0x2F8D2,
-        0x2F8D3,
-        0x2F8D4,
-        0x2F8D5,
-        0x2F8D6,
-        0x2F8D7,
-        0x2F8D8,
-        0x2F8D9,
-        0x2F8DA,
-        0x2F8DB,
-        0x2F8DC,
-        0x2F8DD,
-        0x2F8DE,
-        0x2F8DF,
-        0x2F8E0,
-        0x2F8E1,
-        0x2F8E2,
-        0x2F8E3,
-        0x2F8E4,
-        0x2F8E5,
-        0x2F8E6,
-        0x2F8E7,
-        0x2F8E8,
-        0x2F8E9,
-        0x2F8EA,
-        0x2F8EB,
-        0x2F8EC,
-        0x2F8ED,
-        0x2F8EE,
-        0x2F8EF,
-        0x2F8F0,
-        0x2F8F1,
-        0x2F8F2,
-        0x2F8F3,
-        0x2F8F4,
-        0x2F8F5,
-        0x2F8F6,
-        0x2F8F7,
-        0x2F8F8,
-        0x2F8F9,
-        0x2F8FA,
-        0x2F8FB,
-        0x2F8FC,
-        0x2F8FD,
-        0x2F8FE,
-        0x2F8FF,
-        0x2F900,
-        0x2F901,
-        0x2F902,
-        0x2F903,
-        0x2F904,
-        0x2F905,
-        0x2F906,
-        0x2F907,
-        0x2F908,
-        0x2F909,
-        0x2F90A,
-        0x2F90B,
-        0x2F90C,
-        0x2F90D,
-        0x2F90E,
-        0x2F90F,
-        0x2F910,
-        0x2F911,
-        0x2F912,
-        0x2F913,
-        0x2F914,
-        0x2F915,
-        0x2F916,
-        0x2F917,
-        0x2F918,
-        0x2F919,
-        0x2F91A,
-        0x2F91B,
-        0x2F91C,
-        0x2F91D,
-        0x2F91E,
-        0x2F91F,
-        0x2F920,
-        0x2F921,
-        0x2F922,
-        0x2F923,
-        0x2F924,
-        0x2F925,
-        0x2F926,
-        0x2F927,
-        0x2F928,
-        0x2F929,
-        0x2F92A,
-        0x2F92B,
-        0x2F92C,
-        0x2F92D,
-        0x2F92E,
-        0x2F92F,
-        0x2F930,
-        0x2F931,
-        0x2F932,
-        0x2F933,
-        0x2F934,
-        0x2F935,
-        0x2F936,
-        0x2F937,
-        0x2F938,
-        0x2F939,
-        0x2F93A,
-        0x2F93B,
-        0x2F93C,
-        0x2F93D,
-        0x2F93E,
-        0x2F93F,
-        0x2F940,
-        0x2F941,
-        0x2F942,
-        0x2F943,
-        0x2F944,
-        0x2F945,
-        0x2F946,
-        0x2F947,
-        0x2F948,
-        0x2F949,
-        0x2F94A,
-        0x2F94B,
-        0x2F94C,
-        0x2F94D,
-        0x2F94E,
-        0x2F94F,
-        0x2F950,
-        0x2F951,
-        0x2F952,
-        0x2F953,
-        0x2F954,
-        0x2F955,
-        0x2F956,
-        0x2F957,
-        0x2F958,
-        0x2F959,
-        0x2F95A,
-        0x2F95B,
-        0x2F95C,
-        0x2F95D,
-        0x2F95E,
-        0x2F95F,
-        0x2F960,
-        0x2F961,
-        0x2F962,
-        0x2F963,
-        0x2F964,
-        0x2F965,
-        0x2F966,
-        0x2F967,
-        0x2F968,
-        0x2F969,
-        0x2F96A,
-        0x2F96B,
-        0x2F96C,
-        0x2F96D,
-        0x2F96E,
-        0x2F96F,
-        0x2F970,
-        0x2F971,
-        0x2F972,
-        0x2F973,
-        0x2F974,
-        0x2F975,
-        0x2F976,
-        0x2F977,
-        0x2F978,
-        0x2F979,
-        0x2F97A,
-        0x2F97B,
-        0x2F97C,
-        0x2F97D,
-        0x2F97E,
-        0x2F97F,
-        0x2F980,
-        0x2F981,
-        0x2F982,
-        0x2F983,
-        0x2F984,
-        0x2F985,
-        0x2F986,
-        0x2F987,
-        0x2F988,
-        0x2F989,
-        0x2F98A,
-        0x2F98B,
-        0x2F98C,
-        0x2F98D,
-        0x2F98E,
-        0x2F98F,
-        0x2F990,
-        0x2F991,
-        0x2F992,
-        0x2F993,
-        0x2F994,
-        0x2F995,
-        0x2F996,
-        0x2F997,
-        0x2F998,
-        0x2F999,
-        0x2F99A,
-        0x2F99B,
-        0x2F99C,
-        0x2F99D,
-        0x2F99E,
-        0x2F99F,
-        0x2F9A0,
-        0x2F9A1,
-        0x2F9A2,
-        0x2F9A3,
-        0x2F9A4,
-        0x2F9A5,
-        0x2F9A6,
-        0x2F9A7,
-        0x2F9A8,
-        0x2F9A9,
-        0x2F9AA,
-        0x2F9AB,
-        0x2F9AC,
-        0x2F9AD,
-        0x2F9AE,
-        0x2F9AF,
-        0x2F9B0,
-        0x2F9B1,
-        0x2F9B2,
-        0x2F9B3,
-        0x2F9B4,
-        0x2F9B5,
-        0x2F9B6,
-        0x2F9B7,
-        0x2F9B8,
-        0x2F9B9,
-        0x2F9BA,
-        0x2F9BB,
-        0x2F9BC,
-        0x2F9BD,
-        0x2F9BE,
-        0x2F9BF,
-        0x2F9C0,
-        0x2F9C1,
-        0x2F9C2,
-        0x2F9C3,
-        0x2F9C4,
-        0x2F9C5,
-        0x2F9C6,
-        0x2F9C7,
-        0x2F9C8,
-        0x2F9C9,
-        0x2F9CA,
-        0x2F9CB,
-        0x2F9CC,
-        0x2F9CD,
-        0x2F9CE,
-        0x2F9CF,
-        0x2F9D0,
-        0x2F9D1,
-        0x2F9D2,
-        0x2F9D3,
-        0x2F9D4,
-        0x2F9D5,
-        0x2F9D6,
-        0x2F9D7,
-        0x2F9D8,
-        0x2F9D9,
-        0x2F9DA,
-        0x2F9DB,
-        0x2F9DC,
-        0x2F9DD,
-        0x2F9DE,
-        0x2F9DF,
-        0x2F9E0,
-        0x2F9E1,
-        0x2F9E2,
-        0x2F9E3,
-        0x2F9E4,
-        0x2F9E5,
-        0x2F9E6,
-        0x2F9E7,
-        0x2F9E8,
-        0x2F9E9,
-        0x2F9EA,
-        0x2F9EB,
-        0x2F9EC,
-        0x2F9ED,
-        0x2F9EE,
-        0x2F9EF,
-        0x2F9F0,
-        0x2F9F1,
-        0x2F9F2,
-        0x2F9F3,
-        0x2F9F4,
-        0x2F9F5,
-        0x2F9F6,
-        0x2F9F7,
-        0x2F9F8,
-        0x2F9F9,
-        0x2F9FA,
-        0x2F9FB,
-        0x2F9FC,
-        0x2F9FD,
-        0x2F9FE,
-        0x2F9FF,
-        0x2FA00,
-        0x2FA01,
-        0x2FA02,
-        0x2FA03,
-        0x2FA04,
-        0x2FA05,
-        0x2FA06,
-        0x2FA07,
-        0x2FA08,
-        0x2FA09,
-        0x2FA0A,
-        0x2FA0B,
-        0x2FA0C,
-        0x2FA0D,
-        0x2FA0E,
-        0x2FA0F,
-        0x2FA10,
-        0x2FA11,
-        0x2FA12,
-        0x2FA13,
-        0x2FA14,
-        0x2FA15,
-        0x2FA16,
-        0x2FA17,
-        0x2FA18,
-        0x2FA19,
-        0x2FA1A,
-        0x2FA1B,
-        0x2FA1C,
-        0x2FA1D,
-    ]
+    static let compositionExclusions: Set<UInt32> = TableDecoding.set("""
+0340
+0341
+0343
+0344
+0374
+037E
+0387
+0958
+0959
+095A
+095B
+095C
+095D
+095E
+095F
+09DC
+09DD
+09DF
+0A33
+0A36
+0A59
+0A5A
+0A5B
+0A5E
+0B5C
+0B5D
+0F43
+0F4D
+0F52
+0F57
+0F5C
+0F69
+0F73
+0F75
+0F76
+0F78
+0F81
+0F93
+0F9D
+0FA2
+0FA7
+0FAC
+0FB9
+1F71
+1F73
+1F75
+1F77
+1F79
+1F7B
+1F7D
+1FBB
+1FBE
+1FC9
+1FCB
+1FD3
+1FDB
+1FE3
+1FEB
+1FEE
+1FEF
+1FF9
+1FFB
+1FFD
+2000
+2001
+2126
+212A
+212B
+2329
+232A
+2ADC
+F900
+F901
+F902
+F903
+F904
+F905
+F906
+F907
+F908
+F909
+F90A
+F90B
+F90C
+F90D
+F90E
+F90F
+F910
+F911
+F912
+F913
+F914
+F915
+F916
+F917
+F918
+F919
+F91A
+F91B
+F91C
+F91D
+F91E
+F91F
+F920
+F921
+F922
+F923
+F924
+F925
+F926
+F927
+F928
+F929
+F92A
+F92B
+F92C
+F92D
+F92E
+F92F
+F930
+F931
+F932
+F933
+F934
+F935
+F936
+F937
+F938
+F939
+F93A
+F93B
+F93C
+F93D
+F93E
+F93F
+F940
+F941
+F942
+F943
+F944
+F945
+F946
+F947
+F948
+F949
+F94A
+F94B
+F94C
+F94D
+F94E
+F94F
+F950
+F951
+F952
+F953
+F954
+F955
+F956
+F957
+F958
+F959
+F95A
+F95B
+F95C
+F95D
+F95E
+F95F
+F960
+F961
+F962
+F963
+F964
+F965
+F966
+F967
+F968
+F969
+F96A
+F96B
+F96C
+F96D
+F96E
+F96F
+F970
+F971
+F972
+F973
+F974
+F975
+F976
+F977
+F978
+F979
+F97A
+F97B
+F97C
+F97D
+F97E
+F97F
+F980
+F981
+F982
+F983
+F984
+F985
+F986
+F987
+F988
+F989
+F98A
+F98B
+F98C
+F98D
+F98E
+F98F
+F990
+F991
+F992
+F993
+F994
+F995
+F996
+F997
+F998
+F999
+F99A
+F99B
+F99C
+F99D
+F99E
+F99F
+F9A0
+F9A1
+F9A2
+F9A3
+F9A4
+F9A5
+F9A6
+F9A7
+F9A8
+F9A9
+F9AA
+F9AB
+F9AC
+F9AD
+F9AE
+F9AF
+F9B0
+F9B1
+F9B2
+F9B3
+F9B4
+F9B5
+F9B6
+F9B7
+F9B8
+F9B9
+F9BA
+F9BB
+F9BC
+F9BD
+F9BE
+F9BF
+F9C0
+F9C1
+F9C2
+F9C3
+F9C4
+F9C5
+F9C6
+F9C7
+F9C8
+F9C9
+F9CA
+F9CB
+F9CC
+F9CD
+F9CE
+F9CF
+F9D0
+F9D1
+F9D2
+F9D3
+F9D4
+F9D5
+F9D6
+F9D7
+F9D8
+F9D9
+F9DA
+F9DB
+F9DC
+F9DD
+F9DE
+F9DF
+F9E0
+F9E1
+F9E2
+F9E3
+F9E4
+F9E5
+F9E6
+F9E7
+F9E8
+F9E9
+F9EA
+F9EB
+F9EC
+F9ED
+F9EE
+F9EF
+F9F0
+F9F1
+F9F2
+F9F3
+F9F4
+F9F5
+F9F6
+F9F7
+F9F8
+F9F9
+F9FA
+F9FB
+F9FC
+F9FD
+F9FE
+F9FF
+FA00
+FA01
+FA02
+FA03
+FA04
+FA05
+FA06
+FA07
+FA08
+FA09
+FA0A
+FA0B
+FA0C
+FA0D
+FA10
+FA12
+FA15
+FA16
+FA17
+FA18
+FA19
+FA1A
+FA1B
+FA1C
+FA1D
+FA1E
+FA20
+FA22
+FA25
+FA26
+FA2A
+FA2B
+FA2C
+FA2D
+FA2E
+FA2F
+FA30
+FA31
+FA32
+FA33
+FA34
+FA35
+FA36
+FA37
+FA38
+FA39
+FA3A
+FA3B
+FA3C
+FA3D
+FA3E
+FA3F
+FA40
+FA41
+FA42
+FA43
+FA44
+FA45
+FA46
+FA47
+FA48
+FA49
+FA4A
+FA4B
+FA4C
+FA4D
+FA4E
+FA4F
+FA50
+FA51
+FA52
+FA53
+FA54
+FA55
+FA56
+FA57
+FA58
+FA59
+FA5A
+FA5B
+FA5C
+FA5D
+FA5E
+FA5F
+FA60
+FA61
+FA62
+FA63
+FA64
+FA65
+FA66
+FA67
+FA68
+FA69
+FA6A
+FA6B
+FA6C
+FA6D
+FA70
+FA71
+FA72
+FA73
+FA74
+FA75
+FA76
+FA77
+FA78
+FA79
+FA7A
+FA7B
+FA7C
+FA7D
+FA7E
+FA7F
+FA80
+FA81
+FA82
+FA83
+FA84
+FA85
+FA86
+FA87
+FA88
+FA89
+FA8A
+FA8B
+FA8C
+FA8D
+FA8E
+FA8F
+FA90
+FA91
+FA92
+FA93
+FA94
+FA95
+FA96
+FA97
+FA98
+FA99
+FA9A
+FA9B
+FA9C
+FA9D
+FA9E
+FA9F
+FAA0
+FAA1
+FAA2
+FAA3
+FAA4
+FAA5
+FAA6
+FAA7
+FAA8
+FAA9
+FAAA
+FAAB
+FAAC
+FAAD
+FAAE
+FAAF
+FAB0
+FAB1
+FAB2
+FAB3
+FAB4
+FAB5
+FAB6
+FAB7
+FAB8
+FAB9
+FABA
+FABB
+FABC
+FABD
+FABE
+FABF
+FAC0
+FAC1
+FAC2
+FAC3
+FAC4
+FAC5
+FAC6
+FAC7
+FAC8
+FAC9
+FACA
+FACB
+FACC
+FACD
+FACE
+FACF
+FAD0
+FAD1
+FAD2
+FAD3
+FAD4
+FAD5
+FAD6
+FAD7
+FAD8
+FAD9
+FB1D
+FB1F
+FB2A
+FB2B
+FB2C
+FB2D
+FB2E
+FB2F
+FB30
+FB31
+FB32
+FB33
+FB34
+FB35
+FB36
+FB38
+FB39
+FB3A
+FB3B
+FB3C
+FB3E
+FB40
+FB41
+FB43
+FB44
+FB46
+FB47
+FB48
+FB49
+FB4A
+FB4B
+FB4C
+FB4D
+FB4E
+1D15E
+1D15F
+1D160
+1D161
+1D162
+1D163
+1D164
+1D1BB
+1D1BC
+1D1BD
+1D1BE
+1D1BF
+1D1C0
+2F800
+2F801
+2F802
+2F803
+2F804
+2F805
+2F806
+2F807
+2F808
+2F809
+2F80A
+2F80B
+2F80C
+2F80D
+2F80E
+2F80F
+2F810
+2F811
+2F812
+2F813
+2F814
+2F815
+2F816
+2F817
+2F818
+2F819
+2F81A
+2F81B
+2F81C
+2F81D
+2F81E
+2F81F
+2F820
+2F821
+2F822
+2F823
+2F824
+2F825
+2F826
+2F827
+2F828
+2F829
+2F82A
+2F82B
+2F82C
+2F82D
+2F82E
+2F82F
+2F830
+2F831
+2F832
+2F833
+2F834
+2F835
+2F836
+2F837
+2F838
+2F839
+2F83A
+2F83B
+2F83C
+2F83D
+2F83E
+2F83F
+2F840
+2F841
+2F842
+2F843
+2F844
+2F845
+2F846
+2F847
+2F848
+2F849
+2F84A
+2F84B
+2F84C
+2F84D
+2F84E
+2F84F
+2F850
+2F851
+2F852
+2F853
+2F854
+2F855
+2F856
+2F857
+2F858
+2F859
+2F85A
+2F85B
+2F85C
+2F85D
+2F85E
+2F85F
+2F860
+2F861
+2F862
+2F863
+2F864
+2F865
+2F866
+2F867
+2F868
+2F869
+2F86A
+2F86B
+2F86C
+2F86D
+2F86E
+2F86F
+2F870
+2F871
+2F872
+2F873
+2F874
+2F875
+2F876
+2F877
+2F878
+2F879
+2F87A
+2F87B
+2F87C
+2F87D
+2F87E
+2F87F
+2F880
+2F881
+2F882
+2F883
+2F884
+2F885
+2F886
+2F887
+2F888
+2F889
+2F88A
+2F88B
+2F88C
+2F88D
+2F88E
+2F88F
+2F890
+2F891
+2F892
+2F893
+2F894
+2F895
+2F896
+2F897
+2F898
+2F899
+2F89A
+2F89B
+2F89C
+2F89D
+2F89E
+2F89F
+2F8A0
+2F8A1
+2F8A2
+2F8A3
+2F8A4
+2F8A5
+2F8A6
+2F8A7
+2F8A8
+2F8A9
+2F8AA
+2F8AB
+2F8AC
+2F8AD
+2F8AE
+2F8AF
+2F8B0
+2F8B1
+2F8B2
+2F8B3
+2F8B4
+2F8B5
+2F8B6
+2F8B7
+2F8B8
+2F8B9
+2F8BA
+2F8BB
+2F8BC
+2F8BD
+2F8BE
+2F8BF
+2F8C0
+2F8C1
+2F8C2
+2F8C3
+2F8C4
+2F8C5
+2F8C6
+2F8C7
+2F8C8
+2F8C9
+2F8CA
+2F8CB
+2F8CC
+2F8CD
+2F8CE
+2F8CF
+2F8D0
+2F8D1
+2F8D2
+2F8D3
+2F8D4
+2F8D5
+2F8D6
+2F8D7
+2F8D8
+2F8D9
+2F8DA
+2F8DB
+2F8DC
+2F8DD
+2F8DE
+2F8DF
+2F8E0
+2F8E1
+2F8E2
+2F8E3
+2F8E4
+2F8E5
+2F8E6
+2F8E7
+2F8E8
+2F8E9
+2F8EA
+2F8EB
+2F8EC
+2F8ED
+2F8EE
+2F8EF
+2F8F0
+2F8F1
+2F8F2
+2F8F3
+2F8F4
+2F8F5
+2F8F6
+2F8F7
+2F8F8
+2F8F9
+2F8FA
+2F8FB
+2F8FC
+2F8FD
+2F8FE
+2F8FF
+2F900
+2F901
+2F902
+2F903
+2F904
+2F905
+2F906
+2F907
+2F908
+2F909
+2F90A
+2F90B
+2F90C
+2F90D
+2F90E
+2F90F
+2F910
+2F911
+2F912
+2F913
+2F914
+2F915
+2F916
+2F917
+2F918
+2F919
+2F91A
+2F91B
+2F91C
+2F91D
+2F91E
+2F91F
+2F920
+2F921
+2F922
+2F923
+2F924
+2F925
+2F926
+2F927
+2F928
+2F929
+2F92A
+2F92B
+2F92C
+2F92D
+2F92E
+2F92F
+2F930
+2F931
+2F932
+2F933
+2F934
+2F935
+2F936
+2F937
+2F938
+2F939
+2F93A
+2F93B
+2F93C
+2F93D
+2F93E
+2F93F
+2F940
+2F941
+2F942
+2F943
+2F944
+2F945
+2F946
+2F947
+2F948
+2F949
+2F94A
+2F94B
+2F94C
+2F94D
+2F94E
+2F94F
+2F950
+2F951
+2F952
+2F953
+2F954
+2F955
+2F956
+2F957
+2F958
+2F959
+2F95A
+2F95B
+2F95C
+2F95D
+2F95E
+2F95F
+2F960
+2F961
+2F962
+2F963
+2F964
+2F965
+2F966
+2F967
+2F968
+2F969
+2F96A
+2F96B
+2F96C
+2F96D
+2F96E
+2F96F
+2F970
+2F971
+2F972
+2F973
+2F974
+2F975
+2F976
+2F977
+2F978
+2F979
+2F97A
+2F97B
+2F97C
+2F97D
+2F97E
+2F97F
+2F980
+2F981
+2F982
+2F983
+2F984
+2F985
+2F986
+2F987
+2F988
+2F989
+2F98A
+2F98B
+2F98C
+2F98D
+2F98E
+2F98F
+2F990
+2F991
+2F992
+2F993
+2F994
+2F995
+2F996
+2F997
+2F998
+2F999
+2F99A
+2F99B
+2F99C
+2F99D
+2F99E
+2F99F
+2F9A0
+2F9A1
+2F9A2
+2F9A3
+2F9A4
+2F9A5
+2F9A6
+2F9A7
+2F9A8
+2F9A9
+2F9AA
+2F9AB
+2F9AC
+2F9AD
+2F9AE
+2F9AF
+2F9B0
+2F9B1
+2F9B2
+2F9B3
+2F9B4
+2F9B5
+2F9B6
+2F9B7
+2F9B8
+2F9B9
+2F9BA
+2F9BB
+2F9BC
+2F9BD
+2F9BE
+2F9BF
+2F9C0
+2F9C1
+2F9C2
+2F9C3
+2F9C4
+2F9C5
+2F9C6
+2F9C7
+2F9C8
+2F9C9
+2F9CA
+2F9CB
+2F9CC
+2F9CD
+2F9CE
+2F9CF
+2F9D0
+2F9D1
+2F9D2
+2F9D3
+2F9D4
+2F9D5
+2F9D6
+2F9D7
+2F9D8
+2F9D9
+2F9DA
+2F9DB
+2F9DC
+2F9DD
+2F9DE
+2F9DF
+2F9E0
+2F9E1
+2F9E2
+2F9E3
+2F9E4
+2F9E5
+2F9E6
+2F9E7
+2F9E8
+2F9E9
+2F9EA
+2F9EB
+2F9EC
+2F9ED
+2F9EE
+2F9EF
+2F9F0
+2F9F1
+2F9F2
+2F9F3
+2F9F4
+2F9F5
+2F9F6
+2F9F7
+2F9F8
+2F9F9
+2F9FA
+2F9FB
+2F9FC
+2F9FD
+2F9FE
+2F9FF
+2FA00
+2FA01
+2FA02
+2FA03
+2FA04
+2FA05
+2FA06
+2FA07
+2FA08
+2FA09
+2FA0A
+2FA0B
+2FA0C
+2FA0D
+2FA0E
+2FA0F
+2FA10
+2FA11
+2FA12
+2FA13
+2FA14
+2FA15
+2FA16
+2FA17
+2FA18
+2FA19
+2FA1A
+2FA1B
+2FA1C
+2FA1D
+""")
 }
