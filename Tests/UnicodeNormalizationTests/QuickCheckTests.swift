@@ -38,4 +38,45 @@ final class QuickCheckTests: XCTestCase {
             }
         }
     }
+
+    // M6: already-normalized pure ASCII text must take the quick-check fast
+    // path (return true without a full normalization). Pure ASCII is trivially
+    // normalized in all four forms: no decompositions, no combining marks, no
+    // composition opportunities.
+    func testFastPathIsTakenForPureASCIIText() {
+        let ascii = String(repeating: "The quick brown fox jumps over the lazy dog. ", count: 1024)
+        for form in [NormalizationForm.nfc, .nfd, .nfkc, .nfkd] {
+            UnicodeNormalization.fastPathReturns = 0
+            let result = UnicodeNormalization.isNormalized(ascii, to: form)
+            XCTAssertTrue(result, "pure ASCII text must be normalized in \(form)")
+            XCTAssertEqual(UnicodeNormalization.fastPathReturns, 1,
+                           "fast path must be taken for pure ASCII text in \(form)")
+        }
+    }
+
+    // The quick check's "all Yes" is NOT a sound fast path: a string can have
+    // all-Yes scalars and still need canonical reordering. 036E (CCC 230) then
+    // 0319 (CCC 220) is a CCC violation; NFC must reorder to 0319 036E. Both
+    // scalars are QC-Yes (unlisted in the No and Maybe tables), so the fast
+    // path must NOT fire for this non-ASCII text; the full check must run and
+    // return false.
+    func testFastPathNotTakenForAllYESNonASCIIText() {
+        let cccViolation = "\u{036E}\u{0319}"
+        UnicodeNormalization.fastPathReturns = 0
+        let result = UnicodeNormalization.isNormalized(cccViolation, to: .nfc)
+        XCTAssertFalse(result, "CCC violation 036E 0319 must not be NFC-normalized")
+        XCTAssertEqual(UnicodeNormalization.fastPathReturns, 0,
+                       "fast path must not be taken for non-ASCII all-YES text")
+    }
+
+    // Control: text with a QC MAYBE scalar must NOT take the fast path; it
+    // falls through to a full normalization.
+    func testFastPathNotTakenForMaybeText() {
+        // "e" + combining acute (U+0301) is QC MAYBE for NFC.
+        let maybe = "e\u{0301}"
+        UnicodeNormalization.fastPathReturns = 0
+        _ = UnicodeNormalization.isNormalized(maybe, to: .nfc)
+        XCTAssertEqual(UnicodeNormalization.fastPathReturns, 0,
+                       "MAYBE text must fall through to full normalization")
+    }
 }
