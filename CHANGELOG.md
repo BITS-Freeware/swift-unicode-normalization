@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (`TableDecoding.swift`) instead of large array literals, so they compile
   within the memory budget on Linux CI. No API change.
 
-[0.1.1]: https://github.com/Zyniker13/Geist2/releases/tag/v0.1.1
+[0.1.1]: https://github.com/BITS-Freeware/swift-unicode-normalization/releases/tag/v0.1.1
 
 ## [0.1.0] - 2026-12-10
 
@@ -39,8 +39,8 @@ First public release.
 ### Notes
 
 - No dependencies. The library uses only the Swift standard library and the
-  Foundation APIs that exist on Linux, so it builds on macOS, iOS and Linux.
+  Foundation APIs that exist on Linux, so it builds on macOS, iOS, and Linux.
 - The generated tables are checked in and verified against the vendored UCD
   by `scripts/check.sh`.
 
-[0.1.0]: https://github.com/Zyniker13/Geist2/releases/tag/v0.1.0
+[0.1.0]: https://github.com/BITS-Freeware/swift-unicode-normalization/releases/tag/v0.1.0

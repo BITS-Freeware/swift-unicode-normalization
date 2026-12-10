@@ -1,12 +1,12 @@
 # swift-unicode-normalization
 
-Unicode normalization and case folding for Swift that behave the same everywhere: NFC, NFD, NFKC and NFKD, quick checks, streaming normalization, default and Turkic case folding, `NFKC_Casefold`, and caseless matching, held to the Unicode Consortium's `NormalizationTest.txt` and `CaseFolding.txt` for one pinned Unicode version (18.0.0). No dependencies. Works on macOS, iOS and Linux.
+Unicode normalization and case folding for Swift that behave the same everywhere: the four normalization forms (NFC, NFD, NFKC, and NFKD), quick checks, streaming normalization, default and Turkic case folding, `NFKC_Casefold`, and caseless matching, held to the Unicode Consortium's `NormalizationTest.txt` and `CaseFolding.txt` for one pinned Unicode version (18.0.0). No dependencies. Works on macOS, iOS, and Linux.
 
-Status: 0.1.0. See `ROADMAP.md` and `STATUS.md`. License: MIT.
+Status: 0.1.1. See `ROADMAP.md` and `STATUS.md`. License: MIT.
 
 ## Requirements
 
-- Swift 5.9 or later (the package builds with the Swift preinstalled on the CI runner images).
+- Swift 5.10 or later (the package builds with the Swift preinstalled on the CI runner images).
 - No third-party dependencies. The library uses only the Swift standard library and the Foundation APIs that exist on Linux.
 
 ## Installation
@@ -15,11 +15,11 @@ Add the package to your `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Zyniker13/Geist2.git", from: "0.1.0")
+    .package(url: "https://github.com/BITS-Freeware/swift-unicode-normalization.git", from: "0.1.1")
 ],
 targets: [
     .target(name: "MyTarget", dependencies: [
-        .product(name: "UnicodeNormalization", package: "Geist2"),
+        .product(name: "UnicodeNormalization", package: "swift-unicode-normalization"),
     ]),
 ]
 ```
@@ -32,7 +32,7 @@ import UnicodeNormalization
 
 ## Normalization
 
-`UnicodeNormalization.normalize(_:to:)` returns a new string in the requested form. The four forms are `NormalizationForm.nfc`, `.nfd`, `.nfkc` and `.nfkd`.
+`UnicodeNormalization.normalize(_:to:)` returns a new string in the requested form. The four forms are `NormalizationForm.nfc`, `.nfd`, `.nfkc`, and `.nfkd`.
 
 ```swift
 import UnicodeNormalization

@@ -2,17 +2,17 @@
 
 - **Current milestone:** done — `v0.1.1` tagged on `2642e59`, CI green on both platforms (ubuntu ✓ 2m57s, macOS ✓ 6m2s). M0–M7 complete.
 - **Last done (0.1.1):** generated tables as string literals (`TableDecoding.swift`) so they compile on Linux CI; 0.1.1 entry in `CHANGELOG.md`; tagged `v0.1.1` on a green commit. check.sh green, conformance 20171/20171.
-- **Next step:** none — waiting on Mahler to move the repository to BITS-Freeware.
+- **Next step:** none. The library is complete and lives in BITS-Freeware; fixes come as pull requests.
 - **Blocked on:** nothing.
 - **CI note (2026-12-10):** the exit-143 kills on ubuntu were the compiler running out of memory on the generated tables (over 14 GB as typed dictionary literals), not a runner outage; macOS was cancelled because the matrix fails fast. The tables are now string literals decoded at first use (`TableDecoding.swift`), and the build takes under 0.4 GB. CI is the gate again: never write a red run off as an outage unless its log shows a cause outside the repository, and never tag on a red commit.
 
 ## Needs the Maintainer
 
-- Move to BITS-Freeware: the library is complete and tagged `v0.1.1` on a green commit; move the repository to the BITS-Freeware organization when ready.
+- Nothing.
 
 ## Log
 
-- 2026-12-07: repository set up with README, AGENTS, ROADMAP and STATUS.
+- 2026-12-07: repository set up with README, AGENTS, ROADMAP, and STATUS.
 - 2026-12-07: M0 landed — vendored UCD 18.0.0, generated tables, harness, CI.
 - 2026-12-07: M1 landed — decomposition + ordering.
 - 2026-12-08: M2 — full conformance: 20171/20171; empty expected-failures.txt; invariants pass.
@@ -27,3 +27,4 @@
 - 2026-12-10: M7 done — tagged `v0.1.0` (commit 9e658bc) and pushed; local check.sh is the gate (CI runner outage). "Move to BITS-Freeware" listed under Needs the Maintainer.
 - 2026-12-10: generated tables written as string literals; CI builds again (the exit-143 kills were compiler memory, not an outage). v0.1.0 was tagged on red CI, so 0.1.1 follows on green.
 - 2026-12-10: 0.1.1 tagged on `2642e59` — CI green on both platforms (ubuntu ✓ 2m57s, macOS ✓ 6m2s). "Move to BITS-Freeware" listed under Needs the Maintainer.
+- 2026-12-10: moved to BITS-Freeware/swift-unicode-normalization; README install section, CHANGELOG links, and status updated.
