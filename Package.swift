@@ -7,6 +7,7 @@ let package = Package(
     products: [.library(name: "UnicodeNormalization", targets: ["UnicodeNormalization"])],
     targets: [
         .target(name: "UnicodeNormalization"),
+        .executableTarget(name: "Bench", dependencies: ["UnicodeNormalization"]),
         .testTarget(name: "UnicodeNormalizationTests", dependencies: ["UnicodeNormalization"]),
         .testTarget(name: "ConformanceTests", dependencies: ["UnicodeNormalization"])
     ]
