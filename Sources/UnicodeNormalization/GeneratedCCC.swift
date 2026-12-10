@@ -2,1299 +2,1299 @@
 import Foundation
 
 extension UnicodeNormalizationData {
-    static let canonicalCombiningClassRanges: [CCCEntry] = [
-        CCCEntry(start: 0x0000, end: 0x02FF, value: 0),
-        CCCEntry(start: 0x034F, end: 0x034F, value: 0),
-        CCCEntry(start: 0x0370, end: 0x0377, value: 0),
-        CCCEntry(start: 0x037A, end: 0x037F, value: 0),
-        CCCEntry(start: 0x0384, end: 0x038A, value: 0),
-        CCCEntry(start: 0x038C, end: 0x038C, value: 0),
-        CCCEntry(start: 0x038E, end: 0x03A1, value: 0),
-        CCCEntry(start: 0x03A3, end: 0x0482, value: 0),
-        CCCEntry(start: 0x0488, end: 0x052F, value: 0),
-        CCCEntry(start: 0x0531, end: 0x0556, value: 0),
-        CCCEntry(start: 0x0558, end: 0x058F, value: 0),
-        CCCEntry(start: 0x05BE, end: 0x05BE, value: 0),
-        CCCEntry(start: 0x05C0, end: 0x05C0, value: 0),
-        CCCEntry(start: 0x05C3, end: 0x05C3, value: 0),
-        CCCEntry(start: 0x05C6, end: 0x05C6, value: 0),
-        CCCEntry(start: 0x05D0, end: 0x05EA, value: 0),
-        CCCEntry(start: 0x05EF, end: 0x05F4, value: 0),
-        CCCEntry(start: 0x0600, end: 0x060F, value: 0),
-        CCCEntry(start: 0x061B, end: 0x064A, value: 0),
-        CCCEntry(start: 0x0660, end: 0x066F, value: 0),
-        CCCEntry(start: 0x0671, end: 0x06D5, value: 0),
-        CCCEntry(start: 0x06DD, end: 0x06DE, value: 0),
-        CCCEntry(start: 0x06E5, end: 0x06E6, value: 0),
-        CCCEntry(start: 0x06E9, end: 0x06E9, value: 0),
-        CCCEntry(start: 0x06EE, end: 0x070D, value: 0),
-        CCCEntry(start: 0x070F, end: 0x0710, value: 0),
-        CCCEntry(start: 0x0712, end: 0x072F, value: 0),
-        CCCEntry(start: 0x074D, end: 0x07B1, value: 0),
-        CCCEntry(start: 0x07C0, end: 0x07EA, value: 0),
-        CCCEntry(start: 0x07F4, end: 0x07FA, value: 0),
-        CCCEntry(start: 0x07FE, end: 0x0815, value: 0),
-        CCCEntry(start: 0x081A, end: 0x081A, value: 0),
-        CCCEntry(start: 0x0824, end: 0x0824, value: 0),
-        CCCEntry(start: 0x0828, end: 0x0828, value: 0),
-        CCCEntry(start: 0x0830, end: 0x083E, value: 0),
-        CCCEntry(start: 0x0840, end: 0x0858, value: 0),
-        CCCEntry(start: 0x085E, end: 0x085E, value: 0),
-        CCCEntry(start: 0x0860, end: 0x086A, value: 0),
-        CCCEntry(start: 0x0870, end: 0x0891, value: 0),
-        CCCEntry(start: 0x08A0, end: 0x08C9, value: 0),
-        CCCEntry(start: 0x08E2, end: 0x08E2, value: 0),
-        CCCEntry(start: 0x0900, end: 0x093B, value: 0),
-        CCCEntry(start: 0x093D, end: 0x094C, value: 0),
-        CCCEntry(start: 0x094E, end: 0x0950, value: 0),
-        CCCEntry(start: 0x0955, end: 0x0983, value: 0),
-        CCCEntry(start: 0x0985, end: 0x098C, value: 0),
-        CCCEntry(start: 0x098F, end: 0x0990, value: 0),
-        CCCEntry(start: 0x0993, end: 0x09A8, value: 0),
-        CCCEntry(start: 0x09AA, end: 0x09B0, value: 0),
-        CCCEntry(start: 0x09B2, end: 0x09B2, value: 0),
-        CCCEntry(start: 0x09B6, end: 0x09B9, value: 0),
-        CCCEntry(start: 0x09BD, end: 0x09C4, value: 0),
-        CCCEntry(start: 0x09C7, end: 0x09C8, value: 0),
-        CCCEntry(start: 0x09CB, end: 0x09CC, value: 0),
-        CCCEntry(start: 0x09CE, end: 0x09CE, value: 0),
-        CCCEntry(start: 0x09D7, end: 0x09D7, value: 0),
-        CCCEntry(start: 0x09DC, end: 0x09DD, value: 0),
-        CCCEntry(start: 0x09DF, end: 0x09E3, value: 0),
-        CCCEntry(start: 0x09E6, end: 0x09FD, value: 0),
-        CCCEntry(start: 0x0A01, end: 0x0A03, value: 0),
-        CCCEntry(start: 0x0A05, end: 0x0A0A, value: 0),
-        CCCEntry(start: 0x0A0F, end: 0x0A10, value: 0),
-        CCCEntry(start: 0x0A13, end: 0x0A28, value: 0),
-        CCCEntry(start: 0x0A2A, end: 0x0A30, value: 0),
-        CCCEntry(start: 0x0A32, end: 0x0A33, value: 0),
-        CCCEntry(start: 0x0A35, end: 0x0A36, value: 0),
-        CCCEntry(start: 0x0A38, end: 0x0A39, value: 0),
-        CCCEntry(start: 0x0A3E, end: 0x0A42, value: 0),
-        CCCEntry(start: 0x0A47, end: 0x0A48, value: 0),
-        CCCEntry(start: 0x0A4B, end: 0x0A4C, value: 0),
-        CCCEntry(start: 0x0A51, end: 0x0A51, value: 0),
-        CCCEntry(start: 0x0A59, end: 0x0A5C, value: 0),
-        CCCEntry(start: 0x0A5E, end: 0x0A5E, value: 0),
-        CCCEntry(start: 0x0A66, end: 0x0A76, value: 0),
-        CCCEntry(start: 0x0A81, end: 0x0A83, value: 0),
-        CCCEntry(start: 0x0A85, end: 0x0A8D, value: 0),
-        CCCEntry(start: 0x0A8F, end: 0x0A91, value: 0),
-        CCCEntry(start: 0x0A93, end: 0x0AA8, value: 0),
-        CCCEntry(start: 0x0AAA, end: 0x0AB0, value: 0),
-        CCCEntry(start: 0x0AB2, end: 0x0AB3, value: 0),
-        CCCEntry(start: 0x0AB5, end: 0x0AB9, value: 0),
-        CCCEntry(start: 0x0ABD, end: 0x0AC5, value: 0),
-        CCCEntry(start: 0x0AC7, end: 0x0AC9, value: 0),
-        CCCEntry(start: 0x0ACB, end: 0x0ACC, value: 0),
-        CCCEntry(start: 0x0AD0, end: 0x0AD0, value: 0),
-        CCCEntry(start: 0x0AE0, end: 0x0AE3, value: 0),
-        CCCEntry(start: 0x0AE6, end: 0x0AF1, value: 0),
-        CCCEntry(start: 0x0AF9, end: 0x0AFF, value: 0),
-        CCCEntry(start: 0x0B01, end: 0x0B03, value: 0),
-        CCCEntry(start: 0x0B05, end: 0x0B0C, value: 0),
-        CCCEntry(start: 0x0B0F, end: 0x0B10, value: 0),
-        CCCEntry(start: 0x0B13, end: 0x0B28, value: 0),
-        CCCEntry(start: 0x0B2A, end: 0x0B30, value: 0),
-        CCCEntry(start: 0x0B32, end: 0x0B33, value: 0),
-        CCCEntry(start: 0x0B35, end: 0x0B39, value: 0),
-        CCCEntry(start: 0x0B3D, end: 0x0B44, value: 0),
-        CCCEntry(start: 0x0B47, end: 0x0B48, value: 0),
-        CCCEntry(start: 0x0B4B, end: 0x0B4C, value: 0),
-        CCCEntry(start: 0x0B53, end: 0x0B57, value: 0),
-        CCCEntry(start: 0x0B5C, end: 0x0B5D, value: 0),
-        CCCEntry(start: 0x0B5F, end: 0x0B63, value: 0),
-        CCCEntry(start: 0x0B66, end: 0x0B77, value: 0),
-        CCCEntry(start: 0x0B82, end: 0x0B83, value: 0),
-        CCCEntry(start: 0x0B85, end: 0x0B8A, value: 0),
-        CCCEntry(start: 0x0B8E, end: 0x0B90, value: 0),
-        CCCEntry(start: 0x0B92, end: 0x0B95, value: 0),
-        CCCEntry(start: 0x0B99, end: 0x0B9A, value: 0),
-        CCCEntry(start: 0x0B9C, end: 0x0B9C, value: 0),
-        CCCEntry(start: 0x0B9E, end: 0x0B9F, value: 0),
-        CCCEntry(start: 0x0BA3, end: 0x0BA4, value: 0),
-        CCCEntry(start: 0x0BA8, end: 0x0BAA, value: 0),
-        CCCEntry(start: 0x0BAE, end: 0x0BB9, value: 0),
-        CCCEntry(start: 0x0BBE, end: 0x0BC2, value: 0),
-        CCCEntry(start: 0x0BC6, end: 0x0BC8, value: 0),
-        CCCEntry(start: 0x0BCA, end: 0x0BCC, value: 0),
-        CCCEntry(start: 0x0BD0, end: 0x0BD0, value: 0),
-        CCCEntry(start: 0x0BD7, end: 0x0BD7, value: 0),
-        CCCEntry(start: 0x0BE6, end: 0x0BFA, value: 0),
-        CCCEntry(start: 0x0C00, end: 0x0C0C, value: 0),
-        CCCEntry(start: 0x0C0E, end: 0x0C10, value: 0),
-        CCCEntry(start: 0x0C12, end: 0x0C28, value: 0),
-        CCCEntry(start: 0x0C2A, end: 0x0C39, value: 0),
-        CCCEntry(start: 0x0C3D, end: 0x0C44, value: 0),
-        CCCEntry(start: 0x0C46, end: 0x0C48, value: 0),
-        CCCEntry(start: 0x0C4A, end: 0x0C4C, value: 0),
-        CCCEntry(start: 0x0C58, end: 0x0C5A, value: 0),
-        CCCEntry(start: 0x0C5C, end: 0x0C5D, value: 0),
-        CCCEntry(start: 0x0C60, end: 0x0C63, value: 0),
-        CCCEntry(start: 0x0C66, end: 0x0C6F, value: 0),
-        CCCEntry(start: 0x0C77, end: 0x0C8C, value: 0),
-        CCCEntry(start: 0x0C8E, end: 0x0C90, value: 0),
-        CCCEntry(start: 0x0C92, end: 0x0CA8, value: 0),
-        CCCEntry(start: 0x0CAA, end: 0x0CB3, value: 0),
-        CCCEntry(start: 0x0CB5, end: 0x0CB9, value: 0),
-        CCCEntry(start: 0x0CBD, end: 0x0CC4, value: 0),
-        CCCEntry(start: 0x0CC6, end: 0x0CC8, value: 0),
-        CCCEntry(start: 0x0CCA, end: 0x0CCC, value: 0),
-        CCCEntry(start: 0x0CD5, end: 0x0CD6, value: 0),
-        CCCEntry(start: 0x0CDC, end: 0x0CDE, value: 0),
-        CCCEntry(start: 0x0CE0, end: 0x0CE3, value: 0),
-        CCCEntry(start: 0x0CE6, end: 0x0CEF, value: 0),
-        CCCEntry(start: 0x0CF1, end: 0x0CF3, value: 0),
-        CCCEntry(start: 0x0D00, end: 0x0D0C, value: 0),
-        CCCEntry(start: 0x0D0E, end: 0x0D10, value: 0),
-        CCCEntry(start: 0x0D12, end: 0x0D3A, value: 0),
-        CCCEntry(start: 0x0D3D, end: 0x0D44, value: 0),
-        CCCEntry(start: 0x0D46, end: 0x0D48, value: 0),
-        CCCEntry(start: 0x0D4A, end: 0x0D4C, value: 0),
-        CCCEntry(start: 0x0D4E, end: 0x0D4F, value: 0),
-        CCCEntry(start: 0x0D54, end: 0x0D63, value: 0),
-        CCCEntry(start: 0x0D66, end: 0x0D7F, value: 0),
-        CCCEntry(start: 0x0D81, end: 0x0D83, value: 0),
-        CCCEntry(start: 0x0D85, end: 0x0D96, value: 0),
-        CCCEntry(start: 0x0D9A, end: 0x0DB1, value: 0),
-        CCCEntry(start: 0x0DB3, end: 0x0DBB, value: 0),
-        CCCEntry(start: 0x0DBD, end: 0x0DBD, value: 0),
-        CCCEntry(start: 0x0DC0, end: 0x0DC6, value: 0),
-        CCCEntry(start: 0x0DCF, end: 0x0DD4, value: 0),
-        CCCEntry(start: 0x0DD6, end: 0x0DD6, value: 0),
-        CCCEntry(start: 0x0DD8, end: 0x0DDF, value: 0),
-        CCCEntry(start: 0x0DE6, end: 0x0DEF, value: 0),
-        CCCEntry(start: 0x0DF2, end: 0x0DF4, value: 0),
-        CCCEntry(start: 0x0E01, end: 0x0E37, value: 0),
-        CCCEntry(start: 0x0E3F, end: 0x0E47, value: 0),
-        CCCEntry(start: 0x0E4C, end: 0x0E5B, value: 0),
-        CCCEntry(start: 0x0E81, end: 0x0E82, value: 0),
-        CCCEntry(start: 0x0E84, end: 0x0E84, value: 0),
-        CCCEntry(start: 0x0E86, end: 0x0E8A, value: 0),
-        CCCEntry(start: 0x0E8C, end: 0x0EA3, value: 0),
-        CCCEntry(start: 0x0EA5, end: 0x0EA5, value: 0),
-        CCCEntry(start: 0x0EA7, end: 0x0EB7, value: 0),
-        CCCEntry(start: 0x0EBB, end: 0x0EBD, value: 0),
-        CCCEntry(start: 0x0EC0, end: 0x0EC4, value: 0),
-        CCCEntry(start: 0x0EC6, end: 0x0EC6, value: 0),
-        CCCEntry(start: 0x0ECC, end: 0x0ECE, value: 0),
-        CCCEntry(start: 0x0ED0, end: 0x0ED9, value: 0),
-        CCCEntry(start: 0x0EDC, end: 0x0EDF, value: 0),
-        CCCEntry(start: 0x0F00, end: 0x0F17, value: 0),
-        CCCEntry(start: 0x0F1A, end: 0x0F34, value: 0),
-        CCCEntry(start: 0x0F36, end: 0x0F36, value: 0),
-        CCCEntry(start: 0x0F38, end: 0x0F38, value: 0),
-        CCCEntry(start: 0x0F3A, end: 0x0F47, value: 0),
-        CCCEntry(start: 0x0F49, end: 0x0F6C, value: 0),
-        CCCEntry(start: 0x0F73, end: 0x0F73, value: 0),
-        CCCEntry(start: 0x0F75, end: 0x0F79, value: 0),
-        CCCEntry(start: 0x0F7E, end: 0x0F7F, value: 0),
-        CCCEntry(start: 0x0F81, end: 0x0F81, value: 0),
-        CCCEntry(start: 0x0F85, end: 0x0F85, value: 0),
-        CCCEntry(start: 0x0F88, end: 0x0F97, value: 0),
-        CCCEntry(start: 0x0F99, end: 0x0FBC, value: 0),
-        CCCEntry(start: 0x0FBE, end: 0x0FC5, value: 0),
-        CCCEntry(start: 0x0FC7, end: 0x0FCC, value: 0),
-        CCCEntry(start: 0x0FCE, end: 0x0FDA, value: 0),
-        CCCEntry(start: 0x1000, end: 0x1036, value: 0),
-        CCCEntry(start: 0x1038, end: 0x1038, value: 0),
-        CCCEntry(start: 0x103B, end: 0x108C, value: 0),
-        CCCEntry(start: 0x108E, end: 0x10C5, value: 0),
-        CCCEntry(start: 0x10C7, end: 0x10C7, value: 0),
-        CCCEntry(start: 0x10CD, end: 0x10CD, value: 0),
-        CCCEntry(start: 0x10D0, end: 0x1248, value: 0),
-        CCCEntry(start: 0x124A, end: 0x124D, value: 0),
-        CCCEntry(start: 0x1250, end: 0x1256, value: 0),
-        CCCEntry(start: 0x1258, end: 0x1258, value: 0),
-        CCCEntry(start: 0x125A, end: 0x125D, value: 0),
-        CCCEntry(start: 0x1260, end: 0x1288, value: 0),
-        CCCEntry(start: 0x128A, end: 0x128D, value: 0),
-        CCCEntry(start: 0x1290, end: 0x12B0, value: 0),
-        CCCEntry(start: 0x12B2, end: 0x12B5, value: 0),
-        CCCEntry(start: 0x12B8, end: 0x12BE, value: 0),
-        CCCEntry(start: 0x12C0, end: 0x12C0, value: 0),
-        CCCEntry(start: 0x12C2, end: 0x12C5, value: 0),
-        CCCEntry(start: 0x12C8, end: 0x12D6, value: 0),
-        CCCEntry(start: 0x12D8, end: 0x1310, value: 0),
-        CCCEntry(start: 0x1312, end: 0x1315, value: 0),
-        CCCEntry(start: 0x1318, end: 0x135A, value: 0),
-        CCCEntry(start: 0x1360, end: 0x137C, value: 0),
-        CCCEntry(start: 0x1380, end: 0x1399, value: 0),
-        CCCEntry(start: 0x13A0, end: 0x13F5, value: 0),
-        CCCEntry(start: 0x13F8, end: 0x13FD, value: 0),
-        CCCEntry(start: 0x1400, end: 0x169C, value: 0),
-        CCCEntry(start: 0x16A0, end: 0x16F8, value: 0),
-        CCCEntry(start: 0x1700, end: 0x1713, value: 0),
-        CCCEntry(start: 0x171F, end: 0x1733, value: 0),
-        CCCEntry(start: 0x1735, end: 0x1736, value: 0),
-        CCCEntry(start: 0x1740, end: 0x1753, value: 0),
-        CCCEntry(start: 0x1760, end: 0x176C, value: 0),
-        CCCEntry(start: 0x176E, end: 0x1770, value: 0),
-        CCCEntry(start: 0x1772, end: 0x1773, value: 0),
-        CCCEntry(start: 0x1780, end: 0x17D1, value: 0),
-        CCCEntry(start: 0x17D3, end: 0x17DC, value: 0),
-        CCCEntry(start: 0x17E0, end: 0x17E9, value: 0),
-        CCCEntry(start: 0x17F0, end: 0x17F9, value: 0),
-        CCCEntry(start: 0x1800, end: 0x1819, value: 0),
-        CCCEntry(start: 0x1820, end: 0x1878, value: 0),
-        CCCEntry(start: 0x1880, end: 0x18A8, value: 0),
-        CCCEntry(start: 0x18AA, end: 0x18AA, value: 0),
-        CCCEntry(start: 0x18B0, end: 0x18F5, value: 0),
-        CCCEntry(start: 0x1900, end: 0x191E, value: 0),
-        CCCEntry(start: 0x1920, end: 0x192B, value: 0),
-        CCCEntry(start: 0x1930, end: 0x1938, value: 0),
-        CCCEntry(start: 0x1940, end: 0x1940, value: 0),
-        CCCEntry(start: 0x1944, end: 0x196D, value: 0),
-        CCCEntry(start: 0x1970, end: 0x1974, value: 0),
-        CCCEntry(start: 0x1980, end: 0x19AB, value: 0),
-        CCCEntry(start: 0x19B0, end: 0x19C9, value: 0),
-        CCCEntry(start: 0x19D0, end: 0x19DA, value: 0),
-        CCCEntry(start: 0x19DE, end: 0x1A16, value: 0),
-        CCCEntry(start: 0x1A19, end: 0x1A1B, value: 0),
-        CCCEntry(start: 0x1A1E, end: 0x1A5E, value: 0),
-        CCCEntry(start: 0x1A61, end: 0x1A74, value: 0),
-        CCCEntry(start: 0x1A80, end: 0x1A89, value: 0),
-        CCCEntry(start: 0x1A90, end: 0x1A99, value: 0),
-        CCCEntry(start: 0x1AA0, end: 0x1AAD, value: 0),
-        CCCEntry(start: 0x1ABE, end: 0x1ABE, value: 0),
-        CCCEntry(start: 0x1B00, end: 0x1B33, value: 0),
-        CCCEntry(start: 0x1B35, end: 0x1B43, value: 0),
-        CCCEntry(start: 0x1B45, end: 0x1B4C, value: 0),
-        CCCEntry(start: 0x1B4E, end: 0x1B6A, value: 0),
-        CCCEntry(start: 0x1B74, end: 0x1BA9, value: 0),
-        CCCEntry(start: 0x1BAC, end: 0x1BE5, value: 0),
-        CCCEntry(start: 0x1BE7, end: 0x1BF1, value: 0),
-        CCCEntry(start: 0x1BFC, end: 0x1C36, value: 0),
-        CCCEntry(start: 0x1C3B, end: 0x1C49, value: 0),
-        CCCEntry(start: 0x1C4D, end: 0x1C8A, value: 0),
-        CCCEntry(start: 0x1C90, end: 0x1CBA, value: 0),
-        CCCEntry(start: 0x1CBD, end: 0x1CC7, value: 0),
-        CCCEntry(start: 0x1CD3, end: 0x1CD3, value: 0),
-        CCCEntry(start: 0x1CE1, end: 0x1CE1, value: 0),
-        CCCEntry(start: 0x1CE9, end: 0x1CEC, value: 0),
-        CCCEntry(start: 0x1CEE, end: 0x1CF3, value: 0),
-        CCCEntry(start: 0x1CF5, end: 0x1CF7, value: 0),
-        CCCEntry(start: 0x1CFA, end: 0x1CFA, value: 0),
-        CCCEntry(start: 0x1D00, end: 0x1DBF, value: 0),
-        CCCEntry(start: 0x1E00, end: 0x1F15, value: 0),
-        CCCEntry(start: 0x1F18, end: 0x1F1D, value: 0),
-        CCCEntry(start: 0x1F20, end: 0x1F45, value: 0),
-        CCCEntry(start: 0x1F48, end: 0x1F4D, value: 0),
-        CCCEntry(start: 0x1F50, end: 0x1F57, value: 0),
-        CCCEntry(start: 0x1F59, end: 0x1F59, value: 0),
-        CCCEntry(start: 0x1F5B, end: 0x1F5B, value: 0),
-        CCCEntry(start: 0x1F5D, end: 0x1F5D, value: 0),
-        CCCEntry(start: 0x1F5F, end: 0x1F7D, value: 0),
-        CCCEntry(start: 0x1F80, end: 0x1FB4, value: 0),
-        CCCEntry(start: 0x1FB6, end: 0x1FC4, value: 0),
-        CCCEntry(start: 0x1FC6, end: 0x1FD3, value: 0),
-        CCCEntry(start: 0x1FD6, end: 0x1FDB, value: 0),
-        CCCEntry(start: 0x1FDD, end: 0x1FEF, value: 0),
-        CCCEntry(start: 0x1FF2, end: 0x1FF4, value: 0),
-        CCCEntry(start: 0x1FF6, end: 0x1FFE, value: 0),
-        CCCEntry(start: 0x2000, end: 0x2064, value: 0),
-        CCCEntry(start: 0x2066, end: 0x2071, value: 0),
-        CCCEntry(start: 0x2074, end: 0x20C4, value: 0),
-        CCCEntry(start: 0x20DD, end: 0x20E0, value: 0),
-        CCCEntry(start: 0x20E2, end: 0x20E4, value: 0),
-        CCCEntry(start: 0x2100, end: 0x218B, value: 0),
-        CCCEntry(start: 0x2190, end: 0x2429, value: 0),
-        CCCEntry(start: 0x2440, end: 0x244A, value: 0),
-        CCCEntry(start: 0x2460, end: 0x2B73, value: 0),
-        CCCEntry(start: 0x2B76, end: 0x2CEE, value: 0),
-        CCCEntry(start: 0x2CF2, end: 0x2CF3, value: 0),
-        CCCEntry(start: 0x2CF9, end: 0x2D25, value: 0),
-        CCCEntry(start: 0x2D27, end: 0x2D27, value: 0),
-        CCCEntry(start: 0x2D2D, end: 0x2D2D, value: 0),
-        CCCEntry(start: 0x2D30, end: 0x2D67, value: 0),
-        CCCEntry(start: 0x2D6F, end: 0x2D70, value: 0),
-        CCCEntry(start: 0x2D80, end: 0x2D96, value: 0),
-        CCCEntry(start: 0x2DA0, end: 0x2DA6, value: 0),
-        CCCEntry(start: 0x2DA8, end: 0x2DAE, value: 0),
-        CCCEntry(start: 0x2DB0, end: 0x2DB6, value: 0),
-        CCCEntry(start: 0x2DB8, end: 0x2DBE, value: 0),
-        CCCEntry(start: 0x2DC0, end: 0x2DC6, value: 0),
-        CCCEntry(start: 0x2DC8, end: 0x2DCE, value: 0),
-        CCCEntry(start: 0x2DD0, end: 0x2DD6, value: 0),
-        CCCEntry(start: 0x2DD8, end: 0x2DDE, value: 0),
-        CCCEntry(start: 0x2E00, end: 0x2E5D, value: 0),
-        CCCEntry(start: 0x2E60, end: 0x2E63, value: 0),
-        CCCEntry(start: 0x2E80, end: 0x2E99, value: 0),
-        CCCEntry(start: 0x2E9B, end: 0x2EF3, value: 0),
-        CCCEntry(start: 0x2F00, end: 0x2FD5, value: 0),
-        CCCEntry(start: 0x2FF0, end: 0x3029, value: 0),
-        CCCEntry(start: 0x3030, end: 0x303F, value: 0),
-        CCCEntry(start: 0x3041, end: 0x3096, value: 0),
-        CCCEntry(start: 0x309B, end: 0x30FF, value: 0),
-        CCCEntry(start: 0x3105, end: 0x312F, value: 0),
-        CCCEntry(start: 0x3131, end: 0x318E, value: 0),
-        CCCEntry(start: 0x3190, end: 0x31E5, value: 0),
-        CCCEntry(start: 0x31EF, end: 0x321E, value: 0),
-        CCCEntry(start: 0x3220, end: 0x3400, value: 0),
-        CCCEntry(start: 0x4DBF, end: 0x4E00, value: 0),
-        CCCEntry(start: 0x9FFF, end: 0xA48C, value: 0),
-        CCCEntry(start: 0xA490, end: 0xA4C6, value: 0),
-        CCCEntry(start: 0xA4D0, end: 0xA62B, value: 0),
-        CCCEntry(start: 0xA640, end: 0xA66E, value: 0),
-        CCCEntry(start: 0xA670, end: 0xA673, value: 0),
-        CCCEntry(start: 0xA67E, end: 0xA69D, value: 0),
-        CCCEntry(start: 0xA6A0, end: 0xA6EF, value: 0),
-        CCCEntry(start: 0xA6F2, end: 0xA6F7, value: 0),
-        CCCEntry(start: 0xA700, end: 0xA7DD, value: 0),
-        CCCEntry(start: 0xA7E2, end: 0xA7E2, value: 0),
-        CCCEntry(start: 0xA7F1, end: 0xA805, value: 0),
-        CCCEntry(start: 0xA807, end: 0xA82B, value: 0),
-        CCCEntry(start: 0xA830, end: 0xA839, value: 0),
-        CCCEntry(start: 0xA840, end: 0xA877, value: 0),
-        CCCEntry(start: 0xA880, end: 0xA8C3, value: 0),
-        CCCEntry(start: 0xA8C5, end: 0xA8C5, value: 0),
-        CCCEntry(start: 0xA8CE, end: 0xA8D9, value: 0),
-        CCCEntry(start: 0xA8F2, end: 0xA92A, value: 0),
-        CCCEntry(start: 0xA92E, end: 0xA952, value: 0),
-        CCCEntry(start: 0xA95F, end: 0xA97C, value: 0),
-        CCCEntry(start: 0xA980, end: 0xA9B2, value: 0),
-        CCCEntry(start: 0xA9B4, end: 0xA9BF, value: 0),
-        CCCEntry(start: 0xA9C1, end: 0xA9CD, value: 0),
-        CCCEntry(start: 0xA9CF, end: 0xA9D9, value: 0),
-        CCCEntry(start: 0xA9DE, end: 0xA9FE, value: 0),
-        CCCEntry(start: 0xAA00, end: 0xAA36, value: 0),
-        CCCEntry(start: 0xAA40, end: 0xAA4D, value: 0),
-        CCCEntry(start: 0xAA50, end: 0xAA59, value: 0),
-        CCCEntry(start: 0xAA5C, end: 0xAAAF, value: 0),
-        CCCEntry(start: 0xAAB1, end: 0xAAB1, value: 0),
-        CCCEntry(start: 0xAAB5, end: 0xAAB6, value: 0),
-        CCCEntry(start: 0xAAB9, end: 0xAABD, value: 0),
-        CCCEntry(start: 0xAAC0, end: 0xAAC0, value: 0),
-        CCCEntry(start: 0xAAC2, end: 0xAAC2, value: 0),
-        CCCEntry(start: 0xAADB, end: 0xAAF5, value: 0),
-        CCCEntry(start: 0xAB01, end: 0xAB06, value: 0),
-        CCCEntry(start: 0xAB09, end: 0xAB0E, value: 0),
-        CCCEntry(start: 0xAB11, end: 0xAB16, value: 0),
-        CCCEntry(start: 0xAB20, end: 0xAB26, value: 0),
-        CCCEntry(start: 0xAB28, end: 0xAB2E, value: 0),
-        CCCEntry(start: 0xAB30, end: 0xAB6D, value: 0),
-        CCCEntry(start: 0xAB70, end: 0xABEC, value: 0),
-        CCCEntry(start: 0xABF0, end: 0xABF9, value: 0),
-        CCCEntry(start: 0xAC00, end: 0xAC00, value: 0),
-        CCCEntry(start: 0xD7A3, end: 0xD7A3, value: 0),
-        CCCEntry(start: 0xD7B0, end: 0xD7C6, value: 0),
-        CCCEntry(start: 0xD7CB, end: 0xD7FB, value: 0),
-        CCCEntry(start: 0xD800, end: 0xD800, value: 0),
-        CCCEntry(start: 0xDB7F, end: 0xDB80, value: 0),
-        CCCEntry(start: 0xDBFF, end: 0xDC00, value: 0),
-        CCCEntry(start: 0xDFFF, end: 0xE000, value: 0),
-        CCCEntry(start: 0xF8FF, end: 0xFA6D, value: 0),
-        CCCEntry(start: 0xFA70, end: 0xFAD9, value: 0),
-        CCCEntry(start: 0xFB00, end: 0xFB06, value: 0),
-        CCCEntry(start: 0xFB13, end: 0xFB17, value: 0),
-        CCCEntry(start: 0xFB1D, end: 0xFB1D, value: 0),
-        CCCEntry(start: 0xFB1F, end: 0xFB36, value: 0),
-        CCCEntry(start: 0xFB38, end: 0xFB3C, value: 0),
-        CCCEntry(start: 0xFB3E, end: 0xFB3E, value: 0),
-        CCCEntry(start: 0xFB40, end: 0xFB41, value: 0),
-        CCCEntry(start: 0xFB43, end: 0xFB44, value: 0),
-        CCCEntry(start: 0xFB46, end: 0xFDCF, value: 0),
-        CCCEntry(start: 0xFDF0, end: 0xFE19, value: 0),
-        CCCEntry(start: 0xFE30, end: 0xFE52, value: 0),
-        CCCEntry(start: 0xFE54, end: 0xFE66, value: 0),
-        CCCEntry(start: 0xFE68, end: 0xFE6B, value: 0),
-        CCCEntry(start: 0xFE70, end: 0xFE74, value: 0),
-        CCCEntry(start: 0xFE76, end: 0xFEFC, value: 0),
-        CCCEntry(start: 0xFEFF, end: 0xFEFF, value: 0),
-        CCCEntry(start: 0xFF01, end: 0xFFBE, value: 0),
-        CCCEntry(start: 0xFFC2, end: 0xFFC7, value: 0),
-        CCCEntry(start: 0xFFCA, end: 0xFFCF, value: 0),
-        CCCEntry(start: 0xFFD2, end: 0xFFD7, value: 0),
-        CCCEntry(start: 0xFFDA, end: 0xFFDC, value: 0),
-        CCCEntry(start: 0xFFE0, end: 0xFFE6, value: 0),
-        CCCEntry(start: 0xFFE8, end: 0xFFEE, value: 0),
-        CCCEntry(start: 0xFFF9, end: 0xFFFD, value: 0),
-        CCCEntry(start: 0x10000, end: 0x1000B, value: 0),
-        CCCEntry(start: 0x1000D, end: 0x10026, value: 0),
-        CCCEntry(start: 0x10028, end: 0x1003A, value: 0),
-        CCCEntry(start: 0x1003C, end: 0x1003D, value: 0),
-        CCCEntry(start: 0x1003F, end: 0x1004D, value: 0),
-        CCCEntry(start: 0x10050, end: 0x1005D, value: 0),
-        CCCEntry(start: 0x10080, end: 0x100FA, value: 0),
-        CCCEntry(start: 0x10100, end: 0x10102, value: 0),
-        CCCEntry(start: 0x10107, end: 0x10133, value: 0),
-        CCCEntry(start: 0x10137, end: 0x1018E, value: 0),
-        CCCEntry(start: 0x10190, end: 0x1019C, value: 0),
-        CCCEntry(start: 0x101A0, end: 0x101A0, value: 0),
-        CCCEntry(start: 0x101D0, end: 0x101FC, value: 0),
-        CCCEntry(start: 0x10280, end: 0x1029C, value: 0),
-        CCCEntry(start: 0x102A0, end: 0x102D0, value: 0),
-        CCCEntry(start: 0x102E1, end: 0x102FB, value: 0),
-        CCCEntry(start: 0x10300, end: 0x10323, value: 0),
-        CCCEntry(start: 0x1032D, end: 0x1034A, value: 0),
-        CCCEntry(start: 0x10350, end: 0x10375, value: 0),
-        CCCEntry(start: 0x10380, end: 0x1039D, value: 0),
-        CCCEntry(start: 0x1039F, end: 0x103C3, value: 0),
-        CCCEntry(start: 0x103C8, end: 0x103D5, value: 0),
-        CCCEntry(start: 0x10400, end: 0x1049D, value: 0),
-        CCCEntry(start: 0x104A0, end: 0x104A9, value: 0),
-        CCCEntry(start: 0x104B0, end: 0x104D3, value: 0),
-        CCCEntry(start: 0x104D8, end: 0x104FB, value: 0),
-        CCCEntry(start: 0x10500, end: 0x10527, value: 0),
-        CCCEntry(start: 0x10530, end: 0x10563, value: 0),
-        CCCEntry(start: 0x1056F, end: 0x1057A, value: 0),
-        CCCEntry(start: 0x1057C, end: 0x1058A, value: 0),
-        CCCEntry(start: 0x1058C, end: 0x10592, value: 0),
-        CCCEntry(start: 0x10594, end: 0x10595, value: 0),
-        CCCEntry(start: 0x10597, end: 0x105A1, value: 0),
-        CCCEntry(start: 0x105A3, end: 0x105B1, value: 0),
-        CCCEntry(start: 0x105B3, end: 0x105B9, value: 0),
-        CCCEntry(start: 0x105BB, end: 0x105BC, value: 0),
-        CCCEntry(start: 0x105C0, end: 0x105F3, value: 0),
-        CCCEntry(start: 0x10600, end: 0x10736, value: 0),
-        CCCEntry(start: 0x10740, end: 0x10755, value: 0),
-        CCCEntry(start: 0x10760, end: 0x10767, value: 0),
-        CCCEntry(start: 0x10780, end: 0x10785, value: 0),
-        CCCEntry(start: 0x10787, end: 0x107B0, value: 0),
-        CCCEntry(start: 0x107B2, end: 0x107BF, value: 0),
-        CCCEntry(start: 0x10800, end: 0x10805, value: 0),
-        CCCEntry(start: 0x10808, end: 0x10808, value: 0),
-        CCCEntry(start: 0x1080A, end: 0x10835, value: 0),
-        CCCEntry(start: 0x10837, end: 0x10838, value: 0),
-        CCCEntry(start: 0x1083C, end: 0x1083C, value: 0),
-        CCCEntry(start: 0x1083F, end: 0x10855, value: 0),
-        CCCEntry(start: 0x10857, end: 0x1089E, value: 0),
-        CCCEntry(start: 0x108A7, end: 0x108AF, value: 0),
-        CCCEntry(start: 0x108E0, end: 0x108F2, value: 0),
-        CCCEntry(start: 0x108F4, end: 0x108F5, value: 0),
-        CCCEntry(start: 0x108FB, end: 0x1091B, value: 0),
-        CCCEntry(start: 0x1091F, end: 0x10939, value: 0),
-        CCCEntry(start: 0x1093F, end: 0x10959, value: 0),
-        CCCEntry(start: 0x10980, end: 0x109B7, value: 0),
-        CCCEntry(start: 0x109BC, end: 0x109CF, value: 0),
-        CCCEntry(start: 0x109D2, end: 0x10A03, value: 0),
-        CCCEntry(start: 0x10A05, end: 0x10A06, value: 0),
-        CCCEntry(start: 0x10A0C, end: 0x10A0C, value: 0),
-        CCCEntry(start: 0x10A0E, end: 0x10A0E, value: 0),
-        CCCEntry(start: 0x10A10, end: 0x10A13, value: 0),
-        CCCEntry(start: 0x10A15, end: 0x10A17, value: 0),
-        CCCEntry(start: 0x10A19, end: 0x10A35, value: 0),
-        CCCEntry(start: 0x10A40, end: 0x10A48, value: 0),
-        CCCEntry(start: 0x10A50, end: 0x10A58, value: 0),
-        CCCEntry(start: 0x10A60, end: 0x10A9F, value: 0),
-        CCCEntry(start: 0x10AC0, end: 0x10AE4, value: 0),
-        CCCEntry(start: 0x10AEB, end: 0x10AF6, value: 0),
-        CCCEntry(start: 0x10B00, end: 0x10B35, value: 0),
-        CCCEntry(start: 0x10B39, end: 0x10B55, value: 0),
-        CCCEntry(start: 0x10B58, end: 0x10B72, value: 0),
-        CCCEntry(start: 0x10B78, end: 0x10B91, value: 0),
-        CCCEntry(start: 0x10B99, end: 0x10B9C, value: 0),
-        CCCEntry(start: 0x10BA9, end: 0x10BAF, value: 0),
-        CCCEntry(start: 0x10C00, end: 0x10C48, value: 0),
-        CCCEntry(start: 0x10C80, end: 0x10CB2, value: 0),
-        CCCEntry(start: 0x10CC0, end: 0x10CF2, value: 0),
-        CCCEntry(start: 0x10CFA, end: 0x10D23, value: 0),
-        CCCEntry(start: 0x10D30, end: 0x10D39, value: 0),
-        CCCEntry(start: 0x10D40, end: 0x10D65, value: 0),
-        CCCEntry(start: 0x10D6E, end: 0x10D85, value: 0),
-        CCCEntry(start: 0x10D8E, end: 0x10D8F, value: 0),
-        CCCEntry(start: 0x10E60, end: 0x10E7E, value: 0),
-        CCCEntry(start: 0x10E80, end: 0x10EA9, value: 0),
-        CCCEntry(start: 0x10EAD, end: 0x10EAD, value: 0),
-        CCCEntry(start: 0x10EB0, end: 0x10EB1, value: 0),
-        CCCEntry(start: 0x10EC2, end: 0x10EC7, value: 0),
-        CCCEntry(start: 0x10EC9, end: 0x10ECA, value: 0),
-        CCCEntry(start: 0x10ED0, end: 0x10EEE, value: 0),
-        CCCEntry(start: 0x10EFC, end: 0x10EFC, value: 0),
-        CCCEntry(start: 0x10F00, end: 0x10F27, value: 0),
-        CCCEntry(start: 0x10F30, end: 0x10F45, value: 0),
-        CCCEntry(start: 0x10F51, end: 0x10F59, value: 0),
-        CCCEntry(start: 0x10F70, end: 0x10F81, value: 0),
-        CCCEntry(start: 0x10F86, end: 0x10F89, value: 0),
-        CCCEntry(start: 0x10FB0, end: 0x10FCB, value: 0),
-        CCCEntry(start: 0x10FE0, end: 0x10FF6, value: 0),
-        CCCEntry(start: 0x11000, end: 0x11045, value: 0),
-        CCCEntry(start: 0x11047, end: 0x1104D, value: 0),
-        CCCEntry(start: 0x11052, end: 0x1106F, value: 0),
-        CCCEntry(start: 0x11071, end: 0x11075, value: 0),
-        CCCEntry(start: 0x11080, end: 0x110B8, value: 0),
-        CCCEntry(start: 0x110BB, end: 0x110C2, value: 0),
-        CCCEntry(start: 0x110CD, end: 0x110CD, value: 0),
-        CCCEntry(start: 0x110D0, end: 0x110E8, value: 0),
-        CCCEntry(start: 0x110F0, end: 0x110F9, value: 0),
-        CCCEntry(start: 0x11103, end: 0x11132, value: 0),
-        CCCEntry(start: 0x11136, end: 0x11147, value: 0),
-        CCCEntry(start: 0x11150, end: 0x11172, value: 0),
-        CCCEntry(start: 0x11174, end: 0x11176, value: 0),
-        CCCEntry(start: 0x11180, end: 0x111BF, value: 0),
-        CCCEntry(start: 0x111C1, end: 0x111C9, value: 0),
-        CCCEntry(start: 0x111CB, end: 0x111DF, value: 0),
-        CCCEntry(start: 0x111E1, end: 0x111F4, value: 0),
-        CCCEntry(start: 0x11200, end: 0x11211, value: 0),
-        CCCEntry(start: 0x11213, end: 0x11234, value: 0),
-        CCCEntry(start: 0x11237, end: 0x11241, value: 0),
-        CCCEntry(start: 0x11280, end: 0x11286, value: 0),
-        CCCEntry(start: 0x11288, end: 0x11288, value: 0),
-        CCCEntry(start: 0x1128A, end: 0x1128D, value: 0),
-        CCCEntry(start: 0x1128F, end: 0x1129D, value: 0),
-        CCCEntry(start: 0x1129F, end: 0x112A9, value: 0),
-        CCCEntry(start: 0x112B0, end: 0x112E8, value: 0),
-        CCCEntry(start: 0x112F0, end: 0x112F9, value: 0),
-        CCCEntry(start: 0x11300, end: 0x11303, value: 0),
-        CCCEntry(start: 0x11305, end: 0x1130C, value: 0),
-        CCCEntry(start: 0x1130F, end: 0x11310, value: 0),
-        CCCEntry(start: 0x11313, end: 0x11328, value: 0),
-        CCCEntry(start: 0x1132A, end: 0x11330, value: 0),
-        CCCEntry(start: 0x11332, end: 0x11333, value: 0),
-        CCCEntry(start: 0x11335, end: 0x11339, value: 0),
-        CCCEntry(start: 0x1133D, end: 0x11344, value: 0),
-        CCCEntry(start: 0x11347, end: 0x11348, value: 0),
-        CCCEntry(start: 0x1134B, end: 0x1134C, value: 0),
-        CCCEntry(start: 0x11350, end: 0x11350, value: 0),
-        CCCEntry(start: 0x11357, end: 0x11357, value: 0),
-        CCCEntry(start: 0x1135D, end: 0x11363, value: 0),
-        CCCEntry(start: 0x11380, end: 0x11389, value: 0),
-        CCCEntry(start: 0x1138B, end: 0x1138B, value: 0),
-        CCCEntry(start: 0x1138E, end: 0x1138E, value: 0),
-        CCCEntry(start: 0x11390, end: 0x113B5, value: 0),
-        CCCEntry(start: 0x113B7, end: 0x113C0, value: 0),
-        CCCEntry(start: 0x113C2, end: 0x113C2, value: 0),
-        CCCEntry(start: 0x113C5, end: 0x113C5, value: 0),
-        CCCEntry(start: 0x113C7, end: 0x113CA, value: 0),
-        CCCEntry(start: 0x113CC, end: 0x113CD, value: 0),
-        CCCEntry(start: 0x113D1, end: 0x113D5, value: 0),
-        CCCEntry(start: 0x113D7, end: 0x113D8, value: 0),
-        CCCEntry(start: 0x113E1, end: 0x113E2, value: 0),
-        CCCEntry(start: 0x11400, end: 0x11441, value: 0),
-        CCCEntry(start: 0x11443, end: 0x11445, value: 0),
-        CCCEntry(start: 0x11447, end: 0x1145B, value: 0),
-        CCCEntry(start: 0x1145D, end: 0x1145D, value: 0),
-        CCCEntry(start: 0x1145F, end: 0x11461, value: 0),
-        CCCEntry(start: 0x11480, end: 0x114C1, value: 0),
-        CCCEntry(start: 0x114C4, end: 0x114C7, value: 0),
-        CCCEntry(start: 0x114D0, end: 0x114D9, value: 0),
-        CCCEntry(start: 0x11580, end: 0x115B5, value: 0),
-        CCCEntry(start: 0x115B8, end: 0x115BE, value: 0),
-        CCCEntry(start: 0x115C1, end: 0x115DD, value: 0),
-        CCCEntry(start: 0x11600, end: 0x1163E, value: 0),
-        CCCEntry(start: 0x11640, end: 0x11644, value: 0),
-        CCCEntry(start: 0x11650, end: 0x11659, value: 0),
-        CCCEntry(start: 0x11660, end: 0x1166C, value: 0),
-        CCCEntry(start: 0x11680, end: 0x116B5, value: 0),
-        CCCEntry(start: 0x116B8, end: 0x116B9, value: 0),
-        CCCEntry(start: 0x116C0, end: 0x116C9, value: 0),
-        CCCEntry(start: 0x116D0, end: 0x116E3, value: 0),
-        CCCEntry(start: 0x11700, end: 0x1171A, value: 0),
-        CCCEntry(start: 0x1171D, end: 0x1172A, value: 0),
-        CCCEntry(start: 0x11730, end: 0x11746, value: 0),
-        CCCEntry(start: 0x11800, end: 0x11838, value: 0),
-        CCCEntry(start: 0x1183B, end: 0x1183B, value: 0),
-        CCCEntry(start: 0x118A0, end: 0x118F2, value: 0),
-        CCCEntry(start: 0x118FF, end: 0x11906, value: 0),
-        CCCEntry(start: 0x11909, end: 0x11909, value: 0),
-        CCCEntry(start: 0x1190C, end: 0x11913, value: 0),
-        CCCEntry(start: 0x11915, end: 0x11916, value: 0),
-        CCCEntry(start: 0x11918, end: 0x11935, value: 0),
-        CCCEntry(start: 0x11937, end: 0x11938, value: 0),
-        CCCEntry(start: 0x1193B, end: 0x1193C, value: 0),
-        CCCEntry(start: 0x1193F, end: 0x11942, value: 0),
-        CCCEntry(start: 0x11944, end: 0x11946, value: 0),
-        CCCEntry(start: 0x11950, end: 0x11959, value: 0),
-        CCCEntry(start: 0x119A0, end: 0x119A7, value: 0),
-        CCCEntry(start: 0x119AA, end: 0x119D7, value: 0),
-        CCCEntry(start: 0x119DA, end: 0x119DF, value: 0),
-        CCCEntry(start: 0x119E1, end: 0x119E4, value: 0),
-        CCCEntry(start: 0x11A00, end: 0x11A33, value: 0),
-        CCCEntry(start: 0x11A35, end: 0x11A46, value: 0),
-        CCCEntry(start: 0x11A50, end: 0x11A98, value: 0),
-        CCCEntry(start: 0x11A9A, end: 0x11AA2, value: 0),
-        CCCEntry(start: 0x11AB0, end: 0x11AF8, value: 0),
-        CCCEntry(start: 0x11B00, end: 0x11B0A, value: 0),
-        CCCEntry(start: 0x11B60, end: 0x11B67, value: 0),
-        CCCEntry(start: 0x11BC0, end: 0x11BE1, value: 0),
-        CCCEntry(start: 0x11BF0, end: 0x11BF9, value: 0),
-        CCCEntry(start: 0x11C00, end: 0x11C08, value: 0),
-        CCCEntry(start: 0x11C0A, end: 0x11C36, value: 0),
-        CCCEntry(start: 0x11C38, end: 0x11C3E, value: 0),
-        CCCEntry(start: 0x11C40, end: 0x11C45, value: 0),
-        CCCEntry(start: 0x11C50, end: 0x11C6C, value: 0),
-        CCCEntry(start: 0x11C70, end: 0x11C8F, value: 0),
-        CCCEntry(start: 0x11C92, end: 0x11CA7, value: 0),
-        CCCEntry(start: 0x11CA9, end: 0x11CB6, value: 0),
-        CCCEntry(start: 0x11D00, end: 0x11D06, value: 0),
-        CCCEntry(start: 0x11D08, end: 0x11D09, value: 0),
-        CCCEntry(start: 0x11D0B, end: 0x11D36, value: 0),
-        CCCEntry(start: 0x11D3A, end: 0x11D3A, value: 0),
-        CCCEntry(start: 0x11D3C, end: 0x11D3D, value: 0),
-        CCCEntry(start: 0x11D3F, end: 0x11D41, value: 0),
-        CCCEntry(start: 0x11D43, end: 0x11D43, value: 0),
-        CCCEntry(start: 0x11D46, end: 0x11D47, value: 0),
-        CCCEntry(start: 0x11D50, end: 0x11D59, value: 0),
-        CCCEntry(start: 0x11D60, end: 0x11D65, value: 0),
-        CCCEntry(start: 0x11D67, end: 0x11D68, value: 0),
-        CCCEntry(start: 0x11D6A, end: 0x11D8E, value: 0),
-        CCCEntry(start: 0x11D90, end: 0x11D91, value: 0),
-        CCCEntry(start: 0x11D93, end: 0x11D96, value: 0),
-        CCCEntry(start: 0x11D98, end: 0x11D98, value: 0),
-        CCCEntry(start: 0x11DA0, end: 0x11DA9, value: 0),
-        CCCEntry(start: 0x11DB0, end: 0x11DDB, value: 0),
-        CCCEntry(start: 0x11DE0, end: 0x11DE9, value: 0),
-        CCCEntry(start: 0x11DF0, end: 0x11DF1, value: 0),
-        CCCEntry(start: 0x11EE0, end: 0x11EF8, value: 0),
-        CCCEntry(start: 0x11F00, end: 0x11F10, value: 0),
-        CCCEntry(start: 0x11F12, end: 0x11F3A, value: 0),
-        CCCEntry(start: 0x11F3E, end: 0x11F40, value: 0),
-        CCCEntry(start: 0x11F43, end: 0x11F5A, value: 0),
-        CCCEntry(start: 0x11FB0, end: 0x11FB0, value: 0),
-        CCCEntry(start: 0x11FC0, end: 0x11FF1, value: 0),
-        CCCEntry(start: 0x11FFF, end: 0x12399, value: 0),
-        CCCEntry(start: 0x12400, end: 0x12543, value: 0),
-        CCCEntry(start: 0x12550, end: 0x12686, value: 0),
-        CCCEntry(start: 0x12F90, end: 0x12FF2, value: 0),
-        CCCEntry(start: 0x13000, end: 0x13455, value: 0),
-        CCCEntry(start: 0x13460, end: 0x143FA, value: 0),
-        CCCEntry(start: 0x14400, end: 0x14646, value: 0),
-        CCCEntry(start: 0x16100, end: 0x1612E, value: 0),
-        CCCEntry(start: 0x16130, end: 0x16139, value: 0),
-        CCCEntry(start: 0x16800, end: 0x16A38, value: 0),
-        CCCEntry(start: 0x16A40, end: 0x16A5E, value: 0),
-        CCCEntry(start: 0x16A60, end: 0x16A69, value: 0),
-        CCCEntry(start: 0x16A6E, end: 0x16ABE, value: 0),
-        CCCEntry(start: 0x16AC0, end: 0x16AC9, value: 0),
-        CCCEntry(start: 0x16AD0, end: 0x16AED, value: 0),
-        CCCEntry(start: 0x16AF5, end: 0x16AF5, value: 0),
-        CCCEntry(start: 0x16B00, end: 0x16B2F, value: 0),
-        CCCEntry(start: 0x16B37, end: 0x16B45, value: 0),
-        CCCEntry(start: 0x16B50, end: 0x16B59, value: 0),
-        CCCEntry(start: 0x16B5B, end: 0x16B61, value: 0),
-        CCCEntry(start: 0x16B63, end: 0x16B77, value: 0),
-        CCCEntry(start: 0x16B7D, end: 0x16B8F, value: 0),
-        CCCEntry(start: 0x16D40, end: 0x16D79, value: 0),
-        CCCEntry(start: 0x16E40, end: 0x16E9A, value: 0),
-        CCCEntry(start: 0x16EA0, end: 0x16EB8, value: 0),
-        CCCEntry(start: 0x16EBB, end: 0x16ED3, value: 0),
-        CCCEntry(start: 0x16F00, end: 0x16F4A, value: 0),
-        CCCEntry(start: 0x16F4F, end: 0x16F87, value: 0),
-        CCCEntry(start: 0x16F8F, end: 0x16F9F, value: 0),
-        CCCEntry(start: 0x16FE0, end: 0x16FE4, value: 0),
-        CCCEntry(start: 0x16FF2, end: 0x16FF6, value: 0),
-        CCCEntry(start: 0x17000, end: 0x17000, value: 0),
-        CCCEntry(start: 0x187FF, end: 0x18CDA, value: 0),
-        CCCEntry(start: 0x18CFF, end: 0x18D00, value: 0),
-        CCCEntry(start: 0x18D20, end: 0x18D20, value: 0),
-        CCCEntry(start: 0x18D80, end: 0x18DF2, value: 0),
-        CCCEntry(start: 0x18E00, end: 0x18E00, value: 0),
-        CCCEntry(start: 0x19191, end: 0x19191, value: 0),
-        CCCEntry(start: 0x191A0, end: 0x191D2, value: 0),
-        CCCEntry(start: 0x1AFF0, end: 0x1AFF3, value: 0),
-        CCCEntry(start: 0x1AFF5, end: 0x1AFFB, value: 0),
-        CCCEntry(start: 0x1AFFD, end: 0x1AFFE, value: 0),
-        CCCEntry(start: 0x1B000, end: 0x1B128, value: 0),
-        CCCEntry(start: 0x1B132, end: 0x1B132, value: 0),
-        CCCEntry(start: 0x1B150, end: 0x1B152, value: 0),
-        CCCEntry(start: 0x1B155, end: 0x1B155, value: 0),
-        CCCEntry(start: 0x1B164, end: 0x1B168, value: 0),
-        CCCEntry(start: 0x1B170, end: 0x1B2FB, value: 0),
-        CCCEntry(start: 0x1BC00, end: 0x1BC6A, value: 0),
-        CCCEntry(start: 0x1BC70, end: 0x1BC7C, value: 0),
-        CCCEntry(start: 0x1BC80, end: 0x1BC88, value: 0),
-        CCCEntry(start: 0x1BC90, end: 0x1BC99, value: 0),
-        CCCEntry(start: 0x1BC9C, end: 0x1BC9D, value: 0),
-        CCCEntry(start: 0x1BC9F, end: 0x1BCA3, value: 0),
-        CCCEntry(start: 0x1CC00, end: 0x1CCFC, value: 0),
-        CCCEntry(start: 0x1CD00, end: 0x1CEB3, value: 0),
-        CCCEntry(start: 0x1CEBA, end: 0x1CED0, value: 0),
-        CCCEntry(start: 0x1CED2, end: 0x1CED4, value: 0),
-        CCCEntry(start: 0x1CEDD, end: 0x1CEFD, value: 0),
-        CCCEntry(start: 0x1CF00, end: 0x1CF2D, value: 0),
-        CCCEntry(start: 0x1CF30, end: 0x1CF46, value: 0),
-        CCCEntry(start: 0x1CF50, end: 0x1CFC3, value: 0),
-        CCCEntry(start: 0x1D000, end: 0x1D0F5, value: 0),
-        CCCEntry(start: 0x1D100, end: 0x1D126, value: 0),
-        CCCEntry(start: 0x1D129, end: 0x1D164, value: 0),
-        CCCEntry(start: 0x1D16A, end: 0x1D16C, value: 0),
-        CCCEntry(start: 0x1D173, end: 0x1D17A, value: 0),
-        CCCEntry(start: 0x1D183, end: 0x1D184, value: 0),
-        CCCEntry(start: 0x1D18C, end: 0x1D1A9, value: 0),
-        CCCEntry(start: 0x1D1AE, end: 0x1D241, value: 0),
-        CCCEntry(start: 0x1D245, end: 0x1D245, value: 0),
-        CCCEntry(start: 0x1D253, end: 0x1D25A, value: 0),
-        CCCEntry(start: 0x1D25D, end: 0x1D25E, value: 0),
-        CCCEntry(start: 0x1D260, end: 0x1D27F, value: 0),
-        CCCEntry(start: 0x1D2C0, end: 0x1D2D3, value: 0),
-        CCCEntry(start: 0x1D2E0, end: 0x1D2F3, value: 0),
-        CCCEntry(start: 0x1D300, end: 0x1D356, value: 0),
-        CCCEntry(start: 0x1D360, end: 0x1D378, value: 0),
-        CCCEntry(start: 0x1D400, end: 0x1D454, value: 0),
-        CCCEntry(start: 0x1D456, end: 0x1D49C, value: 0),
-        CCCEntry(start: 0x1D49E, end: 0x1D49F, value: 0),
-        CCCEntry(start: 0x1D4A2, end: 0x1D4A2, value: 0),
-        CCCEntry(start: 0x1D4A5, end: 0x1D4A6, value: 0),
-        CCCEntry(start: 0x1D4A9, end: 0x1D4AC, value: 0),
-        CCCEntry(start: 0x1D4AE, end: 0x1D4B9, value: 0),
-        CCCEntry(start: 0x1D4BB, end: 0x1D4BB, value: 0),
-        CCCEntry(start: 0x1D4BD, end: 0x1D4C3, value: 0),
-        CCCEntry(start: 0x1D4C5, end: 0x1D505, value: 0),
-        CCCEntry(start: 0x1D507, end: 0x1D50A, value: 0),
-        CCCEntry(start: 0x1D50D, end: 0x1D514, value: 0),
-        CCCEntry(start: 0x1D516, end: 0x1D51C, value: 0),
-        CCCEntry(start: 0x1D51E, end: 0x1D539, value: 0),
-        CCCEntry(start: 0x1D53B, end: 0x1D53E, value: 0),
-        CCCEntry(start: 0x1D540, end: 0x1D544, value: 0),
-        CCCEntry(start: 0x1D546, end: 0x1D546, value: 0),
-        CCCEntry(start: 0x1D54A, end: 0x1D550, value: 0),
-        CCCEntry(start: 0x1D552, end: 0x1D6A6, value: 0),
-        CCCEntry(start: 0x1D6A8, end: 0x1D7CB, value: 0),
-        CCCEntry(start: 0x1D7CE, end: 0x1DA8B, value: 0),
-        CCCEntry(start: 0x1DA9B, end: 0x1DA9F, value: 0),
-        CCCEntry(start: 0x1DAA1, end: 0x1DAAF, value: 0),
-        CCCEntry(start: 0x1DB00, end: 0x1DB1C, value: 0),
-        CCCEntry(start: 0x1DF00, end: 0x1DF81, value: 0),
-        CCCEntry(start: 0x1DF90, end: 0x1DF96, value: 0),
-        CCCEntry(start: 0x1DFCD, end: 0x1DFFF, value: 0),
-        CCCEntry(start: 0x1E030, end: 0x1E06D, value: 0),
-        CCCEntry(start: 0x1E100, end: 0x1E12C, value: 0),
-        CCCEntry(start: 0x1E137, end: 0x1E13D, value: 0),
-        CCCEntry(start: 0x1E140, end: 0x1E149, value: 0),
-        CCCEntry(start: 0x1E14E, end: 0x1E14F, value: 0),
-        CCCEntry(start: 0x1E290, end: 0x1E2AD, value: 0),
-        CCCEntry(start: 0x1E2C0, end: 0x1E2EB, value: 0),
-        CCCEntry(start: 0x1E2F0, end: 0x1E2F9, value: 0),
-        CCCEntry(start: 0x1E2FF, end: 0x1E2FF, value: 0),
-        CCCEntry(start: 0x1E4D0, end: 0x1E4EB, value: 0),
-        CCCEntry(start: 0x1E4F0, end: 0x1E4F9, value: 0),
-        CCCEntry(start: 0x1E5D0, end: 0x1E5ED, value: 0),
-        CCCEntry(start: 0x1E5F0, end: 0x1E5FA, value: 0),
-        CCCEntry(start: 0x1E5FF, end: 0x1E5FF, value: 0),
-        CCCEntry(start: 0x1E6C0, end: 0x1E6DE, value: 0),
-        CCCEntry(start: 0x1E6E0, end: 0x1E6E2, value: 0),
-        CCCEntry(start: 0x1E6E4, end: 0x1E6E5, value: 0),
-        CCCEntry(start: 0x1E6E7, end: 0x1E6ED, value: 0),
-        CCCEntry(start: 0x1E6F0, end: 0x1E6F4, value: 0),
-        CCCEntry(start: 0x1E6FE, end: 0x1E6FF, value: 0),
-        CCCEntry(start: 0x1E7E0, end: 0x1E7E6, value: 0),
-        CCCEntry(start: 0x1E7E8, end: 0x1E7EB, value: 0),
-        CCCEntry(start: 0x1E7ED, end: 0x1E7EE, value: 0),
-        CCCEntry(start: 0x1E7F0, end: 0x1E7FE, value: 0),
-        CCCEntry(start: 0x1E800, end: 0x1E8C4, value: 0),
-        CCCEntry(start: 0x1E8C7, end: 0x1E8CF, value: 0),
-        CCCEntry(start: 0x1E900, end: 0x1E943, value: 0),
-        CCCEntry(start: 0x1E94B, end: 0x1E94B, value: 0),
-        CCCEntry(start: 0x1E950, end: 0x1E959, value: 0),
-        CCCEntry(start: 0x1E95E, end: 0x1E95F, value: 0),
-        CCCEntry(start: 0x1EC71, end: 0x1ECB4, value: 0),
-        CCCEntry(start: 0x1ED01, end: 0x1ED3D, value: 0),
-        CCCEntry(start: 0x1EE00, end: 0x1EE03, value: 0),
-        CCCEntry(start: 0x1EE05, end: 0x1EE1F, value: 0),
-        CCCEntry(start: 0x1EE21, end: 0x1EE22, value: 0),
-        CCCEntry(start: 0x1EE24, end: 0x1EE24, value: 0),
-        CCCEntry(start: 0x1EE27, end: 0x1EE27, value: 0),
-        CCCEntry(start: 0x1EE29, end: 0x1EE32, value: 0),
-        CCCEntry(start: 0x1EE34, end: 0x1EE37, value: 0),
-        CCCEntry(start: 0x1EE39, end: 0x1EE39, value: 0),
-        CCCEntry(start: 0x1EE3B, end: 0x1EE3B, value: 0),
-        CCCEntry(start: 0x1EE42, end: 0x1EE42, value: 0),
-        CCCEntry(start: 0x1EE47, end: 0x1EE47, value: 0),
-        CCCEntry(start: 0x1EE49, end: 0x1EE49, value: 0),
-        CCCEntry(start: 0x1EE4B, end: 0x1EE4B, value: 0),
-        CCCEntry(start: 0x1EE4D, end: 0x1EE4F, value: 0),
-        CCCEntry(start: 0x1EE51, end: 0x1EE52, value: 0),
-        CCCEntry(start: 0x1EE54, end: 0x1EE54, value: 0),
-        CCCEntry(start: 0x1EE57, end: 0x1EE57, value: 0),
-        CCCEntry(start: 0x1EE59, end: 0x1EE59, value: 0),
-        CCCEntry(start: 0x1EE5B, end: 0x1EE5B, value: 0),
-        CCCEntry(start: 0x1EE5D, end: 0x1EE5D, value: 0),
-        CCCEntry(start: 0x1EE5F, end: 0x1EE5F, value: 0),
-        CCCEntry(start: 0x1EE61, end: 0x1EE62, value: 0),
-        CCCEntry(start: 0x1EE64, end: 0x1EE64, value: 0),
-        CCCEntry(start: 0x1EE67, end: 0x1EE6A, value: 0),
-        CCCEntry(start: 0x1EE6C, end: 0x1EE72, value: 0),
-        CCCEntry(start: 0x1EE74, end: 0x1EE77, value: 0),
-        CCCEntry(start: 0x1EE79, end: 0x1EE7C, value: 0),
-        CCCEntry(start: 0x1EE7E, end: 0x1EE7E, value: 0),
-        CCCEntry(start: 0x1EE80, end: 0x1EE89, value: 0),
-        CCCEntry(start: 0x1EE8B, end: 0x1EE9B, value: 0),
-        CCCEntry(start: 0x1EEA1, end: 0x1EEA3, value: 0),
-        CCCEntry(start: 0x1EEA5, end: 0x1EEA9, value: 0),
-        CCCEntry(start: 0x1EEAB, end: 0x1EEBB, value: 0),
-        CCCEntry(start: 0x1EEF0, end: 0x1EEF1, value: 0),
-        CCCEntry(start: 0x1F000, end: 0x1F02B, value: 0),
-        CCCEntry(start: 0x1F030, end: 0x1F093, value: 0),
-        CCCEntry(start: 0x1F0A0, end: 0x1F0AE, value: 0),
-        CCCEntry(start: 0x1F0B1, end: 0x1F0BF, value: 0),
-        CCCEntry(start: 0x1F0C1, end: 0x1F0CF, value: 0),
-        CCCEntry(start: 0x1F0D1, end: 0x1F0F5, value: 0),
-        CCCEntry(start: 0x1F100, end: 0x1F1AE, value: 0),
-        CCCEntry(start: 0x1F1E6, end: 0x1F202, value: 0),
-        CCCEntry(start: 0x1F210, end: 0x1F23B, value: 0),
-        CCCEntry(start: 0x1F240, end: 0x1F248, value: 0),
-        CCCEntry(start: 0x1F250, end: 0x1F251, value: 0),
-        CCCEntry(start: 0x1F260, end: 0x1F265, value: 0),
-        CCCEntry(start: 0x1F300, end: 0x1F6D9, value: 0),
-        CCCEntry(start: 0x1F6DC, end: 0x1F6EC, value: 0),
-        CCCEntry(start: 0x1F6F0, end: 0x1F6FC, value: 0),
-        CCCEntry(start: 0x1F700, end: 0x1F7DB, value: 0),
-        CCCEntry(start: 0x1F7E0, end: 0x1F7EB, value: 0),
-        CCCEntry(start: 0x1F7F0, end: 0x1F80B, value: 0),
-        CCCEntry(start: 0x1F810, end: 0x1F847, value: 0),
-        CCCEntry(start: 0x1F850, end: 0x1F859, value: 0),
-        CCCEntry(start: 0x1F860, end: 0x1F887, value: 0),
-        CCCEntry(start: 0x1F890, end: 0x1F8AD, value: 0),
-        CCCEntry(start: 0x1F8B0, end: 0x1F8BB, value: 0),
-        CCCEntry(start: 0x1F8C0, end: 0x1F8C1, value: 0),
-        CCCEntry(start: 0x1F8D0, end: 0x1F8D8, value: 0),
-        CCCEntry(start: 0x1F900, end: 0x1FA57, value: 0),
-        CCCEntry(start: 0x1FA60, end: 0x1FA6D, value: 0),
-        CCCEntry(start: 0x1FA70, end: 0x1FA7C, value: 0),
-        CCCEntry(start: 0x1FA80, end: 0x1FAC6, value: 0),
-        CCCEntry(start: 0x1FAC8, end: 0x1FAC8, value: 0),
-        CCCEntry(start: 0x1FACC, end: 0x1FADD, value: 0),
-        CCCEntry(start: 0x1FADF, end: 0x1FAEB, value: 0),
-        CCCEntry(start: 0x1FAEF, end: 0x1FAFA, value: 0),
-        CCCEntry(start: 0x1FB00, end: 0x1FB92, value: 0),
-        CCCEntry(start: 0x1FB94, end: 0x1FBFA, value: 0),
-        CCCEntry(start: 0x20000, end: 0x20000, value: 0),
-        CCCEntry(start: 0x2A6DF, end: 0x2A6DF, value: 0),
-        CCCEntry(start: 0x2A700, end: 0x2A700, value: 0),
-        CCCEntry(start: 0x2B73F, end: 0x2B740, value: 0),
-        CCCEntry(start: 0x2B81E, end: 0x2B81E, value: 0),
-        CCCEntry(start: 0x2B820, end: 0x2B820, value: 0),
-        CCCEntry(start: 0x2CEAD, end: 0x2CEAD, value: 0),
-        CCCEntry(start: 0x2CEB0, end: 0x2CEB0, value: 0),
-        CCCEntry(start: 0x2EBE0, end: 0x2EBE0, value: 0),
-        CCCEntry(start: 0x2EBF0, end: 0x2EBF0, value: 0),
-        CCCEntry(start: 0x2EE5D, end: 0x2EE5D, value: 0),
-        CCCEntry(start: 0x2F800, end: 0x2FA1D, value: 0),
-        CCCEntry(start: 0x30000, end: 0x30000, value: 0),
-        CCCEntry(start: 0x3134A, end: 0x3134A, value: 0),
-        CCCEntry(start: 0x31350, end: 0x31350, value: 0),
-        CCCEntry(start: 0x323AF, end: 0x323B0, value: 0),
-        CCCEntry(start: 0x33479, end: 0x33479, value: 0),
-        CCCEntry(start: 0x3D000, end: 0x3D000, value: 0),
-        CCCEntry(start: 0x3FC3F, end: 0x3FC3F, value: 0),
-        CCCEntry(start: 0xE0001, end: 0xE0001, value: 0),
-        CCCEntry(start: 0xE0020, end: 0xE007F, value: 0),
-        CCCEntry(start: 0xE0100, end: 0xE01EF, value: 0),
-        CCCEntry(start: 0xF0000, end: 0xF0000, value: 0),
-        CCCEntry(start: 0xFFFFD, end: 0xFFFFD, value: 0),
-        CCCEntry(start: 0x100000, end: 0x100000, value: 0),
-        CCCEntry(start: 0x10FFFD, end: 0x10FFFD, value: 0),
-        CCCEntry(start: 0x0334, end: 0x0338, value: 1),
-        CCCEntry(start: 0x1CD4, end: 0x1CD4, value: 1),
-        CCCEntry(start: 0x1CE2, end: 0x1CE8, value: 1),
-        CCCEntry(start: 0x20D2, end: 0x20D3, value: 1),
-        CCCEntry(start: 0x20D8, end: 0x20DA, value: 1),
-        CCCEntry(start: 0x20E5, end: 0x20E6, value: 1),
-        CCCEntry(start: 0x20EA, end: 0x20EB, value: 1),
-        CCCEntry(start: 0x10A39, end: 0x10A39, value: 1),
-        CCCEntry(start: 0x16AF0, end: 0x16AF4, value: 1),
-        CCCEntry(start: 0x1BC9E, end: 0x1BC9E, value: 1),
-        CCCEntry(start: 0x1D167, end: 0x1D169, value: 1),
-        CCCEntry(start: 0x1D25B, end: 0x1D25C, value: 1),
-        CCCEntry(start: 0x16FF0, end: 0x16FF1, value: 6),
-        CCCEntry(start: 0x093C, end: 0x093C, value: 7),
-        CCCEntry(start: 0x09BC, end: 0x09BC, value: 7),
-        CCCEntry(start: 0x0A3C, end: 0x0A3C, value: 7),
-        CCCEntry(start: 0x0ABC, end: 0x0ABC, value: 7),
-        CCCEntry(start: 0x0B3C, end: 0x0B3C, value: 7),
-        CCCEntry(start: 0x0C3C, end: 0x0C3C, value: 7),
-        CCCEntry(start: 0x0CBC, end: 0x0CBC, value: 7),
-        CCCEntry(start: 0x1037, end: 0x1037, value: 7),
-        CCCEntry(start: 0x1B34, end: 0x1B34, value: 7),
-        CCCEntry(start: 0x1BE6, end: 0x1BE6, value: 7),
-        CCCEntry(start: 0x1C37, end: 0x1C37, value: 7),
-        CCCEntry(start: 0xA9B3, end: 0xA9B3, value: 7),
-        CCCEntry(start: 0x110BA, end: 0x110BA, value: 7),
-        CCCEntry(start: 0x11173, end: 0x11173, value: 7),
-        CCCEntry(start: 0x111CA, end: 0x111CA, value: 7),
-        CCCEntry(start: 0x11236, end: 0x11236, value: 7),
-        CCCEntry(start: 0x112E9, end: 0x112E9, value: 7),
-        CCCEntry(start: 0x1133B, end: 0x1133C, value: 7),
-        CCCEntry(start: 0x11446, end: 0x11446, value: 7),
-        CCCEntry(start: 0x114C3, end: 0x114C3, value: 7),
-        CCCEntry(start: 0x115C0, end: 0x115C0, value: 7),
-        CCCEntry(start: 0x116B7, end: 0x116B7, value: 7),
-        CCCEntry(start: 0x1183A, end: 0x1183A, value: 7),
-        CCCEntry(start: 0x11943, end: 0x11943, value: 7),
-        CCCEntry(start: 0x11D42, end: 0x11D42, value: 7),
-        CCCEntry(start: 0x1E94A, end: 0x1E94A, value: 7),
-        CCCEntry(start: 0x3099, end: 0x309A, value: 8),
-        CCCEntry(start: 0x094D, end: 0x094D, value: 9),
-        CCCEntry(start: 0x09CD, end: 0x09CD, value: 9),
-        CCCEntry(start: 0x0A4D, end: 0x0A4D, value: 9),
-        CCCEntry(start: 0x0ACD, end: 0x0ACD, value: 9),
-        CCCEntry(start: 0x0B4D, end: 0x0B4D, value: 9),
-        CCCEntry(start: 0x0BCD, end: 0x0BCD, value: 9),
-        CCCEntry(start: 0x0C4D, end: 0x0C4D, value: 9),
-        CCCEntry(start: 0x0CCD, end: 0x0CCD, value: 9),
-        CCCEntry(start: 0x0D3B, end: 0x0D3C, value: 9),
-        CCCEntry(start: 0x0D4D, end: 0x0D4D, value: 9),
-        CCCEntry(start: 0x0DCA, end: 0x0DCA, value: 9),
-        CCCEntry(start: 0x0E3A, end: 0x0E3A, value: 9),
-        CCCEntry(start: 0x0EBA, end: 0x0EBA, value: 9),
-        CCCEntry(start: 0x0F84, end: 0x0F84, value: 9),
-        CCCEntry(start: 0x1039, end: 0x103A, value: 9),
-        CCCEntry(start: 0x1714, end: 0x1715, value: 9),
-        CCCEntry(start: 0x1734, end: 0x1734, value: 9),
-        CCCEntry(start: 0x17D2, end: 0x17D2, value: 9),
-        CCCEntry(start: 0x1A60, end: 0x1A60, value: 9),
-        CCCEntry(start: 0x1B44, end: 0x1B44, value: 9),
-        CCCEntry(start: 0x1BAA, end: 0x1BAB, value: 9),
-        CCCEntry(start: 0x1BF2, end: 0x1BF3, value: 9),
-        CCCEntry(start: 0x2D7F, end: 0x2D7F, value: 9),
-        CCCEntry(start: 0xA806, end: 0xA806, value: 9),
-        CCCEntry(start: 0xA82C, end: 0xA82C, value: 9),
-        CCCEntry(start: 0xA8C4, end: 0xA8C4, value: 9),
-        CCCEntry(start: 0xA953, end: 0xA953, value: 9),
-        CCCEntry(start: 0xA9C0, end: 0xA9C0, value: 9),
-        CCCEntry(start: 0xAAF6, end: 0xAAF6, value: 9),
-        CCCEntry(start: 0xABED, end: 0xABED, value: 9),
-        CCCEntry(start: 0x10A3F, end: 0x10A3F, value: 9),
-        CCCEntry(start: 0x11046, end: 0x11046, value: 9),
-        CCCEntry(start: 0x11070, end: 0x11070, value: 9),
-        CCCEntry(start: 0x1107F, end: 0x1107F, value: 9),
-        CCCEntry(start: 0x110B9, end: 0x110B9, value: 9),
-        CCCEntry(start: 0x11133, end: 0x11134, value: 9),
-        CCCEntry(start: 0x111C0, end: 0x111C0, value: 9),
-        CCCEntry(start: 0x11235, end: 0x11235, value: 9),
-        CCCEntry(start: 0x112EA, end: 0x112EA, value: 9),
-        CCCEntry(start: 0x1134D, end: 0x1134D, value: 9),
-        CCCEntry(start: 0x113CE, end: 0x113D0, value: 9),
-        CCCEntry(start: 0x11442, end: 0x11442, value: 9),
-        CCCEntry(start: 0x114C2, end: 0x114C2, value: 9),
-        CCCEntry(start: 0x115BF, end: 0x115BF, value: 9),
-        CCCEntry(start: 0x1163F, end: 0x1163F, value: 9),
-        CCCEntry(start: 0x116B6, end: 0x116B6, value: 9),
-        CCCEntry(start: 0x1172B, end: 0x1172B, value: 9),
-        CCCEntry(start: 0x11839, end: 0x11839, value: 9),
-        CCCEntry(start: 0x1193D, end: 0x1193E, value: 9),
-        CCCEntry(start: 0x119E0, end: 0x119E0, value: 9),
-        CCCEntry(start: 0x11A34, end: 0x11A34, value: 9),
-        CCCEntry(start: 0x11A47, end: 0x11A47, value: 9),
-        CCCEntry(start: 0x11A99, end: 0x11A99, value: 9),
-        CCCEntry(start: 0x11C3F, end: 0x11C3F, value: 9),
-        CCCEntry(start: 0x11D44, end: 0x11D45, value: 9),
-        CCCEntry(start: 0x11D97, end: 0x11D97, value: 9),
-        CCCEntry(start: 0x11F41, end: 0x11F42, value: 9),
-        CCCEntry(start: 0x1612F, end: 0x1612F, value: 9),
-        CCCEntry(start: 0x05B0, end: 0x05B0, value: 10),
-        CCCEntry(start: 0x05C8, end: 0x05C8, value: 10),
-        CCCEntry(start: 0x05B1, end: 0x05B1, value: 11),
-        CCCEntry(start: 0x05B2, end: 0x05B2, value: 12),
-        CCCEntry(start: 0x05B3, end: 0x05B3, value: 13),
-        CCCEntry(start: 0x05B4, end: 0x05B4, value: 14),
-        CCCEntry(start: 0x05B5, end: 0x05B5, value: 15),
-        CCCEntry(start: 0x05B6, end: 0x05B6, value: 16),
-        CCCEntry(start: 0x05B7, end: 0x05B7, value: 17),
-        CCCEntry(start: 0x05B8, end: 0x05B8, value: 18),
-        CCCEntry(start: 0x05C7, end: 0x05C7, value: 18),
-        CCCEntry(start: 0x05B9, end: 0x05BA, value: 19),
-        CCCEntry(start: 0x05BB, end: 0x05BB, value: 20),
-        CCCEntry(start: 0x05BC, end: 0x05BC, value: 21),
-        CCCEntry(start: 0x05C9, end: 0x05C9, value: 21),
-        CCCEntry(start: 0x05BD, end: 0x05BD, value: 22),
-        CCCEntry(start: 0x05BF, end: 0x05BF, value: 23),
-        CCCEntry(start: 0x05C1, end: 0x05C1, value: 24),
-        CCCEntry(start: 0x05C2, end: 0x05C2, value: 25),
-        CCCEntry(start: 0xFB1E, end: 0xFB1E, value: 26),
-        CCCEntry(start: 0x064B, end: 0x064B, value: 27),
-        CCCEntry(start: 0x08F0, end: 0x08F0, value: 27),
-        CCCEntry(start: 0x064C, end: 0x064C, value: 28),
-        CCCEntry(start: 0x08F1, end: 0x08F1, value: 28),
-        CCCEntry(start: 0x064D, end: 0x064D, value: 29),
-        CCCEntry(start: 0x08F2, end: 0x08F2, value: 29),
-        CCCEntry(start: 0x0618, end: 0x0618, value: 30),
-        CCCEntry(start: 0x064E, end: 0x064E, value: 30),
-        CCCEntry(start: 0x0619, end: 0x0619, value: 31),
-        CCCEntry(start: 0x064F, end: 0x064F, value: 31),
-        CCCEntry(start: 0x061A, end: 0x061A, value: 32),
-        CCCEntry(start: 0x0650, end: 0x0650, value: 32),
-        CCCEntry(start: 0x0651, end: 0x0651, value: 33),
-        CCCEntry(start: 0x0652, end: 0x0652, value: 34),
-        CCCEntry(start: 0x0670, end: 0x0670, value: 35),
-        CCCEntry(start: 0x0711, end: 0x0711, value: 36),
-        CCCEntry(start: 0x0C55, end: 0x0C55, value: 84),
-        CCCEntry(start: 0x0C56, end: 0x0C56, value: 91),
-        CCCEntry(start: 0x0E38, end: 0x0E39, value: 103),
-        CCCEntry(start: 0x0E48, end: 0x0E4B, value: 107),
-        CCCEntry(start: 0x0EB8, end: 0x0EB9, value: 118),
-        CCCEntry(start: 0x0EC8, end: 0x0ECB, value: 122),
-        CCCEntry(start: 0x0F71, end: 0x0F71, value: 129),
-        CCCEntry(start: 0x0F72, end: 0x0F72, value: 130),
-        CCCEntry(start: 0x0F7A, end: 0x0F7D, value: 130),
-        CCCEntry(start: 0x0F80, end: 0x0F80, value: 130),
-        CCCEntry(start: 0x0F74, end: 0x0F74, value: 132),
-        CCCEntry(start: 0x0321, end: 0x0322, value: 202),
-        CCCEntry(start: 0x0327, end: 0x0328, value: 202),
-        CCCEntry(start: 0x1DD0, end: 0x1DD0, value: 202),
-        CCCEntry(start: 0x1DCE, end: 0x1DCE, value: 214),
-        CCCEntry(start: 0x031B, end: 0x031B, value: 216),
-        CCCEntry(start: 0x0F39, end: 0x0F39, value: 216),
-        CCCEntry(start: 0x1D165, end: 0x1D166, value: 216),
-        CCCEntry(start: 0x1D16E, end: 0x1D172, value: 216),
-        CCCEntry(start: 0x1D250, end: 0x1D252, value: 216),
-        CCCEntry(start: 0x1D25F, end: 0x1D25F, value: 216),
-        CCCEntry(start: 0x1D280, end: 0x1D281, value: 216),
-        CCCEntry(start: 0x1DFA, end: 0x1DFA, value: 218),
-        CCCEntry(start: 0x302A, end: 0x302A, value: 218),
-        CCCEntry(start: 0x0316, end: 0x0319, value: 220),
-        CCCEntry(start: 0x031C, end: 0x0320, value: 220),
-        CCCEntry(start: 0x0323, end: 0x0326, value: 220),
-        CCCEntry(start: 0x0329, end: 0x0333, value: 220),
-        CCCEntry(start: 0x0339, end: 0x033C, value: 220),
-        CCCEntry(start: 0x0347, end: 0x0349, value: 220),
-        CCCEntry(start: 0x034D, end: 0x034E, value: 220),
-        CCCEntry(start: 0x0353, end: 0x0356, value: 220),
-        CCCEntry(start: 0x0359, end: 0x035A, value: 220),
-        CCCEntry(start: 0x0591, end: 0x0591, value: 220),
-        CCCEntry(start: 0x0596, end: 0x0596, value: 220),
-        CCCEntry(start: 0x059B, end: 0x059B, value: 220),
-        CCCEntry(start: 0x05A2, end: 0x05A7, value: 220),
-        CCCEntry(start: 0x05AA, end: 0x05AA, value: 220),
-        CCCEntry(start: 0x05C5, end: 0x05C5, value: 220),
-        CCCEntry(start: 0x0655, end: 0x0656, value: 220),
-        CCCEntry(start: 0x065C, end: 0x065C, value: 220),
-        CCCEntry(start: 0x065F, end: 0x065F, value: 220),
-        CCCEntry(start: 0x06E3, end: 0x06E3, value: 220),
-        CCCEntry(start: 0x06EA, end: 0x06EA, value: 220),
-        CCCEntry(start: 0x06ED, end: 0x06ED, value: 220),
-        CCCEntry(start: 0x0731, end: 0x0731, value: 220),
-        CCCEntry(start: 0x0734, end: 0x0734, value: 220),
-        CCCEntry(start: 0x0737, end: 0x0739, value: 220),
-        CCCEntry(start: 0x073B, end: 0x073C, value: 220),
-        CCCEntry(start: 0x073E, end: 0x073E, value: 220),
-        CCCEntry(start: 0x0742, end: 0x0742, value: 220),
-        CCCEntry(start: 0x0744, end: 0x0744, value: 220),
-        CCCEntry(start: 0x0746, end: 0x0746, value: 220),
-        CCCEntry(start: 0x0748, end: 0x0748, value: 220),
-        CCCEntry(start: 0x07F2, end: 0x07F2, value: 220),
-        CCCEntry(start: 0x07FD, end: 0x07FD, value: 220),
-        CCCEntry(start: 0x0859, end: 0x085B, value: 220),
-        CCCEntry(start: 0x0899, end: 0x089B, value: 220),
-        CCCEntry(start: 0x08CF, end: 0x08D3, value: 220),
-        CCCEntry(start: 0x08E3, end: 0x08E3, value: 220),
-        CCCEntry(start: 0x08E6, end: 0x08E6, value: 220),
-        CCCEntry(start: 0x08E9, end: 0x08E9, value: 220),
-        CCCEntry(start: 0x08ED, end: 0x08EF, value: 220),
-        CCCEntry(start: 0x08F6, end: 0x08F6, value: 220),
-        CCCEntry(start: 0x08F9, end: 0x08FA, value: 220),
-        CCCEntry(start: 0x0952, end: 0x0952, value: 220),
-        CCCEntry(start: 0x0F18, end: 0x0F19, value: 220),
-        CCCEntry(start: 0x0F35, end: 0x0F35, value: 220),
-        CCCEntry(start: 0x0F37, end: 0x0F37, value: 220),
-        CCCEntry(start: 0x0FC6, end: 0x0FC6, value: 220),
-        CCCEntry(start: 0x108D, end: 0x108D, value: 220),
-        CCCEntry(start: 0x193B, end: 0x193B, value: 220),
-        CCCEntry(start: 0x1A18, end: 0x1A18, value: 220),
-        CCCEntry(start: 0x1A7F, end: 0x1A7F, value: 220),
-        CCCEntry(start: 0x1AB5, end: 0x1ABA, value: 220),
-        CCCEntry(start: 0x1ABD, end: 0x1ABD, value: 220),
-        CCCEntry(start: 0x1ABF, end: 0x1AC0, value: 220),
-        CCCEntry(start: 0x1AC3, end: 0x1AC4, value: 220),
-        CCCEntry(start: 0x1ACA, end: 0x1ACA, value: 220),
-        CCCEntry(start: 0x1ADD, end: 0x1ADD, value: 220),
-        CCCEntry(start: 0x1AE6, end: 0x1AE6, value: 220),
-        CCCEntry(start: 0x1AEE, end: 0x1AEF, value: 220),
-        CCCEntry(start: 0x1B6C, end: 0x1B6C, value: 220),
-        CCCEntry(start: 0x1CD5, end: 0x1CD9, value: 220),
-        CCCEntry(start: 0x1CDC, end: 0x1CDF, value: 220),
-        CCCEntry(start: 0x1CED, end: 0x1CED, value: 220),
-        CCCEntry(start: 0x1DC2, end: 0x1DC2, value: 220),
-        CCCEntry(start: 0x1DCA, end: 0x1DCA, value: 220),
-        CCCEntry(start: 0x1DCF, end: 0x1DCF, value: 220),
-        CCCEntry(start: 0x1DF9, end: 0x1DF9, value: 220),
-        CCCEntry(start: 0x1DFD, end: 0x1DFD, value: 220),
-        CCCEntry(start: 0x1DFF, end: 0x1DFF, value: 220),
-        CCCEntry(start: 0x20E8, end: 0x20E8, value: 220),
-        CCCEntry(start: 0x20EC, end: 0x20EF, value: 220),
-        CCCEntry(start: 0xA92B, end: 0xA92D, value: 220),
-        CCCEntry(start: 0xAAB4, end: 0xAAB4, value: 220),
-        CCCEntry(start: 0xFE27, end: 0xFE2D, value: 220),
-        CCCEntry(start: 0x101FD, end: 0x101FD, value: 220),
-        CCCEntry(start: 0x102E0, end: 0x102E0, value: 220),
-        CCCEntry(start: 0x10A0D, end: 0x10A0D, value: 220),
-        CCCEntry(start: 0x10A3A, end: 0x10A3A, value: 220),
-        CCCEntry(start: 0x10AE6, end: 0x10AE6, value: 220),
-        CCCEntry(start: 0x10ECC, end: 0x10ECD, value: 220),
-        CCCEntry(start: 0x10EF0, end: 0x10EF2, value: 220),
-        CCCEntry(start: 0x10EF4, end: 0x10EF4, value: 220),
-        CCCEntry(start: 0x10EF6, end: 0x10EF6, value: 220),
-        CCCEntry(start: 0x10EFA, end: 0x10EFB, value: 220),
-        CCCEntry(start: 0x10EFD, end: 0x10EFF, value: 220),
-        CCCEntry(start: 0x10F46, end: 0x10F47, value: 220),
-        CCCEntry(start: 0x10F4B, end: 0x10F4B, value: 220),
-        CCCEntry(start: 0x10F4D, end: 0x10F50, value: 220),
-        CCCEntry(start: 0x10F83, end: 0x10F83, value: 220),
-        CCCEntry(start: 0x10F85, end: 0x10F85, value: 220),
-        CCCEntry(start: 0x1D127, end: 0x1D128, value: 220),
-        CCCEntry(start: 0x1D17B, end: 0x1D182, value: 220),
-        CCCEntry(start: 0x1D18A, end: 0x1D18B, value: 220),
-        CCCEntry(start: 0x1E4EE, end: 0x1E4EE, value: 220),
-        CCCEntry(start: 0x1E5EF, end: 0x1E5EF, value: 220),
-        CCCEntry(start: 0x1E8D0, end: 0x1E8D6, value: 220),
-        CCCEntry(start: 0x059A, end: 0x059A, value: 222),
-        CCCEntry(start: 0x05AD, end: 0x05AD, value: 222),
-        CCCEntry(start: 0x1939, end: 0x1939, value: 222),
-        CCCEntry(start: 0x302D, end: 0x302D, value: 222),
-        CCCEntry(start: 0x302E, end: 0x302F, value: 224),
-        CCCEntry(start: 0x1D16D, end: 0x1D16D, value: 226),
-        CCCEntry(start: 0x05AE, end: 0x05AE, value: 228),
-        CCCEntry(start: 0x18A9, end: 0x18A9, value: 228),
-        CCCEntry(start: 0x1DF7, end: 0x1DF8, value: 228),
-        CCCEntry(start: 0x302B, end: 0x302B, value: 228),
-        CCCEntry(start: 0x0300, end: 0x0314, value: 230),
-        CCCEntry(start: 0x033D, end: 0x0344, value: 230),
-        CCCEntry(start: 0x0346, end: 0x0346, value: 230),
-        CCCEntry(start: 0x034A, end: 0x034C, value: 230),
-        CCCEntry(start: 0x0350, end: 0x0352, value: 230),
-        CCCEntry(start: 0x0357, end: 0x0357, value: 230),
-        CCCEntry(start: 0x035B, end: 0x035B, value: 230),
-        CCCEntry(start: 0x0363, end: 0x036F, value: 230),
-        CCCEntry(start: 0x0483, end: 0x0487, value: 230),
-        CCCEntry(start: 0x0592, end: 0x0595, value: 230),
-        CCCEntry(start: 0x0597, end: 0x0599, value: 230),
-        CCCEntry(start: 0x059C, end: 0x05A1, value: 230),
-        CCCEntry(start: 0x05A8, end: 0x05A9, value: 230),
-        CCCEntry(start: 0x05AB, end: 0x05AC, value: 230),
-        CCCEntry(start: 0x05AF, end: 0x05AF, value: 230),
-        CCCEntry(start: 0x05C4, end: 0x05C4, value: 230),
-        CCCEntry(start: 0x0610, end: 0x0617, value: 230),
-        CCCEntry(start: 0x0653, end: 0x0654, value: 230),
-        CCCEntry(start: 0x0657, end: 0x065B, value: 230),
-        CCCEntry(start: 0x065D, end: 0x065E, value: 230),
-        CCCEntry(start: 0x06D6, end: 0x06DC, value: 230),
-        CCCEntry(start: 0x06DF, end: 0x06E2, value: 230),
-        CCCEntry(start: 0x06E4, end: 0x06E4, value: 230),
-        CCCEntry(start: 0x06E7, end: 0x06E8, value: 230),
-        CCCEntry(start: 0x06EB, end: 0x06EC, value: 230),
-        CCCEntry(start: 0x0730, end: 0x0730, value: 230),
-        CCCEntry(start: 0x0732, end: 0x0733, value: 230),
-        CCCEntry(start: 0x0735, end: 0x0736, value: 230),
-        CCCEntry(start: 0x073A, end: 0x073A, value: 230),
-        CCCEntry(start: 0x073D, end: 0x073D, value: 230),
-        CCCEntry(start: 0x073F, end: 0x0741, value: 230),
-        CCCEntry(start: 0x0743, end: 0x0743, value: 230),
-        CCCEntry(start: 0x0745, end: 0x0745, value: 230),
-        CCCEntry(start: 0x0747, end: 0x0747, value: 230),
-        CCCEntry(start: 0x0749, end: 0x074A, value: 230),
-        CCCEntry(start: 0x07EB, end: 0x07F1, value: 230),
-        CCCEntry(start: 0x07F3, end: 0x07F3, value: 230),
-        CCCEntry(start: 0x0816, end: 0x0819, value: 230),
-        CCCEntry(start: 0x081B, end: 0x0823, value: 230),
-        CCCEntry(start: 0x0825, end: 0x0827, value: 230),
-        CCCEntry(start: 0x0829, end: 0x082D, value: 230),
-        CCCEntry(start: 0x0897, end: 0x0898, value: 230),
-        CCCEntry(start: 0x089C, end: 0x089F, value: 230),
-        CCCEntry(start: 0x08CA, end: 0x08CE, value: 230),
-        CCCEntry(start: 0x08D4, end: 0x08E1, value: 230),
-        CCCEntry(start: 0x08E4, end: 0x08E5, value: 230),
-        CCCEntry(start: 0x08E7, end: 0x08E8, value: 230),
-        CCCEntry(start: 0x08EA, end: 0x08EC, value: 230),
-        CCCEntry(start: 0x08F3, end: 0x08F5, value: 230),
-        CCCEntry(start: 0x08F7, end: 0x08F8, value: 230),
-        CCCEntry(start: 0x08FB, end: 0x08FF, value: 230),
-        CCCEntry(start: 0x0951, end: 0x0951, value: 230),
-        CCCEntry(start: 0x0953, end: 0x0954, value: 230),
-        CCCEntry(start: 0x09FE, end: 0x09FE, value: 230),
-        CCCEntry(start: 0x0F82, end: 0x0F83, value: 230),
-        CCCEntry(start: 0x0F86, end: 0x0F87, value: 230),
-        CCCEntry(start: 0x135D, end: 0x135F, value: 230),
-        CCCEntry(start: 0x17DD, end: 0x17DD, value: 230),
-        CCCEntry(start: 0x193A, end: 0x193A, value: 230),
-        CCCEntry(start: 0x1A17, end: 0x1A17, value: 230),
-        CCCEntry(start: 0x1A75, end: 0x1A7C, value: 230),
-        CCCEntry(start: 0x1AB0, end: 0x1AB4, value: 230),
-        CCCEntry(start: 0x1ABB, end: 0x1ABC, value: 230),
-        CCCEntry(start: 0x1AC1, end: 0x1AC2, value: 230),
-        CCCEntry(start: 0x1AC5, end: 0x1AC9, value: 230),
-        CCCEntry(start: 0x1ACB, end: 0x1ADC, value: 230),
-        CCCEntry(start: 0x1ADE, end: 0x1AE5, value: 230),
-        CCCEntry(start: 0x1AE7, end: 0x1AEA, value: 230),
-        CCCEntry(start: 0x1AEC, end: 0x1AED, value: 230),
-        CCCEntry(start: 0x1AF0, end: 0x1AF0, value: 230),
-        CCCEntry(start: 0x1B6B, end: 0x1B6B, value: 230),
-        CCCEntry(start: 0x1B6D, end: 0x1B73, value: 230),
-        CCCEntry(start: 0x1CD0, end: 0x1CD2, value: 230),
-        CCCEntry(start: 0x1CDA, end: 0x1CDB, value: 230),
-        CCCEntry(start: 0x1CE0, end: 0x1CE0, value: 230),
-        CCCEntry(start: 0x1CF4, end: 0x1CF4, value: 230),
-        CCCEntry(start: 0x1CF8, end: 0x1CF9, value: 230),
-        CCCEntry(start: 0x1DC0, end: 0x1DC1, value: 230),
-        CCCEntry(start: 0x1DC3, end: 0x1DC9, value: 230),
-        CCCEntry(start: 0x1DCB, end: 0x1DCC, value: 230),
-        CCCEntry(start: 0x1DD1, end: 0x1DF5, value: 230),
-        CCCEntry(start: 0x1DFB, end: 0x1DFB, value: 230),
-        CCCEntry(start: 0x1DFE, end: 0x1DFE, value: 230),
-        CCCEntry(start: 0x20D0, end: 0x20D1, value: 230),
-        CCCEntry(start: 0x20D4, end: 0x20D7, value: 230),
-        CCCEntry(start: 0x20DB, end: 0x20DC, value: 230),
-        CCCEntry(start: 0x20E1, end: 0x20E1, value: 230),
-        CCCEntry(start: 0x20E7, end: 0x20E7, value: 230),
-        CCCEntry(start: 0x20E9, end: 0x20E9, value: 230),
-        CCCEntry(start: 0x20F0, end: 0x20F0, value: 230),
-        CCCEntry(start: 0x2CEF, end: 0x2CF1, value: 230),
-        CCCEntry(start: 0x2DE0, end: 0x2DFF, value: 230),
-        CCCEntry(start: 0xA66F, end: 0xA66F, value: 230),
-        CCCEntry(start: 0xA674, end: 0xA67D, value: 230),
-        CCCEntry(start: 0xA69E, end: 0xA69F, value: 230),
-        CCCEntry(start: 0xA6F0, end: 0xA6F1, value: 230),
-        CCCEntry(start: 0xA8E0, end: 0xA8F1, value: 230),
-        CCCEntry(start: 0xAAB0, end: 0xAAB0, value: 230),
-        CCCEntry(start: 0xAAB2, end: 0xAAB3, value: 230),
-        CCCEntry(start: 0xAAB7, end: 0xAAB8, value: 230),
-        CCCEntry(start: 0xAABE, end: 0xAABF, value: 230),
-        CCCEntry(start: 0xAAC1, end: 0xAAC1, value: 230),
-        CCCEntry(start: 0xFE20, end: 0xFE26, value: 230),
-        CCCEntry(start: 0xFE2E, end: 0xFE2F, value: 230),
-        CCCEntry(start: 0x10376, end: 0x1037A, value: 230),
-        CCCEntry(start: 0x10A0F, end: 0x10A0F, value: 230),
-        CCCEntry(start: 0x10A38, end: 0x10A38, value: 230),
-        CCCEntry(start: 0x10AE5, end: 0x10AE5, value: 230),
-        CCCEntry(start: 0x10D24, end: 0x10D27, value: 230),
-        CCCEntry(start: 0x10D69, end: 0x10D6D, value: 230),
-        CCCEntry(start: 0x10EAB, end: 0x10EAC, value: 230),
-        CCCEntry(start: 0x10ECB, end: 0x10ECB, value: 230),
-        CCCEntry(start: 0x10ECE, end: 0x10ECF, value: 230),
-        CCCEntry(start: 0x10EF3, end: 0x10EF3, value: 230),
-        CCCEntry(start: 0x10EF5, end: 0x10EF5, value: 230),
-        CCCEntry(start: 0x10EF7, end: 0x10EF9, value: 230),
-        CCCEntry(start: 0x10F48, end: 0x10F4A, value: 230),
-        CCCEntry(start: 0x10F4C, end: 0x10F4C, value: 230),
-        CCCEntry(start: 0x10F82, end: 0x10F82, value: 230),
-        CCCEntry(start: 0x10F84, end: 0x10F84, value: 230),
-        CCCEntry(start: 0x11100, end: 0x11102, value: 230),
-        CCCEntry(start: 0x11366, end: 0x1136C, value: 230),
-        CCCEntry(start: 0x11370, end: 0x11374, value: 230),
-        CCCEntry(start: 0x1145E, end: 0x1145E, value: 230),
-        CCCEntry(start: 0x16B30, end: 0x16B36, value: 230),
-        CCCEntry(start: 0x1D185, end: 0x1D189, value: 230),
-        CCCEntry(start: 0x1D1AA, end: 0x1D1AD, value: 230),
-        CCCEntry(start: 0x1D242, end: 0x1D244, value: 230),
-        CCCEntry(start: 0x1E000, end: 0x1E006, value: 230),
-        CCCEntry(start: 0x1E008, end: 0x1E018, value: 230),
-        CCCEntry(start: 0x1E01B, end: 0x1E021, value: 230),
-        CCCEntry(start: 0x1E023, end: 0x1E024, value: 230),
-        CCCEntry(start: 0x1E026, end: 0x1E02A, value: 230),
-        CCCEntry(start: 0x1E08F, end: 0x1E08F, value: 230),
-        CCCEntry(start: 0x1E130, end: 0x1E136, value: 230),
-        CCCEntry(start: 0x1E2AE, end: 0x1E2AE, value: 230),
-        CCCEntry(start: 0x1E2EC, end: 0x1E2EF, value: 230),
-        CCCEntry(start: 0x1E4EF, end: 0x1E4EF, value: 230),
-        CCCEntry(start: 0x1E5EE, end: 0x1E5EE, value: 230),
-        CCCEntry(start: 0x1E6E3, end: 0x1E6E3, value: 230),
-        CCCEntry(start: 0x1E6E6, end: 0x1E6E6, value: 230),
-        CCCEntry(start: 0x1E6EE, end: 0x1E6EF, value: 230),
-        CCCEntry(start: 0x1E6F5, end: 0x1E6F5, value: 230),
-        CCCEntry(start: 0x1E944, end: 0x1E949, value: 230),
-        CCCEntry(start: 0x0315, end: 0x0315, value: 232),
-        CCCEntry(start: 0x031A, end: 0x031A, value: 232),
-        CCCEntry(start: 0x0358, end: 0x0358, value: 232),
-        CCCEntry(start: 0x1DF6, end: 0x1DF6, value: 232),
-        CCCEntry(start: 0x302C, end: 0x302C, value: 232),
-        CCCEntry(start: 0x1E4EC, end: 0x1E4ED, value: 232),
-        CCCEntry(start: 0x035C, end: 0x035C, value: 233),
-        CCCEntry(start: 0x035F, end: 0x035F, value: 233),
-        CCCEntry(start: 0x0362, end: 0x0362, value: 233),
-        CCCEntry(start: 0x1DFC, end: 0x1DFC, value: 233),
-        CCCEntry(start: 0x035D, end: 0x035E, value: 234),
-        CCCEntry(start: 0x0360, end: 0x0361, value: 234),
-        CCCEntry(start: 0x1AEB, end: 0x1AEB, value: 234),
-        CCCEntry(start: 0x1DCD, end: 0x1DCD, value: 234),
-        CCCEntry(start: 0x0345, end: 0x0345, value: 240),
-    ]
+    static let canonicalCombiningClassRanges: [CCCEntry] = TableDecoding.cccRanges("""
+0000-02FF:0
+034F-034F:0
+0370-0377:0
+037A-037F:0
+0384-038A:0
+038C-038C:0
+038E-03A1:0
+03A3-0482:0
+0488-052F:0
+0531-0556:0
+0558-058F:0
+05BE-05BE:0
+05C0-05C0:0
+05C3-05C3:0
+05C6-05C6:0
+05D0-05EA:0
+05EF-05F4:0
+0600-060F:0
+061B-064A:0
+0660-066F:0
+0671-06D5:0
+06DD-06DE:0
+06E5-06E6:0
+06E9-06E9:0
+06EE-070D:0
+070F-0710:0
+0712-072F:0
+074D-07B1:0
+07C0-07EA:0
+07F4-07FA:0
+07FE-0815:0
+081A-081A:0
+0824-0824:0
+0828-0828:0
+0830-083E:0
+0840-0858:0
+085E-085E:0
+0860-086A:0
+0870-0891:0
+08A0-08C9:0
+08E2-08E2:0
+0900-093B:0
+093D-094C:0
+094E-0950:0
+0955-0983:0
+0985-098C:0
+098F-0990:0
+0993-09A8:0
+09AA-09B0:0
+09B2-09B2:0
+09B6-09B9:0
+09BD-09C4:0
+09C7-09C8:0
+09CB-09CC:0
+09CE-09CE:0
+09D7-09D7:0
+09DC-09DD:0
+09DF-09E3:0
+09E6-09FD:0
+0A01-0A03:0
+0A05-0A0A:0
+0A0F-0A10:0
+0A13-0A28:0
+0A2A-0A30:0
+0A32-0A33:0
+0A35-0A36:0
+0A38-0A39:0
+0A3E-0A42:0
+0A47-0A48:0
+0A4B-0A4C:0
+0A51-0A51:0
+0A59-0A5C:0
+0A5E-0A5E:0
+0A66-0A76:0
+0A81-0A83:0
+0A85-0A8D:0
+0A8F-0A91:0
+0A93-0AA8:0
+0AAA-0AB0:0
+0AB2-0AB3:0
+0AB5-0AB9:0
+0ABD-0AC5:0
+0AC7-0AC9:0
+0ACB-0ACC:0
+0AD0-0AD0:0
+0AE0-0AE3:0
+0AE6-0AF1:0
+0AF9-0AFF:0
+0B01-0B03:0
+0B05-0B0C:0
+0B0F-0B10:0
+0B13-0B28:0
+0B2A-0B30:0
+0B32-0B33:0
+0B35-0B39:0
+0B3D-0B44:0
+0B47-0B48:0
+0B4B-0B4C:0
+0B53-0B57:0
+0B5C-0B5D:0
+0B5F-0B63:0
+0B66-0B77:0
+0B82-0B83:0
+0B85-0B8A:0
+0B8E-0B90:0
+0B92-0B95:0
+0B99-0B9A:0
+0B9C-0B9C:0
+0B9E-0B9F:0
+0BA3-0BA4:0
+0BA8-0BAA:0
+0BAE-0BB9:0
+0BBE-0BC2:0
+0BC6-0BC8:0
+0BCA-0BCC:0
+0BD0-0BD0:0
+0BD7-0BD7:0
+0BE6-0BFA:0
+0C00-0C0C:0
+0C0E-0C10:0
+0C12-0C28:0
+0C2A-0C39:0
+0C3D-0C44:0
+0C46-0C48:0
+0C4A-0C4C:0
+0C58-0C5A:0
+0C5C-0C5D:0
+0C60-0C63:0
+0C66-0C6F:0
+0C77-0C8C:0
+0C8E-0C90:0
+0C92-0CA8:0
+0CAA-0CB3:0
+0CB5-0CB9:0
+0CBD-0CC4:0
+0CC6-0CC8:0
+0CCA-0CCC:0
+0CD5-0CD6:0
+0CDC-0CDE:0
+0CE0-0CE3:0
+0CE6-0CEF:0
+0CF1-0CF3:0
+0D00-0D0C:0
+0D0E-0D10:0
+0D12-0D3A:0
+0D3D-0D44:0
+0D46-0D48:0
+0D4A-0D4C:0
+0D4E-0D4F:0
+0D54-0D63:0
+0D66-0D7F:0
+0D81-0D83:0
+0D85-0D96:0
+0D9A-0DB1:0
+0DB3-0DBB:0
+0DBD-0DBD:0
+0DC0-0DC6:0
+0DCF-0DD4:0
+0DD6-0DD6:0
+0DD8-0DDF:0
+0DE6-0DEF:0
+0DF2-0DF4:0
+0E01-0E37:0
+0E3F-0E47:0
+0E4C-0E5B:0
+0E81-0E82:0
+0E84-0E84:0
+0E86-0E8A:0
+0E8C-0EA3:0
+0EA5-0EA5:0
+0EA7-0EB7:0
+0EBB-0EBD:0
+0EC0-0EC4:0
+0EC6-0EC6:0
+0ECC-0ECE:0
+0ED0-0ED9:0
+0EDC-0EDF:0
+0F00-0F17:0
+0F1A-0F34:0
+0F36-0F36:0
+0F38-0F38:0
+0F3A-0F47:0
+0F49-0F6C:0
+0F73-0F73:0
+0F75-0F79:0
+0F7E-0F7F:0
+0F81-0F81:0
+0F85-0F85:0
+0F88-0F97:0
+0F99-0FBC:0
+0FBE-0FC5:0
+0FC7-0FCC:0
+0FCE-0FDA:0
+1000-1036:0
+1038-1038:0
+103B-108C:0
+108E-10C5:0
+10C7-10C7:0
+10CD-10CD:0
+10D0-1248:0
+124A-124D:0
+1250-1256:0
+1258-1258:0
+125A-125D:0
+1260-1288:0
+128A-128D:0
+1290-12B0:0
+12B2-12B5:0
+12B8-12BE:0
+12C0-12C0:0
+12C2-12C5:0
+12C8-12D6:0
+12D8-1310:0
+1312-1315:0
+1318-135A:0
+1360-137C:0
+1380-1399:0
+13A0-13F5:0
+13F8-13FD:0
+1400-169C:0
+16A0-16F8:0
+1700-1713:0
+171F-1733:0
+1735-1736:0
+1740-1753:0
+1760-176C:0
+176E-1770:0
+1772-1773:0
+1780-17D1:0
+17D3-17DC:0
+17E0-17E9:0
+17F0-17F9:0
+1800-1819:0
+1820-1878:0
+1880-18A8:0
+18AA-18AA:0
+18B0-18F5:0
+1900-191E:0
+1920-192B:0
+1930-1938:0
+1940-1940:0
+1944-196D:0
+1970-1974:0
+1980-19AB:0
+19B0-19C9:0
+19D0-19DA:0
+19DE-1A16:0
+1A19-1A1B:0
+1A1E-1A5E:0
+1A61-1A74:0
+1A80-1A89:0
+1A90-1A99:0
+1AA0-1AAD:0
+1ABE-1ABE:0
+1B00-1B33:0
+1B35-1B43:0
+1B45-1B4C:0
+1B4E-1B6A:0
+1B74-1BA9:0
+1BAC-1BE5:0
+1BE7-1BF1:0
+1BFC-1C36:0
+1C3B-1C49:0
+1C4D-1C8A:0
+1C90-1CBA:0
+1CBD-1CC7:0
+1CD3-1CD3:0
+1CE1-1CE1:0
+1CE9-1CEC:0
+1CEE-1CF3:0
+1CF5-1CF7:0
+1CFA-1CFA:0
+1D00-1DBF:0
+1E00-1F15:0
+1F18-1F1D:0
+1F20-1F45:0
+1F48-1F4D:0
+1F50-1F57:0
+1F59-1F59:0
+1F5B-1F5B:0
+1F5D-1F5D:0
+1F5F-1F7D:0
+1F80-1FB4:0
+1FB6-1FC4:0
+1FC6-1FD3:0
+1FD6-1FDB:0
+1FDD-1FEF:0
+1FF2-1FF4:0
+1FF6-1FFE:0
+2000-2064:0
+2066-2071:0
+2074-20C4:0
+20DD-20E0:0
+20E2-20E4:0
+2100-218B:0
+2190-2429:0
+2440-244A:0
+2460-2B73:0
+2B76-2CEE:0
+2CF2-2CF3:0
+2CF9-2D25:0
+2D27-2D27:0
+2D2D-2D2D:0
+2D30-2D67:0
+2D6F-2D70:0
+2D80-2D96:0
+2DA0-2DA6:0
+2DA8-2DAE:0
+2DB0-2DB6:0
+2DB8-2DBE:0
+2DC0-2DC6:0
+2DC8-2DCE:0
+2DD0-2DD6:0
+2DD8-2DDE:0
+2E00-2E5D:0
+2E60-2E63:0
+2E80-2E99:0
+2E9B-2EF3:0
+2F00-2FD5:0
+2FF0-3029:0
+3030-303F:0
+3041-3096:0
+309B-30FF:0
+3105-312F:0
+3131-318E:0
+3190-31E5:0
+31EF-321E:0
+3220-3400:0
+4DBF-4E00:0
+9FFF-A48C:0
+A490-A4C6:0
+A4D0-A62B:0
+A640-A66E:0
+A670-A673:0
+A67E-A69D:0
+A6A0-A6EF:0
+A6F2-A6F7:0
+A700-A7DD:0
+A7E2-A7E2:0
+A7F1-A805:0
+A807-A82B:0
+A830-A839:0
+A840-A877:0
+A880-A8C3:0
+A8C5-A8C5:0
+A8CE-A8D9:0
+A8F2-A92A:0
+A92E-A952:0
+A95F-A97C:0
+A980-A9B2:0
+A9B4-A9BF:0
+A9C1-A9CD:0
+A9CF-A9D9:0
+A9DE-A9FE:0
+AA00-AA36:0
+AA40-AA4D:0
+AA50-AA59:0
+AA5C-AAAF:0
+AAB1-AAB1:0
+AAB5-AAB6:0
+AAB9-AABD:0
+AAC0-AAC0:0
+AAC2-AAC2:0
+AADB-AAF5:0
+AB01-AB06:0
+AB09-AB0E:0
+AB11-AB16:0
+AB20-AB26:0
+AB28-AB2E:0
+AB30-AB6D:0
+AB70-ABEC:0
+ABF0-ABF9:0
+AC00-AC00:0
+D7A3-D7A3:0
+D7B0-D7C6:0
+D7CB-D7FB:0
+D800-D800:0
+DB7F-DB80:0
+DBFF-DC00:0
+DFFF-E000:0
+F8FF-FA6D:0
+FA70-FAD9:0
+FB00-FB06:0
+FB13-FB17:0
+FB1D-FB1D:0
+FB1F-FB36:0
+FB38-FB3C:0
+FB3E-FB3E:0
+FB40-FB41:0
+FB43-FB44:0
+FB46-FDCF:0
+FDF0-FE19:0
+FE30-FE52:0
+FE54-FE66:0
+FE68-FE6B:0
+FE70-FE74:0
+FE76-FEFC:0
+FEFF-FEFF:0
+FF01-FFBE:0
+FFC2-FFC7:0
+FFCA-FFCF:0
+FFD2-FFD7:0
+FFDA-FFDC:0
+FFE0-FFE6:0
+FFE8-FFEE:0
+FFF9-FFFD:0
+10000-1000B:0
+1000D-10026:0
+10028-1003A:0
+1003C-1003D:0
+1003F-1004D:0
+10050-1005D:0
+10080-100FA:0
+10100-10102:0
+10107-10133:0
+10137-1018E:0
+10190-1019C:0
+101A0-101A0:0
+101D0-101FC:0
+10280-1029C:0
+102A0-102D0:0
+102E1-102FB:0
+10300-10323:0
+1032D-1034A:0
+10350-10375:0
+10380-1039D:0
+1039F-103C3:0
+103C8-103D5:0
+10400-1049D:0
+104A0-104A9:0
+104B0-104D3:0
+104D8-104FB:0
+10500-10527:0
+10530-10563:0
+1056F-1057A:0
+1057C-1058A:0
+1058C-10592:0
+10594-10595:0
+10597-105A1:0
+105A3-105B1:0
+105B3-105B9:0
+105BB-105BC:0
+105C0-105F3:0
+10600-10736:0
+10740-10755:0
+10760-10767:0
+10780-10785:0
+10787-107B0:0
+107B2-107BF:0
+10800-10805:0
+10808-10808:0
+1080A-10835:0
+10837-10838:0
+1083C-1083C:0
+1083F-10855:0
+10857-1089E:0
+108A7-108AF:0
+108E0-108F2:0
+108F4-108F5:0
+108FB-1091B:0
+1091F-10939:0
+1093F-10959:0
+10980-109B7:0
+109BC-109CF:0
+109D2-10A03:0
+10A05-10A06:0
+10A0C-10A0C:0
+10A0E-10A0E:0
+10A10-10A13:0
+10A15-10A17:0
+10A19-10A35:0
+10A40-10A48:0
+10A50-10A58:0
+10A60-10A9F:0
+10AC0-10AE4:0
+10AEB-10AF6:0
+10B00-10B35:0
+10B39-10B55:0
+10B58-10B72:0
+10B78-10B91:0
+10B99-10B9C:0
+10BA9-10BAF:0
+10C00-10C48:0
+10C80-10CB2:0
+10CC0-10CF2:0
+10CFA-10D23:0
+10D30-10D39:0
+10D40-10D65:0
+10D6E-10D85:0
+10D8E-10D8F:0
+10E60-10E7E:0
+10E80-10EA9:0
+10EAD-10EAD:0
+10EB0-10EB1:0
+10EC2-10EC7:0
+10EC9-10ECA:0
+10ED0-10EEE:0
+10EFC-10EFC:0
+10F00-10F27:0
+10F30-10F45:0
+10F51-10F59:0
+10F70-10F81:0
+10F86-10F89:0
+10FB0-10FCB:0
+10FE0-10FF6:0
+11000-11045:0
+11047-1104D:0
+11052-1106F:0
+11071-11075:0
+11080-110B8:0
+110BB-110C2:0
+110CD-110CD:0
+110D0-110E8:0
+110F0-110F9:0
+11103-11132:0
+11136-11147:0
+11150-11172:0
+11174-11176:0
+11180-111BF:0
+111C1-111C9:0
+111CB-111DF:0
+111E1-111F4:0
+11200-11211:0
+11213-11234:0
+11237-11241:0
+11280-11286:0
+11288-11288:0
+1128A-1128D:0
+1128F-1129D:0
+1129F-112A9:0
+112B0-112E8:0
+112F0-112F9:0
+11300-11303:0
+11305-1130C:0
+1130F-11310:0
+11313-11328:0
+1132A-11330:0
+11332-11333:0
+11335-11339:0
+1133D-11344:0
+11347-11348:0
+1134B-1134C:0
+11350-11350:0
+11357-11357:0
+1135D-11363:0
+11380-11389:0
+1138B-1138B:0
+1138E-1138E:0
+11390-113B5:0
+113B7-113C0:0
+113C2-113C2:0
+113C5-113C5:0
+113C7-113CA:0
+113CC-113CD:0
+113D1-113D5:0
+113D7-113D8:0
+113E1-113E2:0
+11400-11441:0
+11443-11445:0
+11447-1145B:0
+1145D-1145D:0
+1145F-11461:0
+11480-114C1:0
+114C4-114C7:0
+114D0-114D9:0
+11580-115B5:0
+115B8-115BE:0
+115C1-115DD:0
+11600-1163E:0
+11640-11644:0
+11650-11659:0
+11660-1166C:0
+11680-116B5:0
+116B8-116B9:0
+116C0-116C9:0
+116D0-116E3:0
+11700-1171A:0
+1171D-1172A:0
+11730-11746:0
+11800-11838:0
+1183B-1183B:0
+118A0-118F2:0
+118FF-11906:0
+11909-11909:0
+1190C-11913:0
+11915-11916:0
+11918-11935:0
+11937-11938:0
+1193B-1193C:0
+1193F-11942:0
+11944-11946:0
+11950-11959:0
+119A0-119A7:0
+119AA-119D7:0
+119DA-119DF:0
+119E1-119E4:0
+11A00-11A33:0
+11A35-11A46:0
+11A50-11A98:0
+11A9A-11AA2:0
+11AB0-11AF8:0
+11B00-11B0A:0
+11B60-11B67:0
+11BC0-11BE1:0
+11BF0-11BF9:0
+11C00-11C08:0
+11C0A-11C36:0
+11C38-11C3E:0
+11C40-11C45:0
+11C50-11C6C:0
+11C70-11C8F:0
+11C92-11CA7:0
+11CA9-11CB6:0
+11D00-11D06:0
+11D08-11D09:0
+11D0B-11D36:0
+11D3A-11D3A:0
+11D3C-11D3D:0
+11D3F-11D41:0
+11D43-11D43:0
+11D46-11D47:0
+11D50-11D59:0
+11D60-11D65:0
+11D67-11D68:0
+11D6A-11D8E:0
+11D90-11D91:0
+11D93-11D96:0
+11D98-11D98:0
+11DA0-11DA9:0
+11DB0-11DDB:0
+11DE0-11DE9:0
+11DF0-11DF1:0
+11EE0-11EF8:0
+11F00-11F10:0
+11F12-11F3A:0
+11F3E-11F40:0
+11F43-11F5A:0
+11FB0-11FB0:0
+11FC0-11FF1:0
+11FFF-12399:0
+12400-12543:0
+12550-12686:0
+12F90-12FF2:0
+13000-13455:0
+13460-143FA:0
+14400-14646:0
+16100-1612E:0
+16130-16139:0
+16800-16A38:0
+16A40-16A5E:0
+16A60-16A69:0
+16A6E-16ABE:0
+16AC0-16AC9:0
+16AD0-16AED:0
+16AF5-16AF5:0
+16B00-16B2F:0
+16B37-16B45:0
+16B50-16B59:0
+16B5B-16B61:0
+16B63-16B77:0
+16B7D-16B8F:0
+16D40-16D79:0
+16E40-16E9A:0
+16EA0-16EB8:0
+16EBB-16ED3:0
+16F00-16F4A:0
+16F4F-16F87:0
+16F8F-16F9F:0
+16FE0-16FE4:0
+16FF2-16FF6:0
+17000-17000:0
+187FF-18CDA:0
+18CFF-18D00:0
+18D20-18D20:0
+18D80-18DF2:0
+18E00-18E00:0
+19191-19191:0
+191A0-191D2:0
+1AFF0-1AFF3:0
+1AFF5-1AFFB:0
+1AFFD-1AFFE:0
+1B000-1B128:0
+1B132-1B132:0
+1B150-1B152:0
+1B155-1B155:0
+1B164-1B168:0
+1B170-1B2FB:0
+1BC00-1BC6A:0
+1BC70-1BC7C:0
+1BC80-1BC88:0
+1BC90-1BC99:0
+1BC9C-1BC9D:0
+1BC9F-1BCA3:0
+1CC00-1CCFC:0
+1CD00-1CEB3:0
+1CEBA-1CED0:0
+1CED2-1CED4:0
+1CEDD-1CEFD:0
+1CF00-1CF2D:0
+1CF30-1CF46:0
+1CF50-1CFC3:0
+1D000-1D0F5:0
+1D100-1D126:0
+1D129-1D164:0
+1D16A-1D16C:0
+1D173-1D17A:0
+1D183-1D184:0
+1D18C-1D1A9:0
+1D1AE-1D241:0
+1D245-1D245:0
+1D253-1D25A:0
+1D25D-1D25E:0
+1D260-1D27F:0
+1D2C0-1D2D3:0
+1D2E0-1D2F3:0
+1D300-1D356:0
+1D360-1D378:0
+1D400-1D454:0
+1D456-1D49C:0
+1D49E-1D49F:0
+1D4A2-1D4A2:0
+1D4A5-1D4A6:0
+1D4A9-1D4AC:0
+1D4AE-1D4B9:0
+1D4BB-1D4BB:0
+1D4BD-1D4C3:0
+1D4C5-1D505:0
+1D507-1D50A:0
+1D50D-1D514:0
+1D516-1D51C:0
+1D51E-1D539:0
+1D53B-1D53E:0
+1D540-1D544:0
+1D546-1D546:0
+1D54A-1D550:0
+1D552-1D6A6:0
+1D6A8-1D7CB:0
+1D7CE-1DA8B:0
+1DA9B-1DA9F:0
+1DAA1-1DAAF:0
+1DB00-1DB1C:0
+1DF00-1DF81:0
+1DF90-1DF96:0
+1DFCD-1DFFF:0
+1E030-1E06D:0
+1E100-1E12C:0
+1E137-1E13D:0
+1E140-1E149:0
+1E14E-1E14F:0
+1E290-1E2AD:0
+1E2C0-1E2EB:0
+1E2F0-1E2F9:0
+1E2FF-1E2FF:0
+1E4D0-1E4EB:0
+1E4F0-1E4F9:0
+1E5D0-1E5ED:0
+1E5F0-1E5FA:0
+1E5FF-1E5FF:0
+1E6C0-1E6DE:0
+1E6E0-1E6E2:0
+1E6E4-1E6E5:0
+1E6E7-1E6ED:0
+1E6F0-1E6F4:0
+1E6FE-1E6FF:0
+1E7E0-1E7E6:0
+1E7E8-1E7EB:0
+1E7ED-1E7EE:0
+1E7F0-1E7FE:0
+1E800-1E8C4:0
+1E8C7-1E8CF:0
+1E900-1E943:0
+1E94B-1E94B:0
+1E950-1E959:0
+1E95E-1E95F:0
+1EC71-1ECB4:0
+1ED01-1ED3D:0
+1EE00-1EE03:0
+1EE05-1EE1F:0
+1EE21-1EE22:0
+1EE24-1EE24:0
+1EE27-1EE27:0
+1EE29-1EE32:0
+1EE34-1EE37:0
+1EE39-1EE39:0
+1EE3B-1EE3B:0
+1EE42-1EE42:0
+1EE47-1EE47:0
+1EE49-1EE49:0
+1EE4B-1EE4B:0
+1EE4D-1EE4F:0
+1EE51-1EE52:0
+1EE54-1EE54:0
+1EE57-1EE57:0
+1EE59-1EE59:0
+1EE5B-1EE5B:0
+1EE5D-1EE5D:0
+1EE5F-1EE5F:0
+1EE61-1EE62:0
+1EE64-1EE64:0
+1EE67-1EE6A:0
+1EE6C-1EE72:0
+1EE74-1EE77:0
+1EE79-1EE7C:0
+1EE7E-1EE7E:0
+1EE80-1EE89:0
+1EE8B-1EE9B:0
+1EEA1-1EEA3:0
+1EEA5-1EEA9:0
+1EEAB-1EEBB:0
+1EEF0-1EEF1:0
+1F000-1F02B:0
+1F030-1F093:0
+1F0A0-1F0AE:0
+1F0B1-1F0BF:0
+1F0C1-1F0CF:0
+1F0D1-1F0F5:0
+1F100-1F1AE:0
+1F1E6-1F202:0
+1F210-1F23B:0
+1F240-1F248:0
+1F250-1F251:0
+1F260-1F265:0
+1F300-1F6D9:0
+1F6DC-1F6EC:0
+1F6F0-1F6FC:0
+1F700-1F7DB:0
+1F7E0-1F7EB:0
+1F7F0-1F80B:0
+1F810-1F847:0
+1F850-1F859:0
+1F860-1F887:0
+1F890-1F8AD:0
+1F8B0-1F8BB:0
+1F8C0-1F8C1:0
+1F8D0-1F8D8:0
+1F900-1FA57:0
+1FA60-1FA6D:0
+1FA70-1FA7C:0
+1FA80-1FAC6:0
+1FAC8-1FAC8:0
+1FACC-1FADD:0
+1FADF-1FAEB:0
+1FAEF-1FAFA:0
+1FB00-1FB92:0
+1FB94-1FBFA:0
+20000-20000:0
+2A6DF-2A6DF:0
+2A700-2A700:0
+2B73F-2B740:0
+2B81E-2B81E:0
+2B820-2B820:0
+2CEAD-2CEAD:0
+2CEB0-2CEB0:0
+2EBE0-2EBE0:0
+2EBF0-2EBF0:0
+2EE5D-2EE5D:0
+2F800-2FA1D:0
+30000-30000:0
+3134A-3134A:0
+31350-31350:0
+323AF-323B0:0
+33479-33479:0
+3D000-3D000:0
+3FC3F-3FC3F:0
+E0001-E0001:0
+E0020-E007F:0
+E0100-E01EF:0
+F0000-F0000:0
+FFFFD-FFFFD:0
+100000-100000:0
+10FFFD-10FFFD:0
+0334-0338:1
+1CD4-1CD4:1
+1CE2-1CE8:1
+20D2-20D3:1
+20D8-20DA:1
+20E5-20E6:1
+20EA-20EB:1
+10A39-10A39:1
+16AF0-16AF4:1
+1BC9E-1BC9E:1
+1D167-1D169:1
+1D25B-1D25C:1
+16FF0-16FF1:6
+093C-093C:7
+09BC-09BC:7
+0A3C-0A3C:7
+0ABC-0ABC:7
+0B3C-0B3C:7
+0C3C-0C3C:7
+0CBC-0CBC:7
+1037-1037:7
+1B34-1B34:7
+1BE6-1BE6:7
+1C37-1C37:7
+A9B3-A9B3:7
+110BA-110BA:7
+11173-11173:7
+111CA-111CA:7
+11236-11236:7
+112E9-112E9:7
+1133B-1133C:7
+11446-11446:7
+114C3-114C3:7
+115C0-115C0:7
+116B7-116B7:7
+1183A-1183A:7
+11943-11943:7
+11D42-11D42:7
+1E94A-1E94A:7
+3099-309A:8
+094D-094D:9
+09CD-09CD:9
+0A4D-0A4D:9
+0ACD-0ACD:9
+0B4D-0B4D:9
+0BCD-0BCD:9
+0C4D-0C4D:9
+0CCD-0CCD:9
+0D3B-0D3C:9
+0D4D-0D4D:9
+0DCA-0DCA:9
+0E3A-0E3A:9
+0EBA-0EBA:9
+0F84-0F84:9
+1039-103A:9
+1714-1715:9
+1734-1734:9
+17D2-17D2:9
+1A60-1A60:9
+1B44-1B44:9
+1BAA-1BAB:9
+1BF2-1BF3:9
+2D7F-2D7F:9
+A806-A806:9
+A82C-A82C:9
+A8C4-A8C4:9
+A953-A953:9
+A9C0-A9C0:9
+AAF6-AAF6:9
+ABED-ABED:9
+10A3F-10A3F:9
+11046-11046:9
+11070-11070:9
+1107F-1107F:9
+110B9-110B9:9
+11133-11134:9
+111C0-111C0:9
+11235-11235:9
+112EA-112EA:9
+1134D-1134D:9
+113CE-113D0:9
+11442-11442:9
+114C2-114C2:9
+115BF-115BF:9
+1163F-1163F:9
+116B6-116B6:9
+1172B-1172B:9
+11839-11839:9
+1193D-1193E:9
+119E0-119E0:9
+11A34-11A34:9
+11A47-11A47:9
+11A99-11A99:9
+11C3F-11C3F:9
+11D44-11D45:9
+11D97-11D97:9
+11F41-11F42:9
+1612F-1612F:9
+05B0-05B0:A
+05C8-05C8:A
+05B1-05B1:B
+05B2-05B2:C
+05B3-05B3:D
+05B4-05B4:E
+05B5-05B5:F
+05B6-05B6:10
+05B7-05B7:11
+05B8-05B8:12
+05C7-05C7:12
+05B9-05BA:13
+05BB-05BB:14
+05BC-05BC:15
+05C9-05C9:15
+05BD-05BD:16
+05BF-05BF:17
+05C1-05C1:18
+05C2-05C2:19
+FB1E-FB1E:1A
+064B-064B:1B
+08F0-08F0:1B
+064C-064C:1C
+08F1-08F1:1C
+064D-064D:1D
+08F2-08F2:1D
+0618-0618:1E
+064E-064E:1E
+0619-0619:1F
+064F-064F:1F
+061A-061A:20
+0650-0650:20
+0651-0651:21
+0652-0652:22
+0670-0670:23
+0711-0711:24
+0C55-0C55:54
+0C56-0C56:5B
+0E38-0E39:67
+0E48-0E4B:6B
+0EB8-0EB9:76
+0EC8-0ECB:7A
+0F71-0F71:81
+0F72-0F72:82
+0F7A-0F7D:82
+0F80-0F80:82
+0F74-0F74:84
+0321-0322:CA
+0327-0328:CA
+1DD0-1DD0:CA
+1DCE-1DCE:D6
+031B-031B:D8
+0F39-0F39:D8
+1D165-1D166:D8
+1D16E-1D172:D8
+1D250-1D252:D8
+1D25F-1D25F:D8
+1D280-1D281:D8
+1DFA-1DFA:DA
+302A-302A:DA
+0316-0319:DC
+031C-0320:DC
+0323-0326:DC
+0329-0333:DC
+0339-033C:DC
+0347-0349:DC
+034D-034E:DC
+0353-0356:DC
+0359-035A:DC
+0591-0591:DC
+0596-0596:DC
+059B-059B:DC
+05A2-05A7:DC
+05AA-05AA:DC
+05C5-05C5:DC
+0655-0656:DC
+065C-065C:DC
+065F-065F:DC
+06E3-06E3:DC
+06EA-06EA:DC
+06ED-06ED:DC
+0731-0731:DC
+0734-0734:DC
+0737-0739:DC
+073B-073C:DC
+073E-073E:DC
+0742-0742:DC
+0744-0744:DC
+0746-0746:DC
+0748-0748:DC
+07F2-07F2:DC
+07FD-07FD:DC
+0859-085B:DC
+0899-089B:DC
+08CF-08D3:DC
+08E3-08E3:DC
+08E6-08E6:DC
+08E9-08E9:DC
+08ED-08EF:DC
+08F6-08F6:DC
+08F9-08FA:DC
+0952-0952:DC
+0F18-0F19:DC
+0F35-0F35:DC
+0F37-0F37:DC
+0FC6-0FC6:DC
+108D-108D:DC
+193B-193B:DC
+1A18-1A18:DC
+1A7F-1A7F:DC
+1AB5-1ABA:DC
+1ABD-1ABD:DC
+1ABF-1AC0:DC
+1AC3-1AC4:DC
+1ACA-1ACA:DC
+1ADD-1ADD:DC
+1AE6-1AE6:DC
+1AEE-1AEF:DC
+1B6C-1B6C:DC
+1CD5-1CD9:DC
+1CDC-1CDF:DC
+1CED-1CED:DC
+1DC2-1DC2:DC
+1DCA-1DCA:DC
+1DCF-1DCF:DC
+1DF9-1DF9:DC
+1DFD-1DFD:DC
+1DFF-1DFF:DC
+20E8-20E8:DC
+20EC-20EF:DC
+A92B-A92D:DC
+AAB4-AAB4:DC
+FE27-FE2D:DC
+101FD-101FD:DC
+102E0-102E0:DC
+10A0D-10A0D:DC
+10A3A-10A3A:DC
+10AE6-10AE6:DC
+10ECC-10ECD:DC
+10EF0-10EF2:DC
+10EF4-10EF4:DC
+10EF6-10EF6:DC
+10EFA-10EFB:DC
+10EFD-10EFF:DC
+10F46-10F47:DC
+10F4B-10F4B:DC
+10F4D-10F50:DC
+10F83-10F83:DC
+10F85-10F85:DC
+1D127-1D128:DC
+1D17B-1D182:DC
+1D18A-1D18B:DC
+1E4EE-1E4EE:DC
+1E5EF-1E5EF:DC
+1E8D0-1E8D6:DC
+059A-059A:DE
+05AD-05AD:DE
+1939-1939:DE
+302D-302D:DE
+302E-302F:E0
+1D16D-1D16D:E2
+05AE-05AE:E4
+18A9-18A9:E4
+1DF7-1DF8:E4
+302B-302B:E4
+0300-0314:E6
+033D-0344:E6
+0346-0346:E6
+034A-034C:E6
+0350-0352:E6
+0357-0357:E6
+035B-035B:E6
+0363-036F:E6
+0483-0487:E6
+0592-0595:E6
+0597-0599:E6
+059C-05A1:E6
+05A8-05A9:E6
+05AB-05AC:E6
+05AF-05AF:E6
+05C4-05C4:E6
+0610-0617:E6
+0653-0654:E6
+0657-065B:E6
+065D-065E:E6
+06D6-06DC:E6
+06DF-06E2:E6
+06E4-06E4:E6
+06E7-06E8:E6
+06EB-06EC:E6
+0730-0730:E6
+0732-0733:E6
+0735-0736:E6
+073A-073A:E6
+073D-073D:E6
+073F-0741:E6
+0743-0743:E6
+0745-0745:E6
+0747-0747:E6
+0749-074A:E6
+07EB-07F1:E6
+07F3-07F3:E6
+0816-0819:E6
+081B-0823:E6
+0825-0827:E6
+0829-082D:E6
+0897-0898:E6
+089C-089F:E6
+08CA-08CE:E6
+08D4-08E1:E6
+08E4-08E5:E6
+08E7-08E8:E6
+08EA-08EC:E6
+08F3-08F5:E6
+08F7-08F8:E6
+08FB-08FF:E6
+0951-0951:E6
+0953-0954:E6
+09FE-09FE:E6
+0F82-0F83:E6
+0F86-0F87:E6
+135D-135F:E6
+17DD-17DD:E6
+193A-193A:E6
+1A17-1A17:E6
+1A75-1A7C:E6
+1AB0-1AB4:E6
+1ABB-1ABC:E6
+1AC1-1AC2:E6
+1AC5-1AC9:E6
+1ACB-1ADC:E6
+1ADE-1AE5:E6
+1AE7-1AEA:E6
+1AEC-1AED:E6
+1AF0-1AF0:E6
+1B6B-1B6B:E6
+1B6D-1B73:E6
+1CD0-1CD2:E6
+1CDA-1CDB:E6
+1CE0-1CE0:E6
+1CF4-1CF4:E6
+1CF8-1CF9:E6
+1DC0-1DC1:E6
+1DC3-1DC9:E6
+1DCB-1DCC:E6
+1DD1-1DF5:E6
+1DFB-1DFB:E6
+1DFE-1DFE:E6
+20D0-20D1:E6
+20D4-20D7:E6
+20DB-20DC:E6
+20E1-20E1:E6
+20E7-20E7:E6
+20E9-20E9:E6
+20F0-20F0:E6
+2CEF-2CF1:E6
+2DE0-2DFF:E6
+A66F-A66F:E6
+A674-A67D:E6
+A69E-A69F:E6
+A6F0-A6F1:E6
+A8E0-A8F1:E6
+AAB0-AAB0:E6
+AAB2-AAB3:E6
+AAB7-AAB8:E6
+AABE-AABF:E6
+AAC1-AAC1:E6
+FE20-FE26:E6
+FE2E-FE2F:E6
+10376-1037A:E6
+10A0F-10A0F:E6
+10A38-10A38:E6
+10AE5-10AE5:E6
+10D24-10D27:E6
+10D69-10D6D:E6
+10EAB-10EAC:E6
+10ECB-10ECB:E6
+10ECE-10ECF:E6
+10EF3-10EF3:E6
+10EF5-10EF5:E6
+10EF7-10EF9:E6
+10F48-10F4A:E6
+10F4C-10F4C:E6
+10F82-10F82:E6
+10F84-10F84:E6
+11100-11102:E6
+11366-1136C:E6
+11370-11374:E6
+1145E-1145E:E6
+16B30-16B36:E6
+1D185-1D189:E6
+1D1AA-1D1AD:E6
+1D242-1D244:E6
+1E000-1E006:E6
+1E008-1E018:E6
+1E01B-1E021:E6
+1E023-1E024:E6
+1E026-1E02A:E6
+1E08F-1E08F:E6
+1E130-1E136:E6
+1E2AE-1E2AE:E6
+1E2EC-1E2EF:E6
+1E4EF-1E4EF:E6
+1E5EE-1E5EE:E6
+1E6E3-1E6E3:E6
+1E6E6-1E6E6:E6
+1E6EE-1E6EF:E6
+1E6F5-1E6F5:E6
+1E944-1E949:E6
+0315-0315:E8
+031A-031A:E8
+0358-0358:E8
+1DF6-1DF6:E8
+302C-302C:E8
+1E4EC-1E4ED:E8
+035C-035C:E9
+035F-035F:E9
+0362-0362:E9
+1DFC-1DFC:E9
+035D-035E:EA
+0360-0361:EA
+1AEB-1AEB:EA
+1DCD-1DCD:EA
+0345-0345:F0
+""")
 }
