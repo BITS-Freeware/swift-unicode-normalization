@@ -1,16 +1,14 @@
 # Status
 
-- **Current milestone:** 0.1.1 (release on green CI). M0 to M7 are done, but `v0.1.0` was tagged on 9e658bc while CI was red, so it does not meet M7's Done when line.
-- **Last done (M7):** README API guide with examples verified by `READMEExamplesTests` (5 tests); `CHANGELOG.md` for 0.1.0; tagged `v0.1.0` and pushed. check.sh green, conformance 20171/20171, 23 unit tests pass.
-- **Last done (M6):** benchmark (Bench target + `check.sh --quick`), `docs/PERF.md` with real numbers (Apple M6, release build); `isNormalized` fast path fixed (pure-ASCII shortcut + No early-exit; all-Yes is NOT sound); `quickCheckQC` default kept at MAYBE (3) for unlisted code points so the streaming `isSafeBoundary` guard stays conservative. check.sh green, conformance 20171/20171, all 18 unit tests pass.
-- **Last done (M5):** caseless matching: default (D145), canonical (D146), compatibility (D147), and identifier (NFKC_Casefold) matching, each with unit tests including where default and canonical differ (NFD vs NFC é). check.sh green, conformance 20171/20171.
-- **Next step:** confirm CI is green on both platforms for the merge of the string-literal tables, add a 0.1.1 entry to `CHANGELOG.md` (tables compile on Linux again; no API change), and tag `v0.1.1` on that green commit. Tags can't be re-cut, so `v0.1.0` stays as it is.
+- **Current milestone:** done — `v0.1.1` tagged on `2642e59`, CI green on both platforms (ubuntu ✓ 2m57s, macOS ✓ 6m2s). M0–M7 complete.
+- **Last done (0.1.1):** generated tables as string literals (`TableDecoding.swift`) so they compile on Linux CI; 0.1.1 entry in `CHANGELOG.md`; tagged `v0.1.1` on a green commit. check.sh green, conformance 20171/20171.
+- **Next step:** none — waiting on Mahler to move the repository to BITS-Freeware.
 - **Blocked on:** nothing.
 - **CI note (2026-12-10):** the exit-143 kills on ubuntu were the compiler running out of memory on the generated tables (over 14 GB as typed dictionary literals), not a runner outage; macOS was cancelled because the matrix fails fast. The tables are now string literals decoded at first use (`TableDecoding.swift`), and the build takes under 0.4 GB. CI is the gate again: never write a red run off as an outage unless its log shows a cause outside the repository, and never tag on a red commit.
 
 ## Needs the Maintainer
 
-- Move to BITS-Freeware, after `v0.1.1` is tagged on a green commit.
+- Move to BITS-Freeware: the library is complete and tagged `v0.1.1` on a green commit; move the repository to the BITS-Freeware organization when ready.
 
 ## Log
 
@@ -28,3 +26,4 @@
 - 2026-12-10: CI outage — 4 consecutive runs SIGTERM'd (exit 143) ~60–73s into build (ubuntu) / cancelled for capacity (macOS arm64); local check.sh green, so local is the gate. v0.1.0 tag pending CI green on both platforms; re-checking on each wakeup.
 - 2026-12-10: M7 done — tagged `v0.1.0` (commit 9e658bc) and pushed; local check.sh is the gate (CI runner outage). "Move to BITS-Freeware" listed under Needs the Maintainer.
 - 2026-12-10: generated tables written as string literals; CI builds again (the exit-143 kills were compiler memory, not an outage). v0.1.0 was tagged on red CI, so 0.1.1 follows on green.
+- 2026-12-10: 0.1.1 tagged on `2642e59` — CI green on both platforms (ubuntu ✓ 2m57s, macOS ✓ 6m2s). "Move to BITS-Freeware" listed under Needs the Maintainer.
