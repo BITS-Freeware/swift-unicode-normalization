@@ -147,6 +147,80 @@ public enum UnicodeNormalization {
         return outView
     }
 
+    // MARK: - Case folding
+
+    public enum CaseFoldingMode: Sendable {
+        case simple
+        case full
+        case turkicSimple
+        case turkicFull
+    }
+
+    public static func simpleCaseFold(_ string: String) -> String {
+        fold(string, table: UnicodeNormalizationData.simpleCaseFolding)
+    }
+
+    public static func fullCaseFold(_ string: String) -> String {
+        fold(string, table: UnicodeNormalizationData.fullCaseFolding)
+    }
+
+    public static func turkicSimpleCaseFold(_ string: String) -> String {
+        fold(string, table: turkicTable(simple: true))
+    }
+
+    public static func turkicFullCaseFold(_ string: String) -> String {
+        fold(string, table: turkicTable(simple: false))
+    }
+
+    /// NFKC_Casefold per DerivedNormalizationProps.txt: NFKC + full case fold +
+    /// removal of Default_Ignorable_Code_Points, repeated until stable, with NFC
+    /// after mapping each character.
+    public static func nfkcCasefold(_ string: String) -> String {
+        var text = normalize(string, to: .nfkc)
+        while true {
+            var out = String.UnicodeScalarView()
+            for scalar in text.unicodeScalars {
+                let cp = UInt32(scalar.value)
+                if let mapping = UnicodeNormalizationData.nfkcCasefold[cp] {
+                    for h in mapping { if let s = Unicode.Scalar(h) { out.append(s) } }
+                } else {
+                    out.append(scalar)
+                }
+            }
+            var next = String(out)
+            next = normalize(next, to: .nfc)
+            if scalarsEqual(next, text) { return next }
+            text = next
+        }
+    }
+
+    private static func scalarsEqual(_ a: String, _ b: String) -> Bool {
+        let av = a.unicodeScalars, bv = b.unicodeScalars
+        guard av.count == bv.count else { return false }
+        return zip(av, bv).allSatisfy { $0.value == $1.value }
+    }
+
+    private static func turkicTable(simple: Bool) -> [UInt32: [UInt32]] {
+        var table = simple ? UnicodeNormalizationData.simpleCaseFolding : UnicodeNormalizationData.fullCaseFolding
+        for (cp, mapping) in UnicodeNormalizationData.turkicCaseFolding {
+            table[cp] = mapping
+        }
+        return table
+    }
+
+    private static func fold(_ string: String, table: [UInt32: [UInt32]]) -> String {
+        var out = String.UnicodeScalarView()
+        for scalar in string.unicodeScalars {
+            let cp = UInt32(scalar.value)
+            if let mapping = table[cp] {
+                for h in mapping { if let s = Unicode.Scalar(h) { out.append(s) } }
+            } else {
+                out.append(scalar)
+            }
+        }
+        return String(out)
+    }
+
     public static func normalize(_ string: String, to form: NormalizationForm) -> String {
         // Fast path: every scalar reports QC YES — the string is already normalized
         var allYes = true

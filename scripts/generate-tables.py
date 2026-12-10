@@ -103,7 +103,7 @@ def parse_case_folding():
             simple[cp] = full_list
         elif status == "F":
             full[cp] = full_list
-            # simple mapping for F-status chars is implicit (unchanged); we omit
+            # F-status: full mapping only; simple = identity (C + S per UAX #44)
         elif status == "S":
             simple[cp] = full_list
             # S-only chars (no F line) have no full folding; full = unchanged (omit)
