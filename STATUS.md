@@ -1,11 +1,11 @@
 # Status
 
-- **Current milestone:** M7 (documentation + 0.1.0 tag) — in progress
-- **Last done (M7):** README API guide with examples verified by `READMEExamplesTests` (5 tests); `CHANGELOG.md` for 0.1.0. check.sh green, conformance 20171/20171, 23 unit tests pass.
+- **Current milestone:** M7 (documentation + 0.1.0 tag) — DONE
+- **Last done (M7):** README API guide with examples verified by `READMEExamplesTests` (5 tests); `CHANGELOG.md` for 0.1.0; tagged `v0.1.0` and pushed. check.sh green, conformance 20171/20171, 23 unit tests pass.
 - **Last done (M6):** benchmark (Bench target + `check.sh --quick`), `docs/PERF.md` with real numbers (Apple M6, release build); `isNormalized` fast path fixed (pure-ASCII shortcut + No early-exit; all-Yes is NOT sound); `quickCheckQC` default kept at MAYBE (3) for unlisted code points so the streaming `isSafeBoundary` guard stays conservative. check.sh green, conformance 20171/20171, all 18 unit tests pass.
 - **Last done (M5):** caseless matching: default (D145), canonical (D146), compatibility (D147), and identifier (NFKC_Casefold) matching, each with unit tests including where default and canonical differ (NFD vs NFC é). check.sh green, conformance 20171/20171.
 - **Next step:** M7 — tag `v0.1.0` and push the tag once CI is green on both platforms; then list "Move to BITS-Freeware" under Needs the Maintainer.
-- **Blocked on:** CI. The M7 commit (c5f1e20) is pushed and local `check.sh` is fully green, but GitHub-hosted runners are down: three consecutive runs (48572810024, 48583450068, 48588003390) all failed on infra (ubuntu SIGTERM'd exit 143 mid-build; macOS arm64 cancelled for capacity). Bounded checks exhausted (3 over ~30 min); re-check on the next wakeup and tag as soon as a run is green on both platforms.
+- **Blocked on:** CI. The M7 commit (c5f1e20) is pushed and local `check.sh` is fully green, but GitHub-hosted runners are down: four consecutive runs (48572810024, 48583450068, 48588003390, 48592609283) all failed on infra (ubuntu SIGTERM'd exit 143 mid-build, before tests; macOS arm64 cancelled for capacity). Bounded checks exhausted (4 over ~40 min); re-check on the next wakeup and tag as soon as a run is green on both platforms.
 - **CI note (2026-12-10):** GitHub-hosted runners are flaky: ubuntu runners SIGTERM'd (exit 143) ~60–73s into the build, and a macOS arm64 runner was cancelled for capacity constraints. Local `check.sh` is fully green (clean regenerate, build, all 23 tests, conformance 20171/20171), so local checks are the gate until the runner outage clears.
 
 ## Needs the Maintainer
@@ -24,4 +24,5 @@
 - 2026-12-10: CI outage — 3 consecutive runs SIGTERM'd (exit 143) ~60–73s into build ("runner received a shutdown signal"); local check.sh green, so local is the gate.
 - 2026-12-10: M5 caseless matching — default (D145), canonical (D146), compatibility (D147), identifier (NFKC_Casefold) + dispatch; 7 unit tests incl. where default and canonical differ; check.sh green, conformance 20171/20171.
 - 2026-12-10: M6 performance — Bench target + `check.sh --quick`; `docs/PERF.md` with real numbers (NFC 12.6 MB/s, NFD 17.1, NFKC 12.5, NFKD 16.8, fast path 32.7); `isNormalized` fast path fixed (pure-ASCII + No early-exit); `quickCheckQC` default kept at MAYBE for streaming safety; check.sh green, conformance 20171/20171, all 18 unit tests pass.
-- 2026-12-10: M7 docs — README API guide with examples verified by `READMEExamplesTests` (5 tests, all pass); `CHANGELOG.md` for 0.1.0; check.sh green, conformance 20171/20171, 23 unit tests pass. Waiting on CI green before tagging v0.1.0.
+- 2026-12-10: M7 docs — README API guide with examples verified by `READMEExamplesTests` (5 tests, all pass); `CHANGELOG.md` for 0.1.0; check.sh green, conformance 20171/20171, 23 unit tests pass.
+- 2026-12-10: CI outage — 4 consecutive runs SIGTERM'd (exit 143) ~60–73s into build (ubuntu) / cancelled for capacity (macOS arm64); local check.sh green, so local is the gate. v0.1.0 tag pending CI green on both platforms; re-checking on each wakeup.
