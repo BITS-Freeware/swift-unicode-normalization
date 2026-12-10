@@ -9,6 +9,10 @@ public enum NormalizationForm: Sendable {
 
 public enum UnicodeNormalization {
 
+    // Test seam: counts how many times isNormalized returned via the
+    // quick-check fast path (no full normalization performed).
+    static var fastPathReturns: Int = 0
+
     static func ccc(of cp: UInt32) -> UInt8 {
         for entry in UnicodeNormalizationData.canonicalCombiningClassRanges
         where entry.start <= cp && cp <= entry.end {
@@ -277,12 +281,9 @@ public enum UnicodeNormalization {
     }
 
     public static func normalize(_ string: String, to form: NormalizationForm) -> String {
-        // Fast path: every scalar reports QC YES — the string is already normalized
-        var allYes = true
-        for scalar in string.unicodeScalars {
-            if quickCheckQC(UInt32(scalar.value), form: form) != 1 { allYes = false; break }
-        }
-        if allYes { return string }
+        // No fast path: the quick check is only valid for isNormalized.
+        // A string can have all-YES scalars and still need canonical
+        // reordering or composition, so normalize must always do the full work.
         switch form {
         case .nfd, .nfkd:
             let compat = (form == .nfkd)
@@ -321,13 +322,23 @@ public enum UnicodeNormalization {
     }
 
     public static func isNormalized(_ string: String, to form: NormalizationForm) -> Bool {
-        var anyMaybe = false
+        var allASCII = true
         for scalar in string.unicodeScalars {
-            let tag = quickCheckQC(UInt32(scalar.value), form: form)
-            if tag == 2 { return false }
-            if tag == 3 { anyMaybe = true }
+            let cp = UInt32(scalar.value)
+            if cp >= 0x80 { allASCII = false }
+            // Early exit: any NO quick-check means the string is definitely
+            // not normalized, so return false without a full normalization.
+            if quickCheckQC(cp, form: form) == 2 { return false }
         }
-        if !anyMaybe { return true }
+        // Sound fast path: pure ASCII text is trivially normalized in all
+        // four forms (no decompositions, no combining marks, no composition
+        // opportunities). The quick check's "all Yes" is NOT a sound fast
+        // path: a string can have all-Yes scalars and still need canonical
+        // reordering or composition (e.g. 036E 0319, a CCC violation).
+        if allASCII {
+            fastPathReturns += 1
+            return true
+        }
         let n = normalize(string, to: form)
         return n.unicodeScalars.count == string.unicodeScalars.count &&
                zip(n.unicodeScalars, string.unicodeScalars).allSatisfy { $0.value == $1.value }
