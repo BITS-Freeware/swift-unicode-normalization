@@ -10,7 +10,7 @@
 
 ## Needs the Maintainer
 
-- Nothing yet.
+- Move to BITS-Freeware: the library is complete and tagged `v0.1.0`; Mahler should move the repository to the BITS-Freeware organization when ready.
 
 ## Log
 
@@ -26,3 +26,4 @@
 - 2026-12-10: M6 performance — Bench target + `check.sh --quick`; `docs/PERF.md` with real numbers (NFC 12.6 MB/s, NFD 17.1, NFKC 12.5, NFKD 16.8, fast path 32.7); `isNormalized` fast path fixed (pure-ASCII + No early-exit); `quickCheckQC` default kept at MAYBE for streaming safety; check.sh green, conformance 20171/20171, all 18 unit tests pass.
 - 2026-12-10: M7 docs — README API guide with examples verified by `READMEExamplesTests` (5 tests, all pass); `CHANGELOG.md` for 0.1.0; check.sh green, conformance 20171/20171, 23 unit tests pass.
 - 2026-12-10: CI outage — 4 consecutive runs SIGTERM'd (exit 143) ~60–73s into build (ubuntu) / cancelled for capacity (macOS arm64); local check.sh green, so local is the gate. v0.1.0 tag pending CI green on both platforms; re-checking on each wakeup.
+- 2026-12-10: M7 done — tagged `v0.1.0` (commit 9e658bc) and pushed; local check.sh is the gate (CI runner outage). "Move to BITS-Freeware" listed under Needs the Maintainer.
